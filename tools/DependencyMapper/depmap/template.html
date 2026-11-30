@@ -70,6 +70,9 @@ main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .tn .ln, .tn .cnt { color: var(--dim); font-size: 11px; }
 .tn .cnt { margin-left: 6px; }
 .tn.dup { opacity: .45; }
+.tn .ms { margin-left: 8px; font-size: 11px; color: var(--k-external); }
+.tn.slow { background: color-mix(in srgb, var(--k-external) 14%, transparent); }
+.tn.slow .ms { font-weight: 700; }
 .tn.focus { background: var(--sel); }
 h2 { font-size: 13px; margin: 18px 0 6px; text-transform: uppercase; letter-spacing: .04em; color: var(--dim); font-weight: 600; }
 h2:first-child { margin-top: 0; }
@@ -150,6 +153,11 @@ for (const k in D.edges) E[+k] = D.edges[k];
 const IN = N.map(() => []);
 for (const k in E) for (const [c, line] of E[k]) IN[c].push([+k, line]);
 const UNIT = new Map(D.units.map(u => [u.n, u]));
+const T = D.trace || null;
+const PER = new Map();
+if (T) for (const k in T.per_unit) PER.set(+k, new Map(T.per_unit[k].map(([i, incl, excl]) => [i, [incl, excl]])));
+const ms = v => v >= 10000 ? (v / 1000).toFixed(0) + ' s' : v >= 1000 ? (v / 1000).toFixed(1) + ' s' : v + ' ms';
+const utime = u => u.t ? u.t[0] + u.t[1] : 0;
 const pchName = (D.pch || '').toLowerCase();
 const isPch = i => pchName && !N[i].tu && N[i].id.toLowerCase().split('/').pop() === pchName;
 const kindOf = i => N[i].tu ? 'tu' : N[i].k;
@@ -174,8 +182,8 @@ function nodeLabel(i) {
 }
 
 const SORTS = {
-  tu: [['name', 'Name'], ['count', 'Transitive headers'], ['lines', 'Transitive lines']],
-  hdr: [['name', 'Name'], ['tus', 'TUs reaching it'], ['in', 'Direct includers'], ['lines', 'Lines']],
+  tu: [['name', 'Name'], ['count', 'Transitive headers'], ['lines', 'Transitive lines']].concat(T ? [['time', 'Measured compile time'], ['fe', 'Measured front-end time']] : []),
+  hdr: [['name', 'Name'], ['tus', 'TUs reaching it'], ['in', 'Direct includers'], ['lines', 'Lines']].concat(T ? [['time', 'Measured parse time (all TUs)']] : []),
 };
 
 function renderSort() {
@@ -191,15 +199,19 @@ function renderList() {
   let rows;
   if (S.list === 'tu') {
     rows = D.units.filter(u => N[u.n].id.toLowerCase().includes(q));
-    const key = { name: u => N[u.n].id, count: u => -u.c, lines: u => -u.l }[S.sort];
+    const key = { name: u => N[u.n].id, count: u => -u.c, lines: u => -u.l, time: u => -utime(u), fe: u => -(u.t ? u.t[0] : 0) }[S.sort];
     rows.sort((a, b) => { const x = key(a), y = key(b); return x < y ? -1 : x > y ? 1 : 0; });
+    const num = u => T && u.t
+      ? `<span class="num" title="measured front-end + back-end time · transitive headers">${ms(utime(u))} · ${u.c} h</span>`
+      : `<span class="num" title="transitive headers (incl. external and system) · transitive lines">${u.c} h · ${fmt(u.l)} L</span>`;
     el.innerHTML = `<div class="item all ${S.tu === -1 ? 'sel' : ''}" data-i="-1"><span class="name">All translation units</span><span class="num">${D.units.length}</span></div>` +
-      rows.map(u => `<div class="item ${u.n === S.tu ? 'sel' : ''}" data-i="${u.n}"><span class="dot k-tu"></span><span class="name" title="${esc(N[u.n].id)}">${esc(base(N[u.n].id))} <small>${esc(dir(N[u.n].id))}</small></span><span class="num" title="transitive headers (incl. external and system) · transitive lines">${u.c} h · ${fmt(u.l)} L</span></div>`).join('');
+      rows.map(u => `<div class="item ${u.n === S.tu ? 'sel' : ''}" data-i="${u.n}"><span class="dot k-tu"></span><span class="name" title="${esc(N[u.n].id)}">${esc(base(N[u.n].id))} <small>${esc(dir(N[u.n].id))}</small></span>${num(u)}</div>`).join('');
   } else {
     rows = N.map((n, i) => i).filter(i => !N[i].tu && visible(i) && N[i].id.toLowerCase().includes(q));
-    const key = { name: i => N[i].id, tus: i => -N[i].r.length, in: i => -IN[i].length, lines: i => -N[i].l }[S.sort];
+    const key = { name: i => N[i].id, tus: i => -N[i].r.length, in: i => -IN[i].length, lines: i => -N[i].l, time: i => -(N[i].t ? N[i].t[0] : 0) }[S.sort];
     rows.sort((a, b) => { const x = key(a), y = key(b); return x < y ? -1 : x > y ? 1 : 0; });
-    el.innerHTML = rows.map(i => `<div class="item ${i === S.sel ? 'sel' : ''}" data-i="${i}"><span class="dot k-${kindOf(i)}"></span><span class="name" title="${esc(N[i].id)}">${esc(base(N[i].id))} <small>${esc(dir(N[i].id))}</small></span><span class="num">${N[i].r.length} TU</span></div>`).join('');
+    const num = i => T && N[i].t ? `${ms(N[i].t[0])} · ${N[i].r.length} TU` : `${N[i].r.length} TU`;
+    el.innerHTML = rows.map(i => `<div class="item ${i === S.sel ? 'sel' : ''}" data-i="${i}"><span class="dot k-${kindOf(i)}"></span><span class="name" title="${esc(N[i].id)}">${esc(base(N[i].id))} <small>${esc(dir(N[i].id))}</small></span><span class="num">${num(i)}</span></div>`).join('');
   }
 }
 
@@ -222,17 +234,27 @@ function buildTree(root) {
   return build(root, 0);
 }
 
-function treeRow(t, depth) {
+function timing(root) {
+  const m = PER.get(root);
+  if (!m) return null;
+  const vals = [...m.values()].map(v => v[0]).sort((a, b) => b - a);
+  const cut = Math.max(100, vals[Math.floor(vals.length * 0.1)] || 0);
+  return { m, cut, tu: UNIT.get(root) };
+}
+
+function treeRow(t, depth, tm) {
   const row = document.createElement('div');
   const id = N[t.i].id;
-  row.className = 'tn' + (t.dup ? ' dup' : '') + (t.i === S.sel ? ' focus' : '');
+  const meas = tm && !t.dup ? (depth === 0 && tm.tu.t ? [tm.tu.t[3]] : tm.m.get(t.i)) : null;
+  row.className = 'tn' + (t.dup ? ' dup' : '') + (t.i === S.sel ? ' focus' : '') + (meas && depth > 0 && meas[0] >= tm.cut ? ' slow' : '');
   row.style.setProperty('--d', depth);
   const hasKids = t.kids.length > 0;
   row.innerHTML = `<span class="caret">${hasKids ? '▸' : ''}</span><span class="dot k-${kindOf(t.i)}"></span>` +
     `<span class="fn" data-sel="${t.i}" title="${esc(id)}"><span class="dir">${esc(dir(id))}</span><b>${esc(base(id))}</b></span>` +
     (t.line ? `<span class="ln">:${t.line}</span>` : '') +
     (t.dup ? `<span class="ln">(already included)</span>` : '') +
-    (t.size ? `<span class="cnt">+${t.size}</span>` : '');
+    (t.size ? `<span class="cnt">+${t.size}</span>` : '') +
+    (meas && meas[0] ? `<span class="ms" title="measured parse time in this TU (inclusive)">${ms(meas[0])}</span>` : '');
   const wrap = document.createElement('div');
   wrap.appendChild(row);
   if (hasKids) {
@@ -241,7 +263,7 @@ function treeRow(t, depth) {
     let built = false;
     const caret = row.querySelector('.caret');
     wrap._open = (v) => {
-      if (v && !built) { for (const k of t.kids) box.appendChild(treeRow(k, depth + 1)); built = true; }
+      if (v && !built) { for (const k of t.kids) box.appendChild(treeRow(k, depth + 1, tm)); built = true; }
       box.hidden = !v;
       caret.textContent = v ? '▾' : '▸';
     };
@@ -264,13 +286,13 @@ function renderTree() {
   el.innerHTML = '';
   const bar = document.createElement('div');
   bar.className = 'tree-bar';
-  bar.innerHTML = `<button data-a="expand">Expand all</button><button data-a="collapse">Collapse all</button><span>+N = headers first pulled in by that include</span>`;
+  bar.innerHTML = `<button data-a="expand">Expand all</button><button data-a="collapse">Collapse all</button><span>+N = headers first pulled in by that include${T ? ' · time = measured inclusive parse time in this TU; highlighted rows are the slowest 10%' : ''}</span>`;
   el.appendChild(bar);
   const tree = document.createElement('div');
   tree.className = 'tree';
   el.appendChild(tree);
   const roots = S.tu === -1 ? D.units.map(u => u.n).sort((a, b) => N[a].id < N[b].id ? -1 : 1) : [S.tu];
-  const wraps = roots.map(r => { const w = treeRow(buildTree(r), 0); tree.appendChild(w); return w; });
+  const wraps = roots.map(r => { const w = treeRow(buildTree(r), 0, timing(r)); tree.appendChild(w); return w; });
   if (S.tu !== -1 && wraps[0]._open) wraps[0]._open(true);
   bar.querySelector('[data-a=expand]').onclick = () => wraps.forEach(w => openAll(w, true));
   bar.querySelector('[data-a=collapse]').onclick = () => wraps.forEach(w => openAll(w, false));
@@ -369,6 +391,30 @@ function renderDetails() {
     (u ? `<div class="card"><div class="v">${u.c}</div><div class="l">transitive headers</div></div><div class="card"><div class="v">${fmt(u.l)}</div><div class="l">transitive lines</div></div><div class="card"><div class="v">${n.pch ? 'yes' : 'no'}</div><div class="l">uses PCH</div></div>`
        : `<div class="card"><div class="v">${n.r.length}</div><div class="l">TUs reaching it</div></div><div class="card"><div class="v">${IN[i].length}</div><div class="l">direct includers</div></div><div class="card"><div class="v">${(E[i] || []).length}</div><div class="l">direct includes</div></div>`) +
     `</div>`;
+  if (T && u && u.t) {
+    html += `<h2>Measured (${esc(T.file)})</h2><div class="cards">` +
+      `<div class="card"><div class="v">${ms(u.t[0] + u.t[1])}</div><div class="l">compile time (front + back end)</div></div>` +
+      `<div class="card"><div class="v">${ms(u.t[0])}</div><div class="l">front end (parse + semantic)</div></div>` +
+      `<div class="card"><div class="v">${ms(u.t[3])}</div><div class="l">of which: parsing the file tree</div></div>` +
+      `<div class="card"><div class="v">${ms(u.t[1])}</div><div class="l">back end (code gen)</div></div></div>`;
+    const m = PER.get(i);
+    if (m) {
+      const rows = [...m.entries()].filter(([c]) => c !== i).sort((a, b) => b[1][0] - a[1][0]).slice(0, 15)
+        .map(([c, [incl, excl]]) => `<tr><td>${nodeLabel(c)}</td><td class="n">${ms(incl)}</td><td class="n">${ms(excl)}</td><td class="dir">${esc(dir(N[c].id))}</td></tr>`);
+      html += `<h2>Most expensive includes in this TU</h2>${table(rows, ['File', 'Inclusive', 'Exclusive', 'Dir'])}`;
+    }
+  } else if (T && n.t) {
+    html += `<h2>Measured (${esc(T.file)})</h2><div class="cards">` +
+      `<div class="card"><div class="v">${ms(n.t[0])}</div><div class="l">inclusive parse time, all TUs</div></div>` +
+      `<div class="card"><div class="v">${ms(n.t[1])}</div><div class="l">exclusive parse time, all TUs</div></div>` +
+      `<div class="card"><div class="v">${n.t[2]}</div><div class="l">TUs that parsed it</div></div>` +
+      `<div class="card"><div class="v">${ms(Math.round(n.t[0] / Math.max(1, n.t[2])))}</div><div class="l">average per parsing TU</div></div></div>`;
+    const rows = [...PER.entries()].filter(([, m]) => m.has(i)).map(([t, m]) => [t, m.get(i)])
+      .sort((a, b) => b[1][0] - a[1][0]).slice(0, 15)
+      .map(([t, [incl, excl]]) => `<tr><td>${nodeLabel(t)}</td><td class="n">${ms(incl)}</td><td class="n">${ms(excl)}</td><td class="dir">${esc(dir(N[t].id))}</td></tr>`);
+    html += `<h2>Where it costs most</h2>${table(rows, ['TU', 'Inclusive', 'Exclusive', 'Dir'])}` +
+      `<div class="empty" style="padding:6px 0">Time is charged to the TU that parses the file first; TUs that load it from the PCH show no time.</div>`;
+  }
   if (S.tu !== -1 && S.tu !== i) {
     const p = pathTo(S.tu, i);
     html += `<h2>Why ${esc(base(N[S.tu].id))} includes it</h2>` + (p ? `<div class="chain">${p.map(nodeLabel).join('<span class="arr">→</span>')}</div>` : '<div class="empty">Not reachable from the selected TU.</div>');
@@ -412,6 +458,33 @@ function renderStats() {
     `<div class="two"><div><h2>Costliest headers (TUs × lines)</h2>${table(costly, ['Header', 'Cost', 'TUs', 'Lines'])}</div>` +
     `<div><h2>Include cycles</h2>${cycles || '<div class="empty">None found</div>'}</div></div>` +
     `<h2>Unresolved / system includes</h2>${table(unres, ['Spelling', 'Includers', 'Examples'])}`;
+  if (T) el.innerHTML = measuredStats(hdrs) + `<h2 style="margin-top:28px">Estimated from the include graph</h2>` + el.innerHTML;
+}
+
+function measuredStats(hdrs) {
+  const timed = D.units.filter(u => u.t).sort((a, b) => utime(b) - utime(a));
+  const lineRank = new Map(D.units.slice().sort((a, b) => b.l - a.l).map((u, k) => [u.n, k + 1]));
+  const slow = timed.slice(0, 25).map((u, k) => `<tr><td class="n">${k + 1}</td><td>${nodeLabel(u.n)}</td><td class="n">${ms(utime(u))}</td><td class="n">${ms(u.t[0])}</td><td class="n">${ms(u.t[1])}</td><td class="n">${N[u.n].pch ? 'yes' : 'no'}</td><td class="n">#${lineRank.get(u.n)}</td></tr>`);
+  const withT = N.map((n, i) => i).filter(i => N[i].t && !N[i].tu);
+  const hot = withT.slice().sort((a, b) => N[b].t[0] - N[a].t[0]).slice(0, 25)
+    .map(i => `<tr><td>${nodeLabel(i)}</td><td class="n">${ms(N[i].t[0])}</td><td class="n">${ms(N[i].t[1])}</td><td class="n">${N[i].t[2]}</td><td class="n">${ms(Math.round(N[i].t[0] / Math.max(1, N[i].t[2])))}</td></tr>`);
+  const measRank = new Map(withT.slice().sort((a, b) => N[b].t[0] - N[a].t[0]).map((i, k) => [i, k + 1]));
+  const est = hdrs.concat(N.map((n, i) => i).filter(i => N[i].k === 'external')).sort((a, b) => N[b].r.length * N[b].l - N[a].r.length * N[a].l).slice(0, 15)
+    .map((i, k) => `<tr><td class="n">#${k + 1}</td><td>${nodeLabel(i)}</td><td class="n">${fmt(N[i].r.length * N[i].l)}</td><td class="n">${N[i].t ? ms(N[i].t[0]) : '–'}</td><td class="n">${measRank.has(i) ? '#' + measRank.get(i) : '–'}</td></tr>`);
+  const um = T.unmatched.slice(0, 25).map(([p, incl, excl, n]) => `<tr><td>${esc(p)}</td><td class="n">${ms(incl)}</td><td class="n">${ms(excl)}</td><td class="n">${n}</td></tr>`);
+  return `<h2>Measured build (${esc(T.file)}${T.compiler ? ' · MSVC ' + esc(T.compiler) : ''})</h2>` +
+    `<div class="cards">` +
+    `<div class="card"><div class="v">${ms(T.wall)}</div><div class="l">wall-clock build time</div></div>` +
+    `<div class="card"><div class="v">${ms(T.fe)}</div><div class="l">front-end time, summed over TUs</div></div>` +
+    `<div class="card"><div class="v">${ms(T.be)}</div><div class="l">back-end time, summed over TUs</div></div>` +
+    `<div class="card"><div class="v">${T.invocations}</div><div class="l">tool invocations</div></div>` +
+    `<div class="card"><div class="v">${T.timelines}</div><div class="l">parallel timelines</div></div>` +
+    `<div class="card"><div class="v">${ms(T.link)}</div><div class="l">link / lib time</div></div>` +
+    `</div>` +
+    `<div class="two"><div><h2>Slowest translation units</h2>${table(slow, ['#', 'TU', 'Total', 'Front end', 'Back end', 'PCH', 'Line rank'])}</div>` +
+    `<div><h2>Most expensive headers (measured, inclusive)</h2>${table(hot, ['Header', 'Inclusive', 'Exclusive', 'TUs', 'Per TU'])}</div></div>` +
+    `<div class="two"><div><h2>Estimate vs. measurement</h2>${table(est, ['Est. rank', 'Header', 'Est. cost (TUs × lines)', 'Measured', 'Measured rank'])}</div>` +
+    `<div><h2>Expensive files outside the graph (vendor internals, STL)</h2>${table(um, ['File', 'Inclusive', 'Exclusive', 'TUs'])}</div></div>`;
 }
 
 function renderTitle() {
