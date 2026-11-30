@@ -132,6 +132,9 @@ ExampleProjects/Sandbox/Sandbox.vcxproj
 /generateprojects.sh
 /DuinEditor/data/editor_cfg.toml
 
+.cache/daslang
+
 # Tools output
 tools/DependencyMapper/out/
+tools/DependencyMapper/snapshots/
 **/__pycache__/
