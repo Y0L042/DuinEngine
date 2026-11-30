@@ -118,12 +118,14 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:a9727e187ce70288d3907a575ceeddf8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the engine/core logger.  <br /></td></tr>
 <tr class="memitem:a5cd570ed897c5c3ada2cc4c3e4c72682" id="r_a5cd570ed897c5c3ada2cc4c3e4c72682"><td class="memItemLeft" align="right" valign="top">static std::shared_ptr&lt; spdlog::logger &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5cd570ed897c5c3ada2cc4c3e4c72682">GetClientLogger</a> ()</td></tr>
 <tr class="memdesc:a5cd570ed897c5c3ada2cc4c3e4c72682"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the client/application logger.  <br /></td></tr>
+<tr class="memitem:aea126a6242b0154133eac18250d5fba0" id="r_aea126a6242b0154133eac18250d5fba0"><td class="memItemLeft" align="right" valign="top">static std::shared_ptr&lt; spdlog::logger &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea126a6242b0154133eac18250d5fba0">GetDasLogger</a> ()</td></tr>
+<tr class="memdesc:aea126a6242b0154133eac18250d5fba0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the daslang logger (compiler and script output).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Logging system manager. </p>
 <p>Initializes and provides access to spdlog loggers. The engine calls <a class="el" href="#afb090b3f767bb798a8303b8fcf5ec18b" title="Initializes the logging system. Called automatically.">Init()</a> automatically; user code should use the DN_* macros. </p>
 
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00037">37</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00038">38</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a5cd570ed897c5c3ada2cc4c3e4c72682" name="a5cd570ed897c5c3ada2cc4c3e4c72682"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5cd570ed897c5c3ada2cc4c3e4c72682">&#9670;&#160;</a></span>GetClientLogger()</h2>
@@ -150,7 +152,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Returns the client/application logger. </p>
 
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00055">55</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00056">56</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -179,7 +181,36 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Returns the engine/core logger. </p>
 
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00044">44</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00045">45</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+
+</div>
+</div>
+<a id="aea126a6242b0154133eac18250d5fba0" name="aea126a6242b0154133eac18250d5fba0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea126a6242b0154133eac18250d5fba0">&#9670;&#160;</a></span>GetDasLogger()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; spdlog::logger &gt; &amp; duin::Log::GetDasLogger </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the daslang logger (compiler and script output). </p>
+
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00067">67</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -208,7 +239,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Initializes the logging system. Called automatically. </p>
 
-<p class="definition">Definition at line <a class="el" href="DNLog_8cpp_source.html#l00042">42</a> of file <a class="el" href="DNLog_8cpp_source.html">DNLog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8cpp_source.html#l00045">45</a> of file <a class="el" href="DNLog_8cpp_source.html">DNLog.cpp</a>.</p>
 
 </div>
 </div>

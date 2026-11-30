@@ -68,6 +68,9 @@ var hierarchy =
     [ "DataIterator", "classDataIterator.html", null ],
     [ "duin::JSONValue::DataIterator", "classduin_1_1JSONValue_1_1DataIterator.html", null ],
     [ "DdVertex", "structDdVertex.html", null ],
+    [ "das::DebugAgent", null, [
+      [ "duin::DasLogAgent", "classduin_1_1DasLogAgent.html", null ]
+    ] ],
     [ "duin::ECSComponent::DebugCapsuleComponent", "structduin_1_1ECSComponent_1_1DebugCapsuleComponent.html", null ],
     [ "duin::DebugConsole", "classduin_1_1DebugConsole.html", null ],
     [ "duin::ECSComponent::DebugCubeComponent", "structduin_1_1ECSComponent_1_1DebugCubeComponent.html", null ],

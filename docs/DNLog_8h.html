@@ -170,14 +170,33 @@ Macros</h2></td></tr>
 <tr class="memitem:aa8398d16eaedec1048066d53ba80d239" id="r_aa8398d16eaedec1048066d53ba80d239"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8398d16eaedec1048066d53ba80d239">DN_DEBUG_IF</a>(condition, ...)</td></tr>
 <tr class="memitem:aceead3b16f292abd55a1c6de024a19ee" id="r_aceead3b16f292abd55a1c6de024a19ee"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aceead3b16f292abd55a1c6de024a19ee">DN_INFO_IF</a>(condition, ...)</td></tr>
 <tr class="memitem:aa044026627c5373f6f441a29a0360425" id="r_aa044026627c5373f6f441a29a0360425"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa044026627c5373f6f441a29a0360425">DN_TRACE_IF</a>(condition, ...)</td></tr>
+<tr id="define-members-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Daslang Log Macros</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>For forwarding daslang compiler/runtime output. Calls the logger directly instead of SPDLOG_LOGGER_*, since the C++ source location would always be the forwarding hook. </p>
+</div></td></tr>
+<tr class="memitem:a5c2a5e5f7ad4541f433d5e9f94fac53f" id="r_a5c2a5e5f7ad4541f433d5e9f94fac53f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c2a5e5f7ad4541f433d5e9f94fac53f">DN_DAS_FATAL</a>(...)</td></tr>
+<tr class="memitem:aabf28da04f444786e07de29cbf57717f" id="r_aabf28da04f444786e07de29cbf57717f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aabf28da04f444786e07de29cbf57717f">DN_DAS_ERROR</a>(...)</td></tr>
+<tr class="memitem:a812a70d2b4b4ee1151b7d1ea2d5526c8" id="r_a812a70d2b4b4ee1151b7d1ea2d5526c8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a812a70d2b4b4ee1151b7d1ea2d5526c8">DN_DAS_WARN</a>(...)</td></tr>
+<tr class="memitem:a2c7277b2402dde7d891c44b554a05f8b" id="r_a2c7277b2402dde7d891c44b554a05f8b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c7277b2402dde7d891c44b554a05f8b">DN_DAS_DEBUG</a>(...)</td></tr>
+<tr class="memitem:afee3df84361fb95bca2a0de48e1ac6f0" id="r_afee3df84361fb95bca2a0de48e1ac6f0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afee3df84361fb95bca2a0de48e1ac6f0">DN_DAS_INFO</a>(...)</td></tr>
+<tr class="memitem:a4b7e5baf612f28e1a125eb8e36250b52" id="r_a4b7e5baf612f28e1a125eb8e36250b52"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b7e5baf612f28e1a125eb8e36250b52">DN_DAS_TRACE</a>(...)</td></tr>
+<tr id="define-members-5" class="groupHeader"><td colspan="2"><div class="groupHeader">Daslang Conditional Log Macros</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>Log at the given level only when <code class="param">condition</code> is true. </p>
+</div></td></tr>
+<tr class="memitem:a7f7aa5c3635fb0fd74a3397f6dc11f12" id="r_a7f7aa5c3635fb0fd74a3397f6dc11f12"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f7aa5c3635fb0fd74a3397f6dc11f12">DN_DAS_FATAL_IF</a>(condition, ...)</td></tr>
+<tr class="memitem:ab154f5e40f2779fa91dd9e5a57f39728" id="r_ab154f5e40f2779fa91dd9e5a57f39728"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab154f5e40f2779fa91dd9e5a57f39728">DN_DAS_ERROR_IF</a>(condition, ...)</td></tr>
+<tr class="memitem:a77c0b400f370f1b4b129b2762cf5b6b5" id="r_a77c0b400f370f1b4b129b2762cf5b6b5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77c0b400f370f1b4b129b2762cf5b6b5">DN_DAS_WARN_IF</a>(condition, ...)</td></tr>
+<tr class="memitem:a9317865c1e4f4f0cac8e761af9732211" id="r_a9317865c1e4f4f0cac8e761af9732211"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9317865c1e4f4f0cac8e761af9732211">DN_DAS_DEBUG_IF</a>(condition, ...)</td></tr>
+<tr class="memitem:ac481737571840cc08f50a26feeb7c1ad" id="r_ac481737571840cc08f50a26feeb7c1ad"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac481737571840cc08f50a26feeb7c1ad">DN_DAS_INFO_IF</a>(condition, ...)</td></tr>
+<tr class="memitem:a5ecb303e763946ad1219935683364171" id="r_a5ecb303e763946ad1219935683364171"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ecb303e763946ad1219935683364171">DN_DAS_TRACE_IF</a>(condition, ...)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Logging system and macros. </p>
-<p>Provides logging functionality via spdlog. Two loggers are available:</p><ul>
+<p>Provides logging functionality via spdlog. Three loggers are available:</p><ul>
 <li>Core logger (DN_CORE_*) for engine internals</li>
 <li>Client logger (DN_*) for application code</li>
+<li>Daslang logger (DN_DAS_*) for daslang compiler and script output</li>
 </ul>
-<p>Log levels from most to least severe: FATAL, ERROR, WARN, INFO, TRACE</p>
+<p>Log levels from most to least severe: FATAL, ERROR, WARN, DEBUG, INFO, TRACE</p>
 <p>Define DN_DISABLE_ALL_LOGGING before including to disable logging.</p>
 <div class="fragment"><div class="line">DN_INFO(<span class="stringliteral">&quot;Player {} scored {} points&quot;</span>, playerName, score);</div>
 <div class="line">DN_CORE_ERROR(<span class="stringliteral">&quot;Failed to load resource: {}&quot;</span>, path);</div>
@@ -199,9 +218,9 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">SPDLOG_LOGGER_DEBUG(<a class="code hl_function" href="classduin_1_1Log.html#a9727e187ce70288d3907a575ceeddf8f">::duin::Log::GetCoreLogger</a>(), __VA_ARGS__)</div>
-<div class="ttc" id="aclassduin_1_1Log_html_a9727e187ce70288d3907a575ceeddf8f"><div class="ttname"><a href="classduin_1_1Log.html#a9727e187ce70288d3907a575ceeddf8f">duin::Log::GetCoreLogger</a></div><div class="ttdeci">static std::shared_ptr&lt; spdlog::logger &gt; &amp; GetCoreLogger()</div><div class="ttdoc">Returns the engine/core logger.</div><div class="ttdef"><b>Definition</b> <a href="DNLog_8h_source.html#l00044">DNLog.h:44</a></div></div>
+<div class="ttc" id="aclassduin_1_1Log_html_a9727e187ce70288d3907a575ceeddf8f"><div class="ttname"><a href="classduin_1_1Log.html#a9727e187ce70288d3907a575ceeddf8f">duin::Log::GetCoreLogger</a></div><div class="ttdeci">static std::shared_ptr&lt; spdlog::logger &gt; &amp; GetCoreLogger()</div><div class="ttdoc">Returns the engine/core logger.</div><div class="ttdef"><b>Definition</b> <a href="DNLog_8h_source.html#l00045">DNLog.h:45</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00128">128</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00169">169</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -226,7 +245,7 @@ Macros</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
 <div class="line">    DN_CORE_DEBUG(__VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00147">147</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00188">188</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -246,7 +265,7 @@ Macros</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">SPDLOG_LOGGER_ERROR(<a class="code hl_function" href="classduin_1_1Log.html#a9727e187ce70288d3907a575ceeddf8f">::duin::Log::GetCoreLogger</a>(), __VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00126">126</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00167">167</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -271,7 +290,7 @@ Macros</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
 <div class="line">    DN_CORE_ERROR(__VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00141">141</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00182">182</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -291,7 +310,7 @@ Macros</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">SPDLOG_LOGGER_CRITICAL(<a class="code hl_function" href="classduin_1_1Log.html#a9727e187ce70288d3907a575ceeddf8f">::duin::Log::GetCoreLogger</a>(), __VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00125">125</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00166">166</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -316,7 +335,7 @@ Macros</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
 <div class="line">    DN_CORE_FATAL(__VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00138">138</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00179">179</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -336,7 +355,7 @@ Macros</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">SPDLOG_LOGGER_INFO(<a class="code hl_function" href="classduin_1_1Log.html#a9727e187ce70288d3907a575ceeddf8f">::duin::Log::GetCoreLogger</a>(), __VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00129">129</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00170">170</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -361,7 +380,7 @@ Macros</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
 <div class="line">    DN_CORE_INFO(__VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00150">150</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00191">191</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -381,7 +400,7 @@ Macros</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">SPDLOG_LOGGER_TRACE(<a class="code hl_function" href="classduin_1_1Log.html#a9727e187ce70288d3907a575ceeddf8f">::duin::Log::GetCoreLogger</a>(), __VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00130">130</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00171">171</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -406,7 +425,7 @@ Macros</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
 <div class="line">    DN_CORE_TRACE(__VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00153">153</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00194">194</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -426,7 +445,7 @@ Macros</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">SPDLOG_LOGGER_WARN(<a class="code hl_function" href="classduin_1_1Log.html#a9727e187ce70288d3907a575ceeddf8f">::duin::Log::GetCoreLogger</a>(), __VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00127">127</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00168">168</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -451,7 +470,278 @@ Macros</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
 <div class="line">    DN_CORE_WARN(__VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00144">144</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00185">185</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+
+</div>
+</div>
+<a id="a2c7277b2402dde7d891c44b554a05f8b" name="a2c7277b2402dde7d891c44b554a05f8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c7277b2402dde7d891c44b554a05f8b">&#9670;&#160;</a></span>DN_DAS_DEBUG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DN_DAS_DEBUG</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="classduin_1_1Log.html#aea126a6242b0154133eac18250d5fba0">::duin::Log::GetDasLogger</a>()-&gt;debug(__VA_ARGS__)</div>
+<div class="ttc" id="aclassduin_1_1Log_html_aea126a6242b0154133eac18250d5fba0"><div class="ttname"><a href="classduin_1_1Log.html#aea126a6242b0154133eac18250d5fba0">duin::Log::GetDasLogger</a></div><div class="ttdeci">static std::shared_ptr&lt; spdlog::logger &gt; &amp; GetDasLogger()</div><div class="ttdoc">Returns the daslang logger (compiler and script output).</div><div class="ttdef"><b>Definition</b> <a href="DNLog_8h_source.html#l00067">DNLog.h:67</a></div></div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00246">246</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+
+</div>
+</div>
+<a id="a9317865c1e4f4f0cac8e761af9732211" name="a9317865c1e4f4f0cac8e761af9732211"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9317865c1e4f4f0cac8e761af9732211">&#9670;&#160;</a></span>DN_DAS_DEBUG_IF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DN_DAS_DEBUG_IF</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>condition</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
+<div class="line">    DN_DAS_DEBUG(__VA_ARGS__)</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00265">265</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+
+</div>
+</div>
+<a id="aabf28da04f444786e07de29cbf57717f" name="aabf28da04f444786e07de29cbf57717f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabf28da04f444786e07de29cbf57717f">&#9670;&#160;</a></span>DN_DAS_ERROR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DN_DAS_ERROR</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="classduin_1_1Log.html#aea126a6242b0154133eac18250d5fba0">::duin::Log::GetDasLogger</a>()-&gt;error(__VA_ARGS__)</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00244">244</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+
+</div>
+</div>
+<a id="ab154f5e40f2779fa91dd9e5a57f39728" name="ab154f5e40f2779fa91dd9e5a57f39728"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab154f5e40f2779fa91dd9e5a57f39728">&#9670;&#160;</a></span>DN_DAS_ERROR_IF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DN_DAS_ERROR_IF</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>condition</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
+<div class="line">    DN_DAS_ERROR(__VA_ARGS__)</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00259">259</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+
+</div>
+</div>
+<a id="a5c2a5e5f7ad4541f433d5e9f94fac53f" name="a5c2a5e5f7ad4541f433d5e9f94fac53f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c2a5e5f7ad4541f433d5e9f94fac53f">&#9670;&#160;</a></span>DN_DAS_FATAL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DN_DAS_FATAL</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="classduin_1_1Log.html#aea126a6242b0154133eac18250d5fba0">::duin::Log::GetDasLogger</a>()-&gt;critical(__VA_ARGS__)</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00243">243</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+
+</div>
+</div>
+<a id="a7f7aa5c3635fb0fd74a3397f6dc11f12" name="a7f7aa5c3635fb0fd74a3397f6dc11f12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f7aa5c3635fb0fd74a3397f6dc11f12">&#9670;&#160;</a></span>DN_DAS_FATAL_IF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DN_DAS_FATAL_IF</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>condition</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
+<div class="line">    DN_DAS_FATAL(__VA_ARGS__)</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00256">256</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+
+</div>
+</div>
+<a id="afee3df84361fb95bca2a0de48e1ac6f0" name="afee3df84361fb95bca2a0de48e1ac6f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afee3df84361fb95bca2a0de48e1ac6f0">&#9670;&#160;</a></span>DN_DAS_INFO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DN_DAS_INFO</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="classduin_1_1Log.html#aea126a6242b0154133eac18250d5fba0">::duin::Log::GetDasLogger</a>()-&gt;info(__VA_ARGS__)</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00247">247</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+
+</div>
+</div>
+<a id="ac481737571840cc08f50a26feeb7c1ad" name="ac481737571840cc08f50a26feeb7c1ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac481737571840cc08f50a26feeb7c1ad">&#9670;&#160;</a></span>DN_DAS_INFO_IF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DN_DAS_INFO_IF</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>condition</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
+<div class="line">    DN_DAS_INFO(__VA_ARGS__)</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00268">268</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+
+</div>
+</div>
+<a id="a4b7e5baf612f28e1a125eb8e36250b52" name="a4b7e5baf612f28e1a125eb8e36250b52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b7e5baf612f28e1a125eb8e36250b52">&#9670;&#160;</a></span>DN_DAS_TRACE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DN_DAS_TRACE</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="classduin_1_1Log.html#aea126a6242b0154133eac18250d5fba0">::duin::Log::GetDasLogger</a>()-&gt;trace(__VA_ARGS__)</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00248">248</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+
+</div>
+</div>
+<a id="a5ecb303e763946ad1219935683364171" name="a5ecb303e763946ad1219935683364171"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ecb303e763946ad1219935683364171">&#9670;&#160;</a></span>DN_DAS_TRACE_IF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DN_DAS_TRACE_IF</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>condition</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
+<div class="line">    DN_DAS_TRACE(__VA_ARGS__)</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00271">271</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+
+</div>
+</div>
+<a id="a812a70d2b4b4ee1151b7d1ea2d5526c8" name="a812a70d2b4b4ee1151b7d1ea2d5526c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a812a70d2b4b4ee1151b7d1ea2d5526c8">&#9670;&#160;</a></span>DN_DAS_WARN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DN_DAS_WARN</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="classduin_1_1Log.html#aea126a6242b0154133eac18250d5fba0">::duin::Log::GetDasLogger</a>()-&gt;warn(__VA_ARGS__)</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00245">245</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+
+</div>
+</div>
+<a id="a77c0b400f370f1b4b129b2762cf5b6b5" name="a77c0b400f370f1b4b129b2762cf5b6b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77c0b400f370f1b4b129b2762cf5b6b5">&#9670;&#160;</a></span>DN_DAS_WARN_IF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DN_DAS_WARN_IF</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>condition</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
+<div class="line">    DN_DAS_WARN(__VA_ARGS__)</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00262">262</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -470,9 +760,9 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">SPDLOG_LOGGER_DEBUG(<a class="code hl_function" href="classduin_1_1Log.html#a5cd570ed897c5c3ada2cc4c3e4c72682">::duin::Log::GetClientLogger</a>(), __VA_ARGS__)</div>
-<div class="ttc" id="aclassduin_1_1Log_html_a5cd570ed897c5c3ada2cc4c3e4c72682"><div class="ttname"><a href="classduin_1_1Log.html#a5cd570ed897c5c3ada2cc4c3e4c72682">duin::Log::GetClientLogger</a></div><div class="ttdeci">static std::shared_ptr&lt; spdlog::logger &gt; &amp; GetClientLogger()</div><div class="ttdoc">Returns the client/application logger.</div><div class="ttdef"><b>Definition</b> <a href="DNLog_8h_source.html#l00055">DNLog.h:55</a></div></div>
+<div class="ttc" id="aclassduin_1_1Log_html_a5cd570ed897c5c3ada2cc4c3e4c72682"><div class="ttname"><a href="classduin_1_1Log.html#a5cd570ed897c5c3ada2cc4c3e4c72682">duin::Log::GetClientLogger</a></div><div class="ttdeci">static std::shared_ptr&lt; spdlog::logger &gt; &amp; GetClientLogger()</div><div class="ttdoc">Returns the client/application logger.</div><div class="ttdef"><b>Definition</b> <a href="DNLog_8h_source.html#l00056">DNLog.h:56</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00166">166</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00207">207</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -497,7 +787,7 @@ Macros</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
 <div class="line">    DN_DEBUG(__VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00185">185</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00226">226</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -517,7 +807,7 @@ Macros</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">SPDLOG_LOGGER_ERROR(<a class="code hl_function" href="classduin_1_1Log.html#a5cd570ed897c5c3ada2cc4c3e4c72682">::duin::Log::GetClientLogger</a>(), __VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00164">164</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00205">205</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -542,7 +832,7 @@ Macros</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
 <div class="line">    DN_ERROR(__VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00179">179</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00220">220</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -562,7 +852,7 @@ Macros</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">SPDLOG_LOGGER_CRITICAL(<a class="code hl_function" href="classduin_1_1Log.html#a5cd570ed897c5c3ada2cc4c3e4c72682">::duin::Log::GetClientLogger</a>(), __VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00163">163</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00204">204</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -587,7 +877,7 @@ Macros</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
 <div class="line">    DN_FATAL(__VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00176">176</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00217">217</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -607,7 +897,7 @@ Macros</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">SPDLOG_LOGGER_INFO(<a class="code hl_function" href="classduin_1_1Log.html#a5cd570ed897c5c3ada2cc4c3e4c72682">::duin::Log::GetClientLogger</a>(), __VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00167">167</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00208">208</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -632,7 +922,7 @@ Macros</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
 <div class="line">    DN_INFO(__VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00188">188</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00229">229</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -652,7 +942,7 @@ Macros</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">SPDLOG_LOGGER_TRACE(<a class="code hl_function" href="classduin_1_1Log.html#a5cd570ed897c5c3ada2cc4c3e4c72682">::duin::Log::GetClientLogger</a>(), __VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00168">168</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00209">209</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -677,7 +967,7 @@ Macros</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
 <div class="line">    DN_TRACE(__VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00191">191</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00232">232</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -697,7 +987,7 @@ Macros</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">SPDLOG_LOGGER_WARN(<a class="code hl_function" href="classduin_1_1Log.html#a5cd570ed897c5c3ada2cc4c3e4c72682">::duin::Log::GetClientLogger</a>(), __VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00165">165</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00206">206</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>
@@ -722,7 +1012,7 @@ Macros</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (condition)                                                                                                     \</div>
 <div class="line">    DN_WARN(__VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00182">182</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DNLog_8h_source.html#l00223">223</a> of file <a class="el" href="DNLog_8h_source.html">DNLog.h</a>.</p>
 
 </div>
 </div>

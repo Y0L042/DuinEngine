@@ -1,5 +1,7 @@
 var NAVTREEINDEX1 =
 {
+"Shader_8h_source.html":[6,0,1,0,7,16],
+"SignalConnections_8h.html":[3,0,2,0],
 "Signal_8cpp_source.html":[6,0,1,0,2,4,0],
 "Signal_8h_source.html":[6,0,1,0,2,4,1],
 "SignalsModule_8h_source.html":[6,0,1,0,2,4,3],
@@ -157,6 +159,8 @@ var NAVTREEINDEX1 =
 "classduin_1_1ConvexMeshGeometry.html":[5,0,0,99],
 "classduin_1_1CylinderRenderShape.html":[4,0,0,125],
 "classduin_1_1CylinderRenderShape.html":[5,0,0,127],
+"classduin_1_1DasLogAgent.html":[4,0,0,153],
+"classduin_1_1DasLogAgent.html":[5,0,0,155],
 "classduin_1_1DebugConsole.html":[4,0,0,11],
 "classduin_1_1DebugConsole.html":[5,0,0,13],
 "classduin_1_1DebugWatchlist.html":[4,0,0,12],
@@ -245,9 +249,5 @@ var NAVTREEINDEX1 =
 "classduin_1_1Entity.html#a2f2c9e905e744447ae99aa2144614168":[4,0,0,47,27],
 "classduin_1_1Entity.html#a2f2c9e905e744447ae99aa2144614168":[5,0,0,49,27],
 "classduin_1_1Entity.html#a2f7b4220240ff89391d48616449fbeb9":[4,0,0,47,43],
-"classduin_1_1Entity.html#a2f7b4220240ff89391d48616449fbeb9":[5,0,0,49,43],
-"classduin_1_1Entity.html#a313e26abd8b3f83e2147c7c8f7b9ded9":[4,0,0,47,40],
-"classduin_1_1Entity.html#a313e26abd8b3f83e2147c7c8f7b9ded9":[5,0,0,49,40],
-"classduin_1_1Entity.html#a3358c512f3fb73bf4806d72b29541fe3":[4,0,0,47,50],
-"classduin_1_1Entity.html#a3358c512f3fb73bf4806d72b29541fe3":[5,0,0,49,50]
+"classduin_1_1Entity.html#a2f7b4220240ff89391d48616449fbeb9":[5,0,0,49,43]
 };

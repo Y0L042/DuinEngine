@@ -189,6 +189,7 @@ var annotated_dup =
       [ "SceneDefinition", "classduin_1_1SceneDefinition.html", null ],
       [ "ExternalSceneDependency", "classduin_1_1ExternalSceneDependency.html", null ],
       [ "GameScript", "classduin_1_1GameScript.html", null ],
+      [ "DasLogAgent", "classduin_1_1DasLogAgent.html", null ],
       [ "Diagnostic", "structduin_1_1Diagnostic.html", null ],
       [ "Script", "classduin_1_1Script.html", null ],
       [ "ScriptContext", "classduin_1_1ScriptContext.html", null ],

@@ -1,5 +1,9 @@
 var NAVTREEINDEX7 =
 {
+"structImGui__ImplSDL3__Data.html":[5,0,74],
+"structImGui__ImplSDL3__ViewportData.html":[5,0,75],
+"structImGui__ImplStbTrueType__FontSrcData.html":[5,0,76],
+"structImLightRig_1_1Light.html":[5,0,6,0],
 "structImNewWrapper.html":[5,0,182],
 "structImPool.html":[5,0,183],
 "structImRect.html":[5,0,184],
@@ -75,8 +79,8 @@ var NAVTREEINDEX7 =
 "structduin_1_1ConeRenderGeometry.html":[5,0,0,117],
 "structduin_1_1CylinderRenderGeometry.html":[4,0,0,116],
 "structduin_1_1CylinderRenderGeometry.html":[5,0,0,118],
-"structduin_1_1Diagnostic.html":[4,0,0,153],
-"structduin_1_1Diagnostic.html":[5,0,0,155],
+"structduin_1_1Diagnostic.html":[4,0,0,154],
+"structduin_1_1Diagnostic.html":[5,0,0,156],
 "structduin_1_1DiskRenderGeometry.html":[4,0,0,117],
 "structduin_1_1DiskRenderGeometry.html":[5,0,0,119],
 "structduin_1_1ECSComponent_1_1CubeComponent.html":[5,0,0,0,10],
@@ -245,9 +249,5 @@ var NAVTREEINDEX7 =
 "structduin_1_1Process.html":[3,0,7],
 "structduin_1_1Process.html#a124d0409bd95d93375dbd72dd0e46508":[3,0,7,0],
 "structduin_1_1Process.html#a42e88dc924726c43680dc5bc16a7090c":[3,0,7,3],
-"structduin_1_1Process.html#a95979bc0b00ac76ad4b46f01477381a0":[3,0,7,1],
-"structduin_1_1Process.html#ac66f5d4da514a0d52540d5caf27136b4":[3,0,7,4],
-"structduin_1_1Process.html#accf10f9e520b9ed02de541869603852d":[3,0,7,2],
-"structduin_1_1PxBox.html":[4,0,0,68],
-"structduin_1_1PxBox.html":[5,0,0,70]
+"structduin_1_1Process.html#a95979bc0b00ac76ad4b46f01477381a0":[3,0,7,1]
 };

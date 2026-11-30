@@ -1,5 +1,9 @@
 var NAVTREEINDEX6 =
 {
+"namespaceduin_1_1fs.html#a052aad8d83781d9d0355bdd754c08334":[4,0,0,1,18],
+"namespaceduin_1_1fs.html#a08310e525fc80e8d8f652941344677de":[4,0,0,1,11],
+"namespaceduin_1_1fs.html#a17fd6691c1dc6c88412a73e29cd0f12c":[4,0,0,1,29],
+"namespaceduin_1_1fs.html#a25d3c399f603a9b71bb66122a2fb8ccf":[4,0,0,1,35],
 "namespaceduin_1_1fs.html#a2f90dd0cb76b88f2f4a2ee1f2d3481df":[4,0,0,1,32],
 "namespaceduin_1_1fs.html#a34824b1612a2df17c4382d1a40d67c25":[4,0,0,1,12],
 "namespaceduin_1_1fs.html#a3d87bfc1b1996e671a6c036c7808344b":[4,0,0,1,10],
@@ -245,9 +249,5 @@ var NAVTREEINDEX6 =
 "structImGuiWindowDockStyle.html":[5,0,178],
 "structImGuiWindowSettings.html":[5,0,179],
 "structImGuiWindowStackData.html":[5,0,180],
-"structImGuiWindowTempData.html":[5,0,181],
-"structImGui__ImplSDL3__Data.html":[5,0,74],
-"structImGui__ImplSDL3__ViewportData.html":[5,0,75],
-"structImGui__ImplStbTrueType__FontSrcData.html":[5,0,76],
-"structImLightRig_1_1Light.html":[5,0,6,0]
+"structImGuiWindowTempData.html":[5,0,181]
 };
