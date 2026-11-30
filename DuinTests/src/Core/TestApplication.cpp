@@ -1,4 +1,5 @@
 #include <Duin/Core/Application.h>
+#include <Duin/Core/Globals.h>
 #include <Duin/Core/Debug/DNLog.h>
 #include <Duin/Objects/GameObject.h>
 #include <Duin/Core/Window/WindowManager.h>
