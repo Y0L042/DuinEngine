@@ -27,12 +27,18 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=HERE / "out" / "depmap.html")
     ap.add_argument("--json", action="store_true", help="also write the raw graph next to the HTML")
     ap.add_argument("--open", action="store_true", help="open the result in the default browser")
+    ap.add_argument("--trace", type=Path, default=None, help="C++ Build Insights .etl trace (from VS Build Insights or vcperf) to overlay measured times")
+    ap.add_argument("--manifest", type=Path, default=None, help="path to CppBuildInsightsEtw.xml (default: found in the Visual Studio install)")
     args = ap.parse_args()
 
     start = time.perf_counter()
     project = load_project(args.project, args.config, args.source_root)
     graph = build_graph(project, ROOT, args.expand_external)
-    data = to_json(graph)
+    trace = None
+    if args.trace:
+        from depmap.buildtrace import load_trace
+        trace = load_trace(args.trace, args.manifest)
+    data = to_json(graph, trace)
     render(data, args.out)
     if args.json:
         args.out.with_suffix(".json").write_text(json.dumps(data, indent=1), encoding="utf-8")
@@ -44,6 +50,11 @@ def main() -> int:
     summary = ", ".join(f"{v} {k}" for k, v in sorted(kinds.items()))
     print(f"{project.name} [{args.config}]: {len(graph.units)} TUs, {summary}, "
           f"{len(graph.cycles)} cycles ({time.perf_counter() - start:.2f}s)")
+    if trace is not None:
+        t = data["trace"]
+        print(f"trace {t['file']}: {t['matched']}/{t['tus']} TUs matched, {t['files']} included files, "
+              f"wall {t['wall'] / 1000:.1f}s, front-end {t['fe'] / 1000:.0f}s, back-end {t['be'] / 1000:.0f}s "
+              f"(summed over TUs), {t['timelines']} timelines")
     print(f"wrote {args.out}")
     if args.open:
         webbrowser.open(args.out.resolve().as_uri())
