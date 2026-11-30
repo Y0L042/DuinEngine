@@ -186,10 +186,8 @@ class SignalImpl
 
     bool Emit(types... args)
     {
-        DN_CORE_WARN_IF(emitExecuting_,
-                         "Recursive infinite emission detected! Do not re-emit signal while it is still emitting");
-        //DN_CORE_ASSERT(!emitExecuting_,
-        //               "Recursive infinite emission detected! Do not re-emit signal while it is still emitting");
+        DN_CORE_WARN_IF(
+            emitExecuting_, "Recursive infinite emission detected! Do not re-emit signal while it is still emitting");
 
         if (!emitExecuting_)
         {
