@@ -35,6 +35,7 @@ libdirs(prependRoot(SolutionRoot, global_libdirs))
 defines(global_defines)
 defines
 {
+    "NOMINMAX",
     "DN_ALLOW_ASSERT_FAILS",
     "DN_HEADLESS",
     "DN_TESTING",
