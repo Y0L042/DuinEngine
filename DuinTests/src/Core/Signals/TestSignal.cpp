@@ -1524,6 +1524,174 @@ TEST_SUITE("Signal - Core")
         CHECK(aHitLimit == true); // A's depth guard was triggered from inside C
     }
 
-} // TEST_SUITE("Signal - Core")
+}
+
+TEST_SUITE("Signal - Deferred Connections")
+{
+    TEST_CASE("Connect during Emit: new listener skips the current Emit and fires on the next")
+    {
+        duin::Signal<int> sig;
+        int newCalls = 0;
+        bool connected = false;
+        sig.Connect([&](int) {
+            if (connected)
+                return;
+            connected = true;
+            sig.Connect([&](int) { ++newCalls; });
+        });
+
+        sig.Emit(0);
+        CHECK(newCalls == 0);
+        CHECK(sig.GetListenerCount() == 2);
+
+        sig.Emit(1);
+        CHECK(newCalls == 1);
+    }
+
+    TEST_CASE("ConnectScoped during Emit: fires on the next Emit and its handle still disconnects it")
+    {
+        duin::Signal<int> sig;
+        std::shared_ptr<duin::ScopedConnection> handle;
+        int calls = 0;
+        sig.Connect([&](int) {
+            if (!handle)
+                handle = sig.ConnectScoped([&](int) { ++calls; });
+        });
+
+        sig.Emit(0);
+        CHECK(calls == 0);
+
+        sig.Emit(1);
+        CHECK(calls == 1);
+
+        handle.reset();
+        sig.Emit(2);
+        CHECK(calls == 1);
+        CHECK(sig.GetListenerCount() == 1);
+    }
+
+    TEST_CASE("Connect then Disconnect in the same Emit: the disconnected listener never fires")
+    {
+        duin::Signal<int> sig;
+        int keptCalls = 0;
+        int droppedCalls = 0;
+        bool done = false;
+        sig.Connect([&](int) {
+            if (done)
+                return;
+            done = true;
+            sig.Connect([&](int) { ++keptCalls; });
+            duin::UUID dropped = sig.Connect([&](int) { ++droppedCalls; });
+            sig.Disconnect(dropped);
+        });
+
+        sig.Emit(0);
+        sig.Emit(1);
+
+        CHECK(keptCalls == 1);
+        CHECK(droppedCalls == 0);
+        CHECK(sig.GetListenerCount() == 2);
+    }
+
+    TEST_CASE("ConnectScoped then drop the handle in the same Emit: the dropped listener never fires")
+    {
+        duin::Signal<int> sig;
+        int keptCalls = 0;
+        int droppedCalls = 0;
+        bool done = false;
+        sig.Connect([&](int) {
+            if (done)
+                return;
+            done = true;
+            sig.Connect([&](int) { ++keptCalls; });
+            auto handle = sig.ConnectScoped([&](int) { ++droppedCalls; });
+            handle.reset();
+        });
+
+        sig.Emit(0);
+        sig.Emit(1);
+
+        CHECK(keptCalls == 1);
+        CHECK(droppedCalls == 0);
+        CHECK(sig.GetListenerCount() == 2);
+    }
+
+    TEST_CASE("DisconnectAll during Emit: drops listeners queued before it, keeps listeners queued after it")
+    {
+        duin::Signal<int> sig;
+        int ownerCalls = 0;
+        int beforeCalls = 0;
+        int afterCalls = 0;
+        bool done = false;
+        sig.Connect([&](int) {
+            ++ownerCalls;
+            if (done)
+                return;
+            done = true;
+            sig.Connect([&](int) { ++beforeCalls; });
+            sig.DisconnectAll();
+            sig.Connect([&](int) { ++afterCalls; });
+        });
+
+        sig.Emit(0);
+        sig.Emit(1);
+
+        CHECK(ownerCalls == 1);
+        CHECK(beforeCalls == 0);
+        CHECK(afterCalls == 1);
+        CHECK(sig.GetListenerCount() == 1);
+    }
+
+    TEST_CASE("Nested Emit: Connect after a nested Emit is still deferred until the outer Emit ends")
+    {
+        duin::Signal<int> sig;
+        int newCalls = 0;
+        sig.Connect([&](int v) {
+            if (v != 0)
+                return;
+            sig.Emit(1);
+            sig.Connect([&](int) { ++newCalls; });
+        });
+        for (int i = 0; i < 4; ++i)
+            sig.Connect([](int) {});
+
+        sig.Emit(0);
+        CHECK(newCalls == 0);
+        CHECK(sig.GetListenerCount() == 6);
+
+        sig.Emit(2);
+        CHECK(newCalls == 1);
+    }
+
+    TEST_CASE("Nested Emit: a nested Emit does not flush erases and shift the outer Emit's listeners")
+    {
+        duin::Signal<int> sig;
+        std::vector<int> cValues;
+        std::vector<int> dValues;
+        int bLateCalls = 0;
+        duin::UUID idB = sig.Connect([&](int v) {
+            if (v == 5)
+                ++bLateCalls;
+        });
+        sig.Connect([&](int v) {
+            if (v != 0)
+                return;
+            sig.Disconnect(idB);
+            sig.Emit(1);
+        });
+        sig.Connect([&](int v) { cValues.push_back(v); });
+        sig.Connect([&](int v) { dValues.push_back(v); });
+
+        sig.Emit(0);
+
+        CHECK(std::count(cValues.begin(), cValues.end(), 0) == 1);
+        CHECK(std::count(dValues.begin(), dValues.end(), 0) == 1);
+        CHECK(sig.GetListenerCount() == 3);
+
+        sig.Emit(5);
+        CHECK(bLateCalls == 0);
+    }
+
+}
 
 } // namespace TestSignal

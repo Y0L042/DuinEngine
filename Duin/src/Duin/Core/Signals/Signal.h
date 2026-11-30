@@ -109,15 +109,24 @@ class SignalImpl
 
     UUID Connect(std::function<void(types...)> callback)
     {
+        // TODO Defer this; Connections must not be made during call iteration
         UUID uuid;
-        callbacks_.emplace_back(uuid, std::move(callback));
+        if (emitExecuting_)
+        {
+            // Place in queue
+            deferedQueue_.emplace_back(uuid, std::move(callback));
+        }
+        else
+        {
+            // Execute now
+            callbacks_.emplace_back(uuid, std::move(callback));
+        }
         return uuid;
     }
 
-    std::shared_ptr<ScopedConnection> ConnectScoped(std::shared_ptr<SignalImpl> self,
-                                                    std::function<void(types...)> callback)
+    std::shared_ptr<ScopedConnection> ConnectScoped(
+        std::shared_ptr<SignalImpl> self, std::function<void(types...)> callback)
     {
-        // TODO Defer this; Connections must not be made during call iteration
         UUID id = Connect(std::move(callback));
         std::weak_ptr<SignalImpl> weakSelf = self;
         auto conn = std::shared_ptr<ScopedConnection>(new ScopedConnection(id, [weakSelf, id]() {
@@ -219,6 +228,8 @@ class SignalImpl
             EraseQueue(); // TODO Do not erase here, queue for erasure at end of Physics Frame
         }
 
+        ConnectDeferedQueue();
+
         bool res = recursionLimitHit;
 
         --recursiveEmissionCount;
@@ -231,14 +242,25 @@ class SignalImpl
     }
 
   private:
+    std::vector<std::pair<UUID, std::function<void(types...)>>> deferedQueue_; // No connections
     std::vector<Listener> callbacks_;
     std::vector<std::pair<UUID, std::weak_ptr<ScopedConnection>>> scopedConnections_;
     std::vector<UUID> eraseQueue_;
+    std::vector<UUID> deferedEmitQueue_;
 
     bool emitExecuting_ = false;
     bool queueEraseAll_ = false;
     bool recursionLimitHit = false;
     size_t recursiveEmissionCount = 0;
+
+    void ConnectDeferedQueue()
+    {
+        callbacks_.insert(
+            callbacks_.end(),
+            std::make_move_iterator(deferedQueue_.begin()),
+            std::make_move_iterator(deferedQueue_.end()));
+        deferedQueue_.clear();
+    }
 
     void EraseQueue()
     {
