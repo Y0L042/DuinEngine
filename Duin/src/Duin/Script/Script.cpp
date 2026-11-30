@@ -3,6 +3,7 @@
 #include <Duin/Core/Debug/DNLog.h>
 #include <Duin/Core/Debug/DNAssert.h>
 #include <Duin/IO/Filesystem.h>
+#include <daScript/ast/ast_serializer.h>
 #include <chrono>
 #include <memory>
 #include <algorithm>
@@ -159,10 +160,14 @@ bool duin::Script::Compile()
     if (!ValidateCompileInputs())
         return false;
 
+    FinishModuleCache();
+
     std::string error;
     auto fAccess = BuildFileAccess(error);
 
     das::CodeOfPolicies policies = BuildPolicies();
+
+    ArmModuleCache(policies);
 
     auto compileStart = std::chrono::steady_clock::now();
     das::ProgramPtr newProgram = das::compileDaScript(scriptPath, fAccess, tout, libGroup, policies);
@@ -181,6 +186,7 @@ bool duin::Script::Compile()
         d.column = 1;
         lastCompileError = d.message;
         diagnostics.push_back(d);
+        FinishModuleCache();
         return false;
     }
 
@@ -200,6 +206,7 @@ bool duin::Script::Compile()
         }
 
         DN_CORE_ERROR("Compilation failed in {}ms.", compileMs);
+        FinishModuleCache();
         return false;
     }
 
@@ -369,6 +376,43 @@ das::CodeOfPolicies duin::Script::BuildPolicies()
     return policies;
 }
 
+void duin::Script::ArmModuleCache(const das::CodeOfPolicies &policies)
+{
+    if (!moduleCacheEnabled || policies.debugger || jitEnabled == JitMode::EXECUTABLE)
+        return;
+
+    char exe[4096];
+    size_t n = das::getExecutablePathName(exe, sizeof(exe));
+    std::string host = n ? std::string(exe, n) : std::string();
+    std::string key = das::ModuleFileCache::embeddedHostOptions(policies);
+    std::string path = das::ModuleFileCache::defaultPath(scriptPath, host, key);
+    if (!moduleCacheDir.empty())
+        path = moduleCacheDir + "/" + path.substr(path.find_last_of('/') + 1);
+
+    const bool overrideActive = hasOverrideContent && overridePath == scriptPath;
+    auto cache = std::make_unique<das::ModuleFileCache>();
+    cache->install(path, overrideActive ? std::string() : path, /*quiet=*/false);
+    moduleCaches.push_back(std::move(cache));
+    moduleCacheArmed = true;
+}
+
+void duin::Script::FinishModuleCache()
+{
+    if (!moduleCacheArmed)
+        return;
+    moduleCacheArmed = false;
+    auto &c = *moduleCaches.back();
+    auto res = c.finish();
+    // log res.verdict (clean / partial / fallback + res.cutoffFile, res.cutoffReason),
+    // res.wrote / res.wroteBytes, res.saveFailed
+    c.readStorage.buffer.clear();
+    c.readStorage.buffer.shrink_to_fit();
+    c.writeStorage.buffer.clear();
+    c.writeStorage.buffer.shrink_to_fit();
+    while (moduleCaches.size() > 2)
+        moduleCaches.erase(moduleCaches.begin());
+}
+
 // --- Compile error reporting helpers ---
 
 std::string duin::Script::SafeErrorReport(const das::Error &err)
@@ -423,6 +467,12 @@ duin::Diagnostic duin::Script::MakeDiagnostic(const das::Error &err)
 // =============================================================================
 //  Stage 3: Lint (optional, post-compile)
 // =============================================================================
+
+void duin::Script::SetModuleCache(bool enable, const std::string &dir)
+{
+    moduleCacheEnabled = enable;
+    moduleCacheDir = dir;
+}
 
 void duin::Script::RunLint(std::vector<Diagnostic> &diags)
 {
@@ -490,6 +540,7 @@ bool duin::Script::SimulateContext()
         scriptReady = true;
         res = true;
     }
+    FinishModuleCache();
 
     return res;
 }
@@ -616,6 +667,7 @@ void duin::Script::ResetToBaseModules(RecompileMode mode)
 
 void duin::Script::ResetScript()
 {
+    FinishModuleCache();
     ResetContext();
     program.reset();
     fileAccess.reset();
@@ -625,6 +677,7 @@ void duin::Script::ResetScript()
         das::Module::Shutdown();
         modulesAreInit = false;
     }
+    moduleCaches.clear();
 }
 
 void duin::Script::ResetContext()

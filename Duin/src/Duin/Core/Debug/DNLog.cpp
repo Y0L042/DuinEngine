@@ -38,6 +38,9 @@ class FrameCountFormatter : public spdlog::custom_flag_formatter
 std::vector<spdlog::sink_ptr> sinks;
 std::shared_ptr<spdlog::logger> Log::s_CoreLogger;
 std::shared_ptr<spdlog::logger> Log::s_ClientLogger;
+std::shared_ptr<spdlog::logger> Log::s_DasLogger;
+
+constexpr std::uint16_t kDasBlue = 0x1, kDasGreen = 0x2, kDasRed = 0x4, kDasBright = 0x8;
 
 void Log::Init()
 {
@@ -70,8 +73,25 @@ void Log::Init()
     s_ClientLogger->set_formatter(std::move(clientFormatter));
     s_ClientLogger->set_level(spdlog::level::trace);
 
+    // s_DasLogger
+    auto dasConsole = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
+    dasConsole->set_color(spdlog::level::debug, kDasBlue | kDasGreen);
+    dasConsole->set_color(spdlog::level::info, kDasBlue | kDasGreen | kDasBright);
+    dasConsole->set_color(spdlog::level::warn, kDasRed | kDasBlue | kDasBright);
+    dasConsole->set_color(spdlog::level::err, kDasRed | kDasBright);
+    dasConsole->set_color(spdlog::level::critical, kDasRed | kDasGreen | kDasBlue | kDasBright | BACKGROUND_RED);
+
+    auto dasFormatter = std::make_unique<spdlog::pattern_formatter>();
+    dasFormatter->add_flag<FrameCountFormatter>('F');
+    dasFormatter->set_pattern("%^[ %H:%M:%S.%e | %F ]\t%n \t%v%$");
+
+    s_DasLogger = std::make_shared<spdlog::logger>("DAS", spdlog::sinks_init_list{dasConsole, sinks[1]});
+    s_DasLogger->set_formatter(std::move(dasFormatter));
+    s_DasLogger->set_level(spdlog::level::trace);
+
     std::printf("Duin: CoreLogger initialised.\n");
     std::printf("Duin: ClientLogger initialised.\n");
+    std::printf("Duin: DasLogger initialised. \n");
 }
 } // namespace duin
 

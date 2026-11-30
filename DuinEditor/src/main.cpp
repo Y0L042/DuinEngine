@@ -3,6 +3,7 @@
 #include <DuinMeta.h>
 #include <Duin/EntryPoint.h>
 #include <Duin/Script/GameScript.h>
+#include <Duin/Core/Debug/DNLog.h>
 #include <Duin/Script/ScriptModules.h>
 #include <flecs_das.h>
 #include <external/imgui.h>
@@ -29,6 +30,8 @@ Editor &Editor::Get()
 void Editor::Initialize()
 {
     Editor::instance = this;
+    DN_DAS_DEBUG("Testing...Testing...");
+    DN_DAS_INFO("Info...Info...");
 
 #ifdef DN_DEBUG
     duin::fs::SetBinDebugMode(true);

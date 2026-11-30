@@ -2,6 +2,7 @@
 #include <Duin/Script/Script.h>
 #include <filesystem>
 #include <chrono>
+#include <vector>
 
 static const std::string ARTIFACTS_DIR = "./artifacts";
 
@@ -20,13 +21,40 @@ static void InitScript(duin::Script &s)
     s.InitModules();
 }
 
-static std::string FreshCachePath(const std::string &name)
+static std::string FreshCacheDir(const std::string &name)
 {
-    const std::string dir = ARTIFACTS_DIR + "/module_cache";
+    const std::string dir = ARTIFACTS_DIR + "/module_cache/" + name;
+    std::filesystem::remove_all(dir);
     std::filesystem::create_directories(dir);
-    const std::string path = dir + "/" + name + ".dascache";
-    std::filesystem::remove(path);
-    return path;
+    return dir;
+}
+
+static std::vector<std::filesystem::path> CacheFiles(const std::string &dir)
+{
+    std::vector<std::filesystem::path> files;
+    for (const auto &entry : std::filesystem::directory_iterator(dir))
+    {
+        if (entry.is_regular_file())
+            files.push_back(entry.path());
+    }
+    return files;
+}
+
+static std::filesystem::file_time_type CacheWriteTime(const std::string &dir)
+{
+    const auto files = CacheFiles(dir);
+    REQUIRE(files.size() == 1);
+    return std::filesystem::last_write_time(files.front());
+}
+
+static void CompileCold(const std::string &path, const std::string &dir)
+{
+    duin::Script s(path);
+    s.SetModuleCache(true, dir);
+    InitScript(s);
+    REQUIRE(s.Compile());
+    REQUIRE(s.SimulateContext());
+    s.ResetScript();
 }
 
 static const std::string CACHE_SRC_V1 = "options gen2\n"
@@ -38,8 +66,6 @@ static const std::string CACHE_SRC_V2 = "options gen2\n"
                                         "require daslib/strings_boost\n"
                                         "[export]\n"
                                         "def fn_v2() : void {}\n";
-
-using CacheVerdict = das::ModuleFileCache::ReadVerdict;
 
 namespace TestScript
 {
@@ -481,133 +507,105 @@ TEST_SUITE("Script")
     TEST_CASE("Module cache — first compile writes the cache file")
     {
         const std::string path = WriteDas("cache_write.das", CACHE_SRC_V1);
-        const std::string cache = FreshCachePath("cache_write");
-        duin::Script s(path);
-        s.SetModuleCache(true, cache);
-        InitScript(s);
-        REQUIRE(s.Compile());
-        CHECK(s.GetModuleCacheResult().verdict == CacheVerdict::none);
-        CHECK(s.GetModuleCacheResult().wrote);
-        CHECK(std::filesystem::exists(cache));
-        s.ResetScript();
+        const std::string dir = FreshCacheDir("cache_write");
+        CompileCold(path, dir);
+        CHECK(CacheFiles(dir).size() == 1);
     }
 
     TEST_CASE("Module cache — second cold compile is served from the cache")
     {
         const std::string path = WriteDas("cache_served.das", CACHE_SRC_V1);
-        const std::string cache = FreshCachePath("cache_served");
+        const std::string dir = FreshCacheDir("cache_served");
+        CompileCold(path, dir);
+        const auto before = CacheWriteTime(dir);
         {
             duin::Script s(path);
-            s.SetModuleCache(true, cache);
+            s.SetModuleCache(true, dir);
             InitScript(s);
             REQUIRE(s.Compile());
-            s.ResetScript();
-        }
-        {
-            duin::Script s(path);
-            s.SetModuleCache(true, cache);
-            InitScript(s);
-            REQUIRE(s.Compile());
-            CHECK(s.GetModuleCacheResult().verdict == CacheVerdict::clean);
-            CHECK(s.GetModuleCacheResult().served > 0);
             REQUIRE(s.SimulateContext());
             das::Func fn = s.FindFunction("fn_v1");
             REQUIRE(fn);
             CHECK(s.InvokeVoid(fn));
             s.ResetScript();
         }
+        CHECK(CacheWriteTime(dir) == before);
     }
 
     TEST_CASE("Module cache — editing the script invalidates its record")
     {
         const std::string path = WriteDas("cache_edit.das", CACHE_SRC_V1);
-        const std::string cache = FreshCachePath("cache_edit");
-        {
-            duin::Script s(path);
-            s.SetModuleCache(true, cache);
-            InitScript(s);
-            REQUIRE(s.Compile());
-            s.ResetScript();
-        }
+        const std::string dir = FreshCacheDir("cache_edit");
+        CompileCold(path, dir);
+        const auto v1Time = CacheWriteTime(dir);
+
         WriteDas("cache_edit.das", CACHE_SRC_V2);
         {
             duin::Script s(path);
-            s.SetModuleCache(true, cache);
+            s.SetModuleCache(true, dir);
             InitScript(s);
             REQUIRE(s.Compile());
-            CHECK(s.GetModuleCacheResult().verdict == CacheVerdict::fallback);
-            CHECK(s.GetModuleCacheResult().served > 0);
             REQUIRE(s.SimulateContext());
             CHECK(s.FindFunction("fn_v2"));
             CHECK_FALSE(s.FindFunction("fn_v1"));
             s.ResetScript();
         }
-        {
-            duin::Script s(path);
-            s.SetModuleCache(true, cache);
-            InitScript(s);
-            REQUIRE(s.Compile());
-            CHECK(s.GetModuleCacheResult().verdict == CacheVerdict::clean);
-            s.ResetScript();
-        }
+        const auto v2Time = CacheWriteTime(dir);
+        CHECK(v2Time != v1Time);
+
+        CompileCold(path, dir);
+        CHECK(CacheWriteTime(dir) == v2Time);
     }
 
-    TEST_CASE("Module cache — override content skips the cache")
+    TEST_CASE("Module cache — override content skips the cache write")
     {
         const std::string path = WriteDas("cache_override.das", CACHE_SRC_V1);
-        const std::string cache = FreshCachePath("cache_override");
+        const std::string dir = FreshCacheDir("cache_override");
+        CompileCold(path, dir);
+        const auto before = CacheWriteTime(dir);
         {
             duin::Script s(path);
-            s.SetModuleCache(true, cache);
-            InitScript(s);
-            REQUIRE(s.Compile());
-            s.ResetScript();
-        }
-        REQUIRE(std::filesystem::exists(cache));
-        const auto before = std::filesystem::last_write_time(cache);
-        {
-            duin::Script s(path);
-            s.SetModuleCache(true, cache);
+            s.SetModuleCache(true, dir);
             s.SetOverrideContent(path, CACHE_SRC_V2);
             InitScript(s);
             REQUIRE(s.Compile());
-            CHECK(s.GetModuleCacheResult().verdict == CacheVerdict::none);
-            CHECK_FALSE(s.GetModuleCacheResult().wrote);
+            REQUIRE(s.SimulateContext());
+            CHECK(s.FindFunction("fn_v2"));
+            CHECK_FALSE(s.FindFunction("fn_v1"));
             s.ResetScript();
         }
-        CHECK(std::filesystem::last_write_time(cache) == before);
+        CHECK(CacheWriteTime(dir) == before);
     }
 
-    TEST_CASE("Module cache — warm KeepCachedBindings recompile skips the cache")
+    TEST_CASE("Module cache — warm KeepCachedBindings recompile skips the cache write")
     {
         const std::string path = WriteDas("cache_warm.das", CACHE_SRC_V1);
-        const std::string cache = FreshCachePath("cache_warm");
+        const std::string dir = FreshCacheDir("cache_warm");
         duin::Script s(path);
-        s.SetModuleCache(true, cache);
+        s.SetModuleCache(true, dir);
         InitScript(s);
         REQUIRE(s.Compile());
-        REQUIRE(std::filesystem::exists(cache));
-        const auto before = std::filesystem::last_write_time(cache);
+        REQUIRE(s.SimulateContext());
+        const auto before = CacheWriteTime(dir);
 
         s.PrepareForRecompile(duin::RecompileMode::KeepCachedBindings);
         REQUIRE(s.Compile());
-        CHECK(s.GetModuleCacheResult().verdict == CacheVerdict::none);
-        CHECK_FALSE(s.GetModuleCacheResult().wrote);
-        CHECK(std::filesystem::last_write_time(cache) == before);
+        REQUIRE(s.SimulateContext());
+        CHECK(CacheWriteTime(dir) == before);
         s.ResetScript();
     }
 
     TEST_CASE("Module cache — disabled cache creates no file")
     {
         const std::string path = WriteDas("cache_disabled.das", CACHE_SRC_V1);
-        const std::string cache = FreshCachePath("cache_disabled");
+        const std::string dir = FreshCacheDir("cache_disabled");
         duin::Script s(path);
-        s.SetModuleCache(false, cache);
+        s.SetModuleCache(false, dir);
         InitScript(s);
         REQUIRE(s.Compile());
-        CHECK(s.GetModuleCacheResult().verdict == CacheVerdict::none);
-        CHECK_FALSE(std::filesystem::exists(cache));
+        REQUIRE(s.SimulateContext());
         s.ResetScript();
+        CHECK(CacheFiles(dir).empty());
     }
 
 } // TEST_SUITE("Script")

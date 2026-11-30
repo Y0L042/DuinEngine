@@ -26,23 +26,23 @@ static std::string dn_log_location(const das::LineInfoArg *at, das::Context *ctx
 
 static void dn_log_fatal(const char *msg, das::LineInfoArg *at)
 {
-    DN_FATAL("Script [{}]: \t{}", dn_log_location(at), msg ? msg : "");
+    DN_DAS_FATAL("Script [{}]: \t{}", dn_log_location(at), msg ? msg : "");
 }
 static void dn_log_error(const char *msg, das::LineInfoArg *at)
 {
-    DN_ERROR("Script [{}]: \t{}", dn_log_location(at), msg ? msg : "");
+    DN_DAS_ERROR("Script [{}]: \t{}", dn_log_location(at), msg ? msg : "");
 }
 static void dn_log_warn(const char *msg, das::LineInfoArg *at)
 {
-    DN_WARN("Script [{}]: \t{}", dn_log_location(at), msg ? msg : "");
+    DN_DAS_WARN("Script [{}]: \t{}", dn_log_location(at), msg ? msg : "");
 }
 static void dn_log_info(const char *msg, das::LineInfoArg *at)
 {
-    DN_INFO("Script [{}]: \t{}", dn_log_location(at), msg ? msg : "");
+    DN_DAS_INFO("Script [{}]: \t{}", dn_log_location(at), msg ? msg : "");
 }
 static void dn_log_trace(const char *msg, das::LineInfoArg *at)
 {
-    DN_TRACE("Script [{}]: \t{}", dn_log_location(at), msg ? msg : "");
+    DN_DAS_TRACE("Script [{}]: \t{}", dn_log_location(at), msg ? msg : "");
 }
 
 class Module_DnLog : public das::Module

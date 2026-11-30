@@ -7,7 +7,13 @@
 #include <string>
 #include <functional>
 #include <vector>
+#include <memory>
 #include <expected>
+
+namespace das
+{
+struct ModuleFileCache;
+}
 
 namespace duin
 {
@@ -113,6 +119,8 @@ class Script
         return diagnostics;
     }
 
+    void SetModuleCache(bool enable, const std::string &dir = "");
+
     // --- Stage 3: Lint (optional, post-compile) ---
     // Runs daslang's C++ lint visitor on the last successfully compiled program and
     // appends any warnings it finds to `diags`. Safe to call only after Compile()
@@ -158,6 +166,10 @@ class Script
     bool modulesAreInit = false;
     std::string lastCompileError;
     std::vector<Diagnostic> diagnostics;
+    bool moduleCacheEnabled = true;
+    std::string moduleCacheDir;
+    std::vector<std::unique_ptr<das::ModuleFileCache>> moduleCaches;
+    bool moduleCacheArmed = false;
     das::ProgramPtr program;
     das::ModuleGroup libGroup;
     das::TextPrinter tout;
@@ -171,9 +183,11 @@ class Script
     bool ValidateCompileInputs();
     // Builds the FsFileAccess (project-aware when projectFile is set), mounts the "scripts"
     // root, and injects the unsaved-buffer override as a TextFileInfo when active.
-    das::FileAccessPtr BuildFileAccess(std::string& error);
+    das::FileAccessPtr BuildFileAccess(std::string &error);
     // Assembles CodeOfPolicies: rtti/logging plus JIT mode and profiler module wiring.
     das::CodeOfPolicies BuildPolicies();
+    void ArmModuleCache(const das::CodeOfPolicies &policies);
+    void FinishModuleCache();
 
     // --- Compile error reporting helpers ---
     std::string SafeErrorReport(const das::Error &err);
