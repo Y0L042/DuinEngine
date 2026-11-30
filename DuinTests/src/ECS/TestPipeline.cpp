@@ -4,6 +4,7 @@
 #include <Duin/ECS/Pipeline.h>
 #include <Duin/ECS/DECS/System.h>
 #include <Duin/Core/Application.h>
+#include <Duin/Core/Globals.h>
 #include <memory>
 #include <string>
 #include <vector>
