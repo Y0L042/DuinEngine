@@ -153,7 +153,81 @@ def _find_cycles(g: Graph) -> list[list[str]]:
     return result
 
 
-def to_json(g: Graph) -> dict:
+def _short(display: str, root: Path) -> str:
+    p = Path(display)
+    try:
+        return p.relative_to(root).as_posix()
+    except ValueError:
+        pass
+    parts = p.parts
+    lower = [x.lower() for x in parts]
+    if "include" in lower:
+        i = len(lower) - 1 - lower[::-1].index("include")
+        return "/".join(parts[i + 1:])
+    return p.as_posix()
+
+
+def _attach_trace(g: Graph, trace, idx: dict[str, int], data: dict) -> None:
+    from .buildtrace import norm
+
+    by_path: dict[str, list[int]] = defaultdict(list)
+    by_spelling: dict[str, list[int]] = defaultdict(list)
+    for nid, n in g.nodes.items():
+        if n.kind == "unresolved":
+            by_spelling[nid[1:-1].replace("\\", "/").lower()].append(idx[nid])
+        else:
+            by_path[norm(str(g.root / nid))].append(idx[nid])
+
+    def match(key: str) -> list[int]:
+        hit = by_path.get(key)
+        if hit:
+            return hit
+        parts = key.replace("\\", "/").split("/")
+        for k in (3, 2, 1):
+            hit = by_spelling.get("/".join(parts[-k:]))
+            if hit:
+                return hit
+        return []
+
+    nodes = data["nodes"]
+    for key, f in trace.files.items():
+        for i in match(key):
+            nodes[i]["t"] = [f["incl"], f["excl"], len(f["tus"])]
+    unit_by_node = {u["n"]: u for u in data["units"]}
+    matched_tus = 0
+    per_unit = {}
+    for key, t in trace.tus.items():
+        hits = [i for i in match(key) if i in unit_by_node]
+        if not hits:
+            continue
+        matched_tus += 1
+        u = unit_by_node[hits[0]]
+        u["t"] = [t["fe"], t["be"], t["wall"], t.get("parse", 0)]
+        rows = []
+        for fk, (incl, excl) in trace.file_tu.get(key, {}).items():
+            for i in match(fk):
+                rows.append([i, incl, excl])
+        per_unit[hits[0]] = rows
+    unmatched = [(k, f) for k, f in trace.files.items() if not match(k)]
+    unmatched.sort(key=lambda kv: -kv[1]["incl"])
+    data["trace"] = {
+        "file": trace.path.name,
+        "compiler": trace.compiler,
+        "wall": trace.wall_ms,
+        "timelines": trace.timelines,
+        "invocations": trace.invocations,
+        "link": trace.link_ms,
+        "fe": sum(t["fe"] for t in trace.tus.values()),
+        "be": sum(t["be"] for t in trace.tus.values()),
+        "tus": len(trace.tus),
+        "matched": matched_tus,
+        "files": len(trace.files),
+        "unmatched": [[_short(trace.display[k], g.root), f["incl"], f["excl"], len(f["tus"])] for k, f in unmatched[:60]],
+        "per_unit": per_unit,
+    }
+
+
+def to_json(g: Graph, trace=None) -> dict:
     ids = list(g.nodes)
     idx = {nid: i for i, nid in enumerate(ids)}
     reverse: dict[str, list[int]] = defaultdict(list)
@@ -181,7 +255,7 @@ def to_json(g: Graph) -> dict:
             "c": len(members),
             "l": sum(g.nodes[m].lines for m in members) + g.nodes[t].lines,
         })
-    return {
+    data = {
         "project": g.project.name,
         "config": g.project.config,
         "pch": g.project.pch_header,
@@ -190,3 +264,6 @@ def to_json(g: Graph) -> dict:
         "units": units,
         "cycles": [[idx[c] for c in cyc] for cyc in g.cycles],
     }
+    if trace is not None:
+        _attach_trace(g, trace, idx, data)
+    return data
