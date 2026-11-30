@@ -133,11 +133,10 @@ class Script
     // --- Stage 5: Invoke ---
     das::Func FindFunction(const std::string &func);
     std::expected<void, std::string> VerifyFunction(das::Func fn);
-    std::expected<void, std::string> CallScript(das::Func fn, vec4f *args = (vec4f *)nullptr, void *res = (void *)nullptr);
+    std::expected<void, std::string> CallScript(
+        das::Func fn, vec4f *args = (vec4f *)nullptr, void *res = (void *)nullptr);
     std::expected<void, std::string> InvokeVoid(das::Func fn);
     std::expected<void, std::string> InvokeWithDelta(das::Func fn, double delta);
-
-    
 
     // --- Recompile / teardown ---
     // Prepares the same Script instance to compile a different file. Call before Compile().
