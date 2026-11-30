@@ -1,5 +1,6 @@
 var NAVTREEINDEX6 =
 {
+"namespaceduin_1_1fs.html#a000b2f9cf291d17207a93e23c77772d0":[4,0,0,1,17],
 "namespaceduin_1_1fs.html#a052aad8d83781d9d0355bdd754c08334":[4,0,0,1,18],
 "namespaceduin_1_1fs.html#a08310e525fc80e8d8f652941344677de":[4,0,0,1,11],
 "namespaceduin_1_1fs.html#a17fd6691c1dc6c88412a73e29cd0f12c":[4,0,0,1,29],
@@ -248,6 +249,5 @@ var NAVTREEINDEX6 =
 "structImGuiWindowClass.html":[5,0,177],
 "structImGuiWindowDockStyle.html":[5,0,178],
 "structImGuiWindowSettings.html":[5,0,179],
-"structImGuiWindowStackData.html":[5,0,180],
-"structImGuiWindowTempData.html":[5,0,181]
+"structImGuiWindowStackData.html":[5,0,180]
 };

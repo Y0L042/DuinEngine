@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"Shader_8cpp_source.html":[6,0,1,0,7,15],
 "Shader_8h_source.html":[6,0,1,0,7,16],
 "SignalConnections_8h.html":[3,0,2,0],
 "Signal_8cpp_source.html":[6,0,1,0,2,4,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "classduin_1_1Entity.html#a2e19b9fd198cacdea74cbb6ac6b8aefc":[5,0,0,49,55],
 "classduin_1_1Entity.html#a2f2c9e905e744447ae99aa2144614168":[4,0,0,47,27],
 "classduin_1_1Entity.html#a2f2c9e905e744447ae99aa2144614168":[5,0,0,49,27],
-"classduin_1_1Entity.html#a2f7b4220240ff89391d48616449fbeb9":[4,0,0,47,43],
-"classduin_1_1Entity.html#a2f7b4220240ff89391d48616449fbeb9":[5,0,0,49,43]
+"classduin_1_1Entity.html#a2f7b4220240ff89391d48616449fbeb9":[4,0,0,47,43]
 };

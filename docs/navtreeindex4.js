@@ -1,5 +1,6 @@
 var NAVTREEINDEX4 =
 {
+"classduin_1_1Signal.html#a776b91cd0e3a3ca19a11f7318352a5ba":[4,0,0,33,3],
 "classduin_1_1Signal.html#a776b91cd0e3a3ca19a11f7318352a5ba":[5,0,0,35,3],
 "classduin_1_1Signal.html#aa09bccea9fb3078cd90269ecf314ac7a":[4,0,0,33,5],
 "classduin_1_1Signal.html#aa09bccea9fb3078cd90269ecf314ac7a":[5,0,0,35,5],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "dn__camera_8das_8inc_source.html":[6,0,1,0,9,0,11,0],
 "dn__camera__impl_8das_8inc_source.html":[6,0,1,0,9,0,11,1],
 "dn__characterbody_8das_8inc_source.html":[6,0,1,0,9,0,9,0],
-"dn__doctest_8das_8inc_source.html":[6,0,1,0,9,0,3,0],
-"dn__ecs_8das_8inc_source.html":[6,0,1,0,9,0,4,0]
+"dn__doctest_8das_8inc_source.html":[6,0,1,0,9,0,3,0]
 };

@@ -102,14 +102,14 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "Application_8cpp_source.html",
-"Shader_8h_source.html",
-"classduin_1_1Entity.html#a313e26abd8b3f83e2147c7c8f7b9ded9",
+"Shader_8cpp_source.html",
+"classduin_1_1Entity.html#a2f7b4220240ff89391d48616449fbeb9",
 "classduin_1_1Iter.html#af985e8071e6a91ddd8fa294960a32ffa",
 "classduin_1_1Signal.html#a776b91cd0e3a3ca19a11f7318352a5ba",
-"dn__ecs__components_8das_8inc_source.html",
-"namespaceduin_1_1fs.html#a052aad8d83781d9d0355bdd754c08334",
-"structImGui__ImplSDL3__Data.html",
-"structduin_1_1Process.html#ac66f5d4da514a0d52540d5caf27136b4"
+"dn__ecs_8das_8inc_source.html",
+"namespaceduin_1_1fs.html#a000b2f9cf291d17207a93e23c77772d0",
+"structImGuiWindowTempData.html",
+"structduin_1_1Process.html#a95979bc0b00ac76ad4b46f01477381a0"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

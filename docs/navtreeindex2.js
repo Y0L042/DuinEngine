@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"classduin_1_1Entity.html#a2f7b4220240ff89391d48616449fbeb9":[5,0,0,49,43],
 "classduin_1_1Entity.html#a313e26abd8b3f83e2147c7c8f7b9ded9":[4,0,0,47,40],
 "classduin_1_1Entity.html#a313e26abd8b3f83e2147c7c8f7b9ded9":[5,0,0,49,40],
 "classduin_1_1Entity.html#a3358c512f3fb73bf4806d72b29541fe3":[4,0,0,47,50],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "classduin_1_1Iter.html#af8edea9c6f4c497b8eea212dca4ef32e":[4,0,0,48,4],
 "classduin_1_1Iter.html#af8edea9c6f4c497b8eea212dca4ef32e":[5,0,0,50,4],
 "classduin_1_1Iter.html#af8f015580e1a94427208536ca61670c1":[4,0,0,48,22],
-"classduin_1_1Iter.html#af8f015580e1a94427208536ca61670c1":[5,0,0,50,22],
-"classduin_1_1Iter.html#af985e8071e6a91ddd8fa294960a32ffa":[4,0,0,48,21]
+"classduin_1_1Iter.html#af8f015580e1a94427208536ca61670c1":[5,0,0,50,22]
 };

@@ -1,5 +1,6 @@
 var NAVTREEINDEX7 =
 {
+"structImGuiWindowTempData.html":[5,0,181],
 "structImGui__ImplSDL3__Data.html":[5,0,74],
 "structImGui__ImplSDL3__ViewportData.html":[5,0,75],
 "structImGui__ImplStbTrueType__FontSrcData.html":[5,0,76],
@@ -248,6 +249,5 @@ var NAVTREEINDEX7 =
 "structduin_1_1PosColorVertex.html":[5,0,0,135],
 "structduin_1_1Process.html":[3,0,7],
 "structduin_1_1Process.html#a124d0409bd95d93375dbd72dd0e46508":[3,0,7,0],
-"structduin_1_1Process.html#a42e88dc924726c43680dc5bc16a7090c":[3,0,7,3],
-"structduin_1_1Process.html#a95979bc0b00ac76ad4b46f01477381a0":[3,0,7,1]
+"structduin_1_1Process.html#a42e88dc924726c43680dc5bc16a7090c":[3,0,7,3]
 };
