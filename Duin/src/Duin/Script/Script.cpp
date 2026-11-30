@@ -323,20 +323,20 @@ das::CodeOfPolicies duin::Script::BuildPolicies()
     policies.version_2_syntax = true;
     policies.gen2_make_syntax = true;
 
-    policies.log_compile_time = true; // total time at end
-    // policies.log_total_compile_time = true;  // detailed breakdown per phase
-    // policies.log_module_compile_time = true; // per-module: parse / infer passes / optimize / macros
-    
+    policies.log_module_compile_time = true; // per-module: parse / infer passes / optimize / macros
+    policies.log_total_compile_time = true;  // detailed breakdown per phase
+    policies.log_compile_time = true;        // total time at end
+
     policies.rtti = true;
 
-    //policies.scoped_stack_allocator = true; // Leave off for debugging
+    // policies.scoped_stack_allocator = true; // Leave off for debugging
 
     policies.persistent_heap = true;
     policies.log_gc_time = true;
 
-    #ifndef NDEBUG
-    //policies.track_allocations = true;
-    #endif
+#ifndef NDEBUG
+// policies.track_allocations = true;
+#endif
 
     if (jitEnabled != JitMode::NONE)
     {
