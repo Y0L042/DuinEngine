@@ -1,43 +1,31 @@
 local Cfg = require "premakeCfg"
 local utils = require "utils"
-local dep_tracy = {}
-local name = "TRACY"
 
-local repo   = "https://github.com/wolfpld/tracy.git"
-local tag    = "v0.13.1"
-local folder = "tracy"
+local dep = {
+    name    = "TRACY",
+    folder  = "tracy",
+    after   = {},
+    outputs = { "tracy/build_vs2026/" .. Cfg.build_config .. "/TracyClient.lib" },
+}
 
-function dep_tracy.build()
-    print("START: " .. name)
-    local ok = true
-
-    if not os.isdir(folder) then
-        print("\t\tClone")
-        ok = utils.runCommand("git clone --recursive " .. repo .. " " .. folder) and ok
-        ok = utils.runCommand("cd " .. folder .. " && git checkout tags/" .. tag) and ok
-    else
-        print("\t\tFetch")
-        utils.pushDir(folder)
-        utils.runCommand("git stash")
-        utils.runCommand("git pull")
-        ok = utils.runCommand("git checkout tags/" .. tag) and ok
-        utils.popDir()
+function dep.build()
+    if not utils.gitFetch{ folder = dep.folder, repo = "https://github.com/wolfpld/tracy.git", ref = "tags/v0.13.1" } then
+        return false
     end
-    print(name .. " downloaded.")
-
-    utils.deleteFolder(folder .. "/build_vs2026")
+    utils.deleteFolder(dep.folder .. "/build_vs2026")
     local crt_flag = (Cfg.CRT == "MT") and "/MTd" or "/MDd"
-    ok = utils.runCommand('cmake -S ' .. folder .. ' -B ' .. folder .. '/build_vs2026'
-        .. ' -DTRACY_ENABLE=ON'
-        .. ' -DTRACY_ON_DEMAND=ON'
-        .. ' -DBUILD_SHARED_LIBS=OFF'
-        .. ' -DCMAKE_MSVC_RUNTIME_LIBRARY=' .. Cfg.cmake_crt_debug
-        .. ' -DCMAKE_C_FLAGS_DEBUG="' .. crt_flag .. '"'
-        .. ' -DCMAKE_CXX_FLAGS_DEBUG="' .. crt_flag .. '"') and ok
-    ok = utils.runCommand("cmake --build " .. folder .. "/build_vs2026 --config Debug") and ok
-
-    utils.reportBuildStatus(name, ok)
-    print("END: " .. name)
+    return utils.cmakeConfigure{
+        src   = dep.folder,
+        build = dep.folder .. "/build_vs2026",
+        defs  = {
+            "TRACY_ENABLE=ON",
+            "TRACY_ON_DEMAND=ON",
+            "BUILD_SHARED_LIBS=OFF",
+            "CMAKE_MSVC_RUNTIME_LIBRARY=" .. Cfg.cmake_crt_debug,
+            'CMAKE_C_FLAGS_DEBUG="' .. crt_flag .. '"',
+            'CMAKE_CXX_FLAGS_DEBUG="' .. crt_flag .. '"',
+        },
+    } and utils.cmakeBuild{ build = dep.folder .. "/build_vs2026" }
 end
 
-return dep_tracy
+return dep

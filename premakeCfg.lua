@@ -124,4 +124,41 @@ Cfg.cmake_crt_debug   = (Cfg.CRT == "MT") and "MultiThreadedDebug"     or "Multi
 Cfg.cmake_crt_release = (Cfg.CRT == "MT") and "MultiThreaded"          or "MultiThreadedDLL"
 Cfg.premake_staticrt  = (Cfg.CRT == "MT") and "On"                     or "Off"
 
+-- ===== Dependency builds (premake5 --deps) ===================================
+-- Config decisions for Duin/vendor/dependencies.lua and the dep_*.lua scripts.
+-- Change them here, not in the individual scripts.
+
+-- Configuration every dependency is built in. premake5.lua's global_libdirs point at
+-- the matching <build>/<config>/ folders of the multi-config Visual Studio generator.
+Cfg.build_config = "Debug"
+
+-- Environment policy, applied to EVERY command a dependency build runs (see
+-- Duin/vendor/buildenv.lua). premake5 may be started from any shell, and shells carry
+-- settings that silently change how CMake builds: e.g. nushell's config.nu sets
+-- CMAKE_GENERATOR=Ninja and CC/CXX=cl, which produced single-config Ninja builds in
+-- the wrong folders. `set` pins a value; `clear` removes the variable.
+Cfg.env = {
+    set = {
+        CMAKE_GENERATOR          = Cfg.cmake_generator,
+        CMAKE_GENERATOR_PLATFORM = Cfg.cmake_arch,
+    },
+    clear = {
+        "CMAKE_GENERATOR_TOOLSET",
+        "CMAKE_GENERATOR_INSTANCE",
+        "CMAKE_BUILD_TYPE",
+        "CMAKE_TOOLCHAIN_FILE",
+        "CC",
+        "CXX",
+        "CFLAGS",
+        "CXXFLAGS",
+        "LDFLAGS",
+    },
+}
+
+-- Build logs: one file per run, in Duin/vendor/<log_dir>/log_<date>_<time>.txt.
+Cfg.log_dir = "build_logs"
+
+-- Extra attempts for a `git clone` that fails part-way (e.g. a dropped connection).
+Cfg.git_retries = 2
+
 return Cfg
