@@ -5,6 +5,7 @@
 #include <memory>
 #include <Duin/Objects/GameStateMachine.h>
 #include "Sandboxes/MultiWindow/MultiWindowSandbox.h"
+#include "Sandboxes/PackedScene/PackedSceneSandbox.h"
 
 duin::Application *duin::CreateApplication(int argc, char **argv)
 {
@@ -22,7 +23,8 @@ void Game::Ready()
 {
     sm = CreateChildObject<duin::GameStateMachine>();
     //sm->SwitchState<ImGuiSandbox>();
-    sm->SwitchState<MultiWindowSandbox>();
+    //sm->SwitchState<MultiWindowSandbox>();
+    sm->SwitchState<PackedSceneSandbox>();
 }
 
 void Game::OnEvent(duin::Event e)
