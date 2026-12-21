@@ -57,7 +57,7 @@ struct Position2D
     Position2D(const ReflectionType &impl) : value(impl.v)
     {
     }
-    const ReflectionType &reflection() const
+    ReflectionType reflection() const
     {
         return Position2DImpl{value};
     }
@@ -84,7 +84,7 @@ struct Rotation2D
     Rotation2D(const ReflectionType &impl) : value(impl.v)
     {
     }
-    const ReflectionType &reflection() const
+    ReflectionType reflection() const
     {
         return Rotation2DImpl{value};
     }
@@ -115,7 +115,7 @@ struct Scale2D
     Scale2D(const ReflectionType &impl) : value(impl.v)
     {
     }
-    const ReflectionType &reflection() const
+    ReflectionType reflection() const
     {
         return Scale2DImpl{value};
     }
@@ -155,7 +155,7 @@ struct Velocity2D
     Velocity2D(const ReflectionType &impl) : value(impl.v)
     {
     }
-    const ReflectionType &reflection() const
+    ReflectionType reflection() const
     {
         return Velocity2DImpl{value};
     }
@@ -192,7 +192,7 @@ struct Position3D
     Position3D(const ReflectionType &impl) : value(impl.v)
     {
     }
-    const ReflectionType &reflection() const
+    ReflectionType reflection() const
     {
         return Position3DImpl{value};
     }
@@ -223,7 +223,7 @@ struct Rotation3D
     Rotation3D(const ReflectionType &impl) : value(impl.v)
     {
     }
-    const ReflectionType &reflection() const
+    ReflectionType reflection() const
     {
         return Rotation3DImpl{value};
     }
@@ -254,7 +254,7 @@ struct Scale3D
     Scale3D(const ReflectionType &impl) : value(impl.v)
     {
     }
-    const ReflectionType &reflection() const
+    ReflectionType reflection() const
     {
         return Scale3DImpl{value};
     }
@@ -450,7 +450,7 @@ struct Velocity3D
     Velocity3D(const ReflectionType &impl) : value(impl.v)
     {
     }
-    const ReflectionType &reflection() const
+    ReflectionType reflection() const
     {
         return Velocity3DImpl{value};
     }
