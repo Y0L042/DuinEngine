@@ -62,7 +62,7 @@ class ComponentSerializer
         serializers_[typeName] = [](const void *ptr) -> std::string {
             if (ptr == nullptr) /* Tag */
             {
-                const T tag;
+                const T tag{};
                 return rfl::json::write<rfl::AddStructName<"type">>(tag);
             }
             else /* Component */
