@@ -25,8 +25,5 @@
 
 #include "Duin/Core/Process/ProcessModule.h"
 
-/* ---------- C_Modules ----------- */
-// #include "Duin/C_Modules/c_modules.h"
-
 /* ---------- Externals ----------- */
 // #include <flecs.h>
