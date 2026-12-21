@@ -118,6 +118,7 @@ buildoptions {
     '/Zc:preprocessor',
     '/bigobj'
 } -- Changed: Added /utf-8 flag for Unicode support
+disablewarnings { "4068" } -- unknown pragma: #pragma mark in external/FileWatch.h
 multiprocessorcompile "On"
 filter {}
 
