@@ -51,6 +51,11 @@ warnings "Off"
 pchheader ""
 filter {}
 
+-- Vendored tomlc17 (upstream: cktan/tomlc17); keep it unmodified.
+filter "files:**/moduleTOML/tomlc17.c"
+warnings "Off"
+filter {}
+
 -- filter { "files:**/modules/**" }
 -- enablepch "Off"
 -- warnings "Off"
