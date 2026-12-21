@@ -114,7 +114,7 @@ int ConfigValue::AsInteger() const
         return 0;
     }
     
-    return modValue_.as_integer();
+    return static_cast<int>(modValue_.as_integer());
 }
 
 bool ConfigValue::IsTable() const
