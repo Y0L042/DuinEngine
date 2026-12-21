@@ -243,12 +243,11 @@ var searchData=
   ['inputdevice_5fkeyboard_240',['InputDevice_Keyboard',['../structduin_1_1InputDevice__Keyboard.html',1,'duin']]],
   ['inputdevice_5fmouse_241',['InputDevice_Mouse',['../structduin_1_1InputDevice__Mouse.html',1,'duin']]],
   ['inputevent_242',['InputEvent',['../classduin_1_1InputEvent.html',1,'duin']]],
-  ['inputvector2dkeys_243',['InputVector2DKeys',['../structInputVector2DKeys.html',1,'']]],
-  ['invokable_244',['Invokable',['../structfilewatch_1_1Invokable.html',1,'filewatch']]],
-  ['iostream_245',['IOStream',['../classduin_1_1io_1_1IOStream.html',1,'duin::io']]],
-  ['issingleentityarg_246',['IsSingleEntityArg',['../structduin_1_1Entity_1_1IsSingleEntityArg.html',1,'duin::Entity']]],
-  ['issingleentityarg_3c_20t_20_3e_247',['IsSingleEntityArg&lt; T &gt;',['../structduin_1_1Entity_1_1IsSingleEntityArg_3_01T_01_4.html',1,'duin::Entity']]],
-  ['iswchar_248',['IsWChar',['../structfilewatch_1_1IsWChar.html',1,'filewatch']]],
-  ['iswchar_3c_20wchar_5ft_20_3e_249',['IsWChar&lt; wchar_t &gt;',['../structfilewatch_1_1IsWChar_3_01wchar__t_01_4.html',1,'filewatch']]],
-  ['iter_250',['Iter',['../classduin_1_1Iter.html',1,'duin']]]
+  ['invokable_243',['Invokable',['../structfilewatch_1_1Invokable.html',1,'filewatch']]],
+  ['iostream_244',['IOStream',['../classduin_1_1io_1_1IOStream.html',1,'duin::io']]],
+  ['issingleentityarg_245',['IsSingleEntityArg',['../structduin_1_1Entity_1_1IsSingleEntityArg.html',1,'duin::Entity']]],
+  ['issingleentityarg_3c_20t_20_3e_246',['IsSingleEntityArg&lt; T &gt;',['../structduin_1_1Entity_1_1IsSingleEntityArg_3_01T_01_4.html',1,'duin::Entity']]],
+  ['iswchar_247',['IsWChar',['../structfilewatch_1_1IsWChar.html',1,'filewatch']]],
+  ['iswchar_3c_20wchar_5ft_20_3e_248',['IsWChar&lt; wchar_t &gt;',['../structfilewatch_1_1IsWChar_3_01wchar__t_01_4.html',1,'filewatch']]],
+  ['iter_249',['Iter',['../classduin_1_1Iter.html',1,'duin']]]
 ];

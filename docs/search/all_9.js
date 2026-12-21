@@ -35,8 +35,8 @@ var searchData=
   ['fromdynamicmem_32',['FromDynamicMem',['../classduin_1_1io_1_1IOStream.html#ac422f427c443c6d9d810e46022e4a5d5',1,'duin::io::IOStream']]],
   ['fromfile_33',['FromFile',['../classduin_1_1io_1_1IOStream.html#aefb90f5323f257c56d11962db41ab918',1,'duin::io::IOStream']]],
   ['frommem_34',['FromMem',['../classduin_1_1io_1_1IOStream.html#ac4ead0d0603d5c5499cf32fe5174d5aa',1,'duin::io::IOStream']]],
-  ['fromstringdec_35',['FromStringDec',['../classduin_1_1UUID.html#a303e0b3f53dd1264ac45754b4998c063',1,'duin::UUID']]],
-  ['fromstringhex_36',['FromStringHex',['../classduin_1_1UUID.html#abaea49c9c6d7c80714ff489652b95ca4',1,'duin::UUID']]],
+  ['fromstringdec_35',['FromStringDec',['../classduin_1_1UUID.html#a1058b82883c66b624f46b5765c15227e',1,'duin::UUID']]],
+  ['fromstringhex_36',['FromStringHex',['../classduin_1_1UUID.html#a36b952cc7ea41ea3228cece4875ad925',1,'duin::UUID']]],
   ['fsh_37',['fsh',['../structduin_1_1ShaderProgram.html#ae95422aceb21aacc9a526eac501c4b71',1,'duin::ShaderProgram']]],
   ['functions_38',['Draw Functions',['../md_docs_2RenderingPipeline.html#autotoc_md13',1,'']]]
 ];

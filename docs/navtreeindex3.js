@@ -1,8 +1,5 @@
 var NAVTREEINDEX3 =
 {
-"classduin_1_1Iter.html#af985e8071e6a91ddd8fa294960a32ffa":[4,0,0,48,21],
-"classduin_1_1Iter.html#af985e8071e6a91ddd8fa294960a32ffa":[5,0,0,50,21],
-"classduin_1_1Iter.html#afd4a2371d20210d6c6e6bdf6afabf493":[4,0,0,48,23],
 "classduin_1_1Iter.html#afd4a2371d20210d6c6e6bdf6afabf493":[5,0,0,50,23],
 "classduin_1_1JSONDocument.html":[4,0,0,39],
 "classduin_1_1JSONDocument.html":[5,0,0,41],
@@ -249,5 +246,8 @@ var NAVTREEINDEX3 =
 "classduin_1_1Signal.html":[4,0,0,33],
 "classduin_1_1Signal.html":[5,0,0,35],
 "classduin_1_1Signal.html#a1fa85bf2128a44759af4e880e19790ff":[4,0,0,33,1],
-"classduin_1_1Signal.html#a1fa85bf2128a44759af4e880e19790ff":[5,0,0,35,1]
+"classduin_1_1Signal.html#a1fa85bf2128a44759af4e880e19790ff":[5,0,0,35,1],
+"classduin_1_1Signal.html#a776b91cd0e3a3ca19a11f7318352a5ba":[4,0,0,33,3],
+"classduin_1_1Signal.html#a776b91cd0e3a3ca19a11f7318352a5ba":[5,0,0,35,3],
+"classduin_1_1Signal.html#aa09bccea9fb3078cd90269ecf314ac7a":[4,0,0,33,5]
 };

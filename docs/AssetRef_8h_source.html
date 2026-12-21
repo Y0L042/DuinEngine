@@ -138,7 +138,7 @@ $(function(){initNavTree('AssetRef_8h_source.html','',''); });
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordtype">bool</span> IsValid()<span class="keyword"> const</span></div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <span class="keywordflow">return</span> uuid != UUID::INVALID;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <span class="keywordflow">return</span> uuid != <a class="code hl_variable" href="classduin_1_1UUID.html#a1bd98b4b1dc2fd23e14facd948cafea7">UUID::INVALID</a>;</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    }</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordtype">bool</span> operator==(<span class="keyword">const</span> AssetRef &amp;other)<span class="keyword"> const</span></div>
@@ -159,7 +159,7 @@ $(function(){initNavTree('AssetRef_8h_source.html','',''); });
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        std::optional&lt;FileExt&gt; fileExt;</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    };</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    AssetRef(<span class="keyword">const</span> ReflectionType &amp;impl)</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        : rPath(impl.rPath), uuid(impl.uuid ? std::optional&lt;UUID&gt;(UUID::FromStringHex(*impl.uuid)) : std::nullopt),</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        : rPath(impl.rPath), uuid(impl.uuid ? std::optional&lt;UUID&gt;(<a class="code hl_function" href="classduin_1_1UUID.html#a36b952cc7ea41ea3228cece4875ad925">UUID::FromStringHex</a>(*impl.uuid)) : std::nullopt),</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>          fileType(impl.fileType), fileExt(impl.fileExt)</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    {</div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    }</div>
@@ -172,6 +172,8 @@ $(function(){initNavTree('AssetRef_8h_source.html','',''); });
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>} <span class="comment">// namespace duin</span></div>
 <div class="ttc" id="aUUID_8h_html"><div class="ttname"><a href="UUID_8h.html">UUID.h</a></div><div class="ttdoc">Defines the UUID class for generating and managing unique identifiers.</div></div>
 <div class="ttc" id="aclassduin_1_1UUID_html"><div class="ttname"><a href="classduin_1_1UUID.html">duin::UUID</a></div><div class="ttdoc">A 64-bit universally unique identifier.</div><div class="ttdef"><b>Definition</b> <a href="UUID_8h_source.html#l00056">UUID.h:57</a></div></div>
+<div class="ttc" id="aclassduin_1_1UUID_html_a1bd98b4b1dc2fd23e14facd948cafea7"><div class="ttname"><a href="classduin_1_1UUID.html#a1bd98b4b1dc2fd23e14facd948cafea7">duin::UUID::INVALID</a></div><div class="ttdeci">static const UUID INVALID</div><div class="ttdoc">Invalid/null UUID constant with value 0.</div><div class="ttdef"><b>Definition</b> <a href="UUID_8h_source.html#l00071">UUID.h:71</a></div></div>
+<div class="ttc" id="aclassduin_1_1UUID_html_a36b952cc7ea41ea3228cece4875ad925"><div class="ttname"><a href="classduin_1_1UUID.html#a36b952cc7ea41ea3228cece4875ad925">duin::UUID::FromStringHex</a></div><div class="ttdeci">static UUID FromStringHex(const std::string &amp;string)</div><div class="ttdoc">Parses a UUID from a hexadecimal string.</div><div class="ttdef"><b>Definition</b> <a href="UUID_8cpp_source.html#l00082">UUID.cpp:82</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

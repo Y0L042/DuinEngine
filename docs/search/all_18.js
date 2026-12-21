@@ -5,7 +5,7 @@ var searchData=
   ['userdata_2',['userdata',['../structduin_1_1fs_1_1DirCallbackWrapper.html#abb483e9feb8ed76ecfa6fe056323986f',1,'duin::fs::DirCallbackWrapper']]],
   ['userfolder_3',['UserFolder',['../namespaceduin_1_1fs.html#ac558df3c8d4e281423e95fe3a2706b77',1,'duin::fs::UserFolder'],['../namespaceduin_1_1fs.html#ae32b23bb051a91eee33166bbbd46af7d',1,'duin::fs::UserFolder']]],
   ['utilities_4',['Utilities',['../group__Core__Utils.html',1,'']]],
-  ['uuid_5',['UUID',['../classduin_1_1UUID.html',1,'duin::UUID'],['../structUUID.html',1,'UUID'],['../classduin_1_1UUID.html#a56b6dfa8d38418093502ad169a814dfb',1,'duin::UUID::UUID()'],['../classduin_1_1UUID.html#a26296e34b489bc7e7ba80fc24725b0e2',1,'duin::UUID::UUID(uint64_t uuid)']]],
+  ['uuid_5',['UUID',['../classduin_1_1UUID.html',1,'duin::UUID'],['../classduin_1_1UUID.html#aa86c2de7fc8a765522717161e1ea0c08',1,'duin::UUID::UUID()'],['../classduin_1_1UUID.html#ab9ed9ee2fd0fa359b26d00ed174e101d',1,'duin::UUID::UUID(uint64_t uuid)']]],
   ['uuid_6',['uuid',['../structduin_1_1InputDevice.html#a6f880ddc136b797821ffcd86637caed0',1,'duin::InputDevice::uuid'],['../structduin_1_1InputAction.html#a6b261fe14f2962cc68d89c5837548f5d',1,'duin::InputAction::uuid'],['../structduin_1_1PackedEntity.html#a687b616851dac0ff1a599eb681bf5ab6',1,'duin::PackedEntity::uuid'],['../structduin_1_1PackedScene.html#a2fb9513b1e5914e3cd1e59c6d3b77eac',1,'duin::PackedScene::uuid']]],
   ['uuid_2ecpp_7',['UUID.cpp',['../UUID_8cpp.html',1,'']]],
   ['uuid_2eh_8',['UUID.h',['../UUID_8h.html',1,'']]]

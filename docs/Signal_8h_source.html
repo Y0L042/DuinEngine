@@ -155,7 +155,7 @@ $(function(){initNavTree('Signal_8h_source.html','',''); });
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span>...&gt;</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keyword">friend</span> <span class="keyword">class </span>SignalImpl;</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keyword">explicit</span> ScopedConnection(<a class="code hl_struct" href="structUUID.html">UUID</a> uuid, std::function&lt;<span class="keywordtype">void</span>()&gt; fn) : uuid(uuid), disconnect_(<a class="code hl_namespace" href="namespacestd.html">std</a>::move(fn))</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keyword">explicit</span> ScopedConnection(UUID uuid, std::function&lt;<span class="keywordtype">void</span>()&gt; fn) : uuid(uuid), disconnect_(<a class="code hl_namespace" href="namespacestd.html">std</a>::move(fn))</div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    {</div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    }</div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
@@ -453,7 +453,6 @@ $(function(){initNavTree('Signal_8h_source.html','',''); });
 <div class="ttc" id="aclassduin_1_1Signal_html_ae0cd0f876530cda5cee9f4683336a944"><div class="ttname"><a href="classduin_1_1Signal.html#ae0cd0f876530cda5cee9f4683336a944">duin::Signal::Connect</a></div><div class="ttdeci">UUID Connect(std::function&lt; void(types...)&gt; callback)</div><div class="ttdoc">Connects a listener to the signal (unsafe).</div><div class="ttdef"><b>Definition</b> <a href="#l00321">Signal.h:321</a></div></div>
 <div class="ttc" id="aclassduin_1_1UUID_html"><div class="ttname"><a href="classduin_1_1UUID.html">duin::UUID</a></div><div class="ttdoc">A 64-bit universally unique identifier.</div><div class="ttdef"><b>Definition</b> <a href="UUID_8h_source.html#l00056">UUID.h:57</a></div></div>
 <div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">Hash specialization for duin::UUID.</div><div class="ttdef"><b>Definition</b> <a href="UUID_8h_source.html#l00224">UUID.h:225</a></div></div>
-<div class="ttc" id="astructUUID_html"><div class="ttname"><a href="structUUID.html">UUID</a></div><div class="ttdef"><b>Definition</b> <a href="uuid_8h_source.html#l00012">uuid.h:13</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

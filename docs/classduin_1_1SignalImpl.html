@@ -107,7 +107,7 @@ $(function(){initNavTree('classduin_1_1SignalImpl.html','','classduin_1_1SignalI
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:a8618b3bffeb51cd32a25581d4d7cd39b" id="r_a8618b3bffeb51cd32a25581d4d7cd39b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8618b3bffeb51cd32a25581d4d7cd39b">Listener</a> = std::pair&lt;<a class="el" href="structUUID.html">UUID</a>, std::function&lt;void(types...)&gt;&gt;</td></tr>
+<tr class="memitem:a8618b3bffeb51cd32a25581d4d7cd39b" id="r_a8618b3bffeb51cd32a25581d4d7cd39b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8618b3bffeb51cd32a25581d4d7cd39b">Listener</a> = std::pair&lt;<a class="el" href="classduin_1_1UUID.html">UUID</a>, std::function&lt;void(types...)&gt;&gt;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -119,9 +119,9 @@ SignalImpl &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=
 &#160;</td><td class="memItemRight" valign="bottom"><b>SignalImpl</b> (SignalImpl &amp;&amp;)=delete</td></tr>
 <tr class="memitem:a006c5e64b9ca53b6771408d0085c38b6" id="r_a006c5e64b9ca53b6771408d0085c38b6"><td class="memItemLeft" align="right" valign="top"><a id="a006c5e64b9ca53b6771408d0085c38b6" name="a006c5e64b9ca53b6771408d0085c38b6"></a>
 SignalImpl &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (SignalImpl &amp;&amp;)=delete</td></tr>
-<tr class="memitem:a66df2c68f0885fd2105bd47f6184ef08" id="r_a66df2c68f0885fd2105bd47f6184ef08"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structUUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66df2c68f0885fd2105bd47f6184ef08">Connect</a> (std::function&lt; void(types...)&gt; callback)</td></tr>
+<tr class="memitem:a66df2c68f0885fd2105bd47f6184ef08" id="r_a66df2c68f0885fd2105bd47f6184ef08"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classduin_1_1UUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66df2c68f0885fd2105bd47f6184ef08">Connect</a> (std::function&lt; void(types...)&gt; callback)</td></tr>
 <tr class="memitem:a6e04cc86fe9990aaaa0d5cc91fe0b9f0" id="r_a6e04cc86fe9990aaaa0d5cc91fe0b9f0"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classduin_1_1ScopedConnection.html">ScopedConnection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e04cc86fe9990aaaa0d5cc91fe0b9f0">ConnectScoped</a> (std::shared_ptr&lt; SignalImpl &gt; self, std::function&lt; void(types...)&gt; callback)</td></tr>
-<tr class="memitem:a9bab41b028ad87f74b125eecd34d6407" id="r_a9bab41b028ad87f74b125eecd34d6407"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9bab41b028ad87f74b125eecd34d6407">Disconnect</a> (<a class="el" href="structUUID.html">UUID</a> uuid)</td></tr>
+<tr class="memitem:a9bab41b028ad87f74b125eecd34d6407" id="r_a9bab41b028ad87f74b125eecd34d6407"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9bab41b028ad87f74b125eecd34d6407">Disconnect</a> (<a class="el" href="classduin_1_1UUID.html">UUID</a> uuid)</td></tr>
 <tr class="memitem:a4ea505d8b5b70ec2b1851d0d43eb8a27" id="r_a4ea505d8b5b70ec2b1851d0d43eb8a27"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ea505d8b5b70ec2b1851d0d43eb8a27">Disconnect</a> (std::weak_ptr&lt; <a class="el" href="classduin_1_1ScopedConnection.html">ScopedConnection</a> &gt; sc)</td></tr>
 <tr class="memitem:ae4cafb09dff7e648f74831117ed0c8a6" id="r_ae4cafb09dff7e648f74831117ed0c8a6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae4cafb09dff7e648f74831117ed0c8a6">DisconnectAll</a> ()</td></tr>
 <tr class="memitem:a4dc6ff5a4cf3c1a9dc3d1729e0869740" id="r_a4dc6ff5a4cf3c1a9dc3d1729e0869740"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4dc6ff5a4cf3c1a9dc3d1729e0869740">Emit</a> (types... args)</td></tr>
@@ -141,7 +141,7 @@ class duin::SignalImpl&lt; types &gt;</div>
 template&lt;typename... types&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="classduin_1_1SignalImpl.html">duin::SignalImpl</a>&lt; types &gt;::Listener = std::pair&lt;<a class="el" href="structUUID.html">UUID</a>, std::function&lt;void(types...)&gt;&gt;</td>
+          <td class="memname">using <a class="el" href="classduin_1_1SignalImpl.html">duin::SignalImpl</a>&lt; types &gt;::Listener = std::pair&lt;<a class="el" href="classduin_1_1UUID.html">UUID</a>, std::function&lt;void(types...)&gt;&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -193,7 +193,7 @@ template&lt;typename... types&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structUUID.html">UUID</a> <a class="el" href="classduin_1_1SignalImpl.html">duin::SignalImpl</a>&lt; types &gt;::Connect </td>
+          <td class="memname"><a class="el" href="classduin_1_1UUID.html">UUID</a> <a class="el" href="classduin_1_1SignalImpl.html">duin::SignalImpl</a>&lt; types &gt;::Connect </td>
           <td>(</td>
           <td class="paramtype">std::function&lt; void(types...)&gt;</td>          <td class="paramname"><span class="paramname"><em>callback</em></span></td><td>)</td>
           <td></td>
@@ -286,7 +286,7 @@ template&lt;typename... types&gt; </div>
         <tr>
           <td class="memname">void <a class="el" href="classduin_1_1SignalImpl.html">duin::SignalImpl</a>&lt; types &gt;::Disconnect </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structUUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classduin_1_1UUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>

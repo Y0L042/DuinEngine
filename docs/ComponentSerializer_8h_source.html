@@ -169,7 +169,7 @@ $(function(){initNavTree('ComponentSerializer_8h_source.html','',''); });
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        serializers_[typeName] = [](<span class="keyword">const</span> <span class="keywordtype">void</span> *ptr) -&gt; std::string {</div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            <span class="keywordflow">if</span> (ptr == <span class="keyword">nullptr</span>) <span class="comment">/* Tag */</span></div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            {</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>                <span class="keyword">const</span> T tag;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>                <span class="keyword">const</span> T tag{};</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>                <span class="keywordflow">return</span> rfl::json::write&lt;rfl::AddStructName&lt;<span class="stringliteral">&quot;type&quot;</span>&gt;&gt;(tag);</div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            }</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>            <span class="keywordflow">else</span> <span class="comment">/* Component */</span></div>

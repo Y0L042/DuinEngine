@@ -157,11 +157,10 @@ Render State Machine</h1>
 <div class="line">    DebugDrawState debugDrawState;</div>
 <div class="line">    Matrix viewMatrix;</div>
 <div class="line">    Matrix projectionMatrix;</div>
-<div class="line">    <a class="code hl_struct" href="structUUID.html">UUID</a> stateUUID;</div>
+<div class="line">    UUID stateUUID;</div>
 <div class="line">    <span class="keywordtype">size_t</span> viewID = 0;                <span class="comment">// Current BGFX view ID</span></div>
 <div class="line">};</div>
 <div class="ttc" id="astructCamera_html"><div class="ttname"><a href="structCamera.html">Camera</a></div><div class="ttdef"><b>Definition</b> <a href="camera_8cpp_source.html#l00076">camera.cpp:77</a></div></div>
-<div class="ttc" id="astructUUID_html"><div class="ttname"><a href="structUUID.html">UUID</a></div><div class="ttdef"><b>Definition</b> <a href="uuid_8h_source.html#l00012">uuid.h:13</a></div></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 State Stack</h2>
 <p>The renderer uses a stack-based state machine to support nested rendering modes:</p>
@@ -276,7 +275,7 @@ RenderTexture</h1>
 <p>A <span class="tt">RenderTexture</span> is an offscreen render target backed by a BGFX texture and framebuffer:</p>
 <div class="fragment"><div class="line"><span class="keyword">struct </span>RenderTexture {</div>
 <div class="line">    uint16_t width, height;              <span class="comment">// Texture dimensions</span></div>
-<div class="line">    <a class="code hl_struct" href="structUUID.html">UUID</a> textureUUID;                    <span class="comment">// Unique identifier</span></div>
+<div class="line">    UUID textureUUID;                    <span class="comment">// Unique identifier</span></div>
 <div class="line">    bgfx::ViewId viewID = 0;             <span class="comment">// BGFX view ID for this texture</span></div>
 <div class="line">    bgfx::TextureHandle texture;         <span class="comment">// BGFX texture handle</span></div>
 <div class="line">    bgfx::FrameBufferHandle frameBuffer; <span class="comment">// BGFX framebuffer handle</span></div>
@@ -319,7 +318,7 @@ Cleanup</h2>
 Camera System</h1>
 <p>The <span class="tt"><a class="el" href="structCamera.html">Camera</a></span> struct defines 3D view parameters:</p>
 <div class="fragment"><div class="line"><span class="keyword">struct </span><a class="code hl_struct" href="structCamera.html">Camera</a> {</div>
-<div class="line">    <a class="code hl_struct" href="structUUID.html">UUID</a> uuid;</div>
+<div class="line">    UUID uuid;</div>
 <div class="line">    Vector3 position;    <span class="comment">// Camera position in world space</span></div>
 <div class="line">    Vector3 target;      <span class="comment">// Point the camera looks at</span></div>
 <div class="line">    Vector3 up;          <span class="comment">// Computed up vector (orthonormal)</span></div>
@@ -409,7 +408,7 @@ Geometry System</h1>
 Shader System</h1>
 <p>Shaders are managed via <span class="tt">ShaderProgram</span>:</p>
 <div class="fragment"><div class="line"><span class="keyword">struct </span>ShaderProgram {</div>
-<div class="line">    <a class="code hl_struct" href="structUUID.html">UUID</a> uuid;</div>
+<div class="line">    UUID uuid;</div>
 <div class="line">    bgfx::ShaderHandle vsh;      <span class="comment">// Vertex shader</span></div>
 <div class="line">    bgfx::ShaderHandle fsh;      <span class="comment">// Fragment shader</span></div>
 <div class="line">    bgfx::ProgramHandle program; <span class="comment">// Combined program</span></div>

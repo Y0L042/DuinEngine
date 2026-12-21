@@ -431,7 +431,6 @@ var annotated_dup =
     [ "ImVec2ih", "structImVec2ih.html", null ],
     [ "ImVec4", "structImVec4.html", null ],
     [ "ImVector", "structImVector.html", null ],
-    [ "InputVector2DKeys", "structInputVector2DKeys.html", null ],
     [ "keypart_t", "structkeypart__t.html", null ],
     [ "Mesh", "structMesh.html", null ],
     [ "MeshState", "structMeshState.html", "structMeshState" ],
@@ -473,8 +472,6 @@ var annotated_dup =
     [ "ScriptGameObject", "classScriptGameObject.html", null ],
     [ "ScriptGameState", "classScriptGameState.html", null ],
     [ "ScriptGameStateMachine", "classScriptGameStateMachine.html", null ],
-    [ "SM_Machine", "structSM__Machine.html", null ],
-    [ "SM_State", "structSM__State.html", null ],
     [ "span_t", "structspan__t.html", null ],
     [ "SpriteHandle", "structSpriteHandle.html", null ],
     [ "SpriteT", "structSpriteT.html", null ],
@@ -500,6 +497,5 @@ var annotated_dup =
     [ "toml_datum_t", "structtoml__datum__t.html", null ],
     [ "toml_option_t", "structtoml__option__t.html", null ],
     [ "toml_result_t", "structtoml__result__t.html", null ],
-    [ "TomlResultAnnotation", "structTomlResultAnnotation.html", null ],
-    [ "UUID", "structUUID.html", null ]
+    [ "TomlResultAnnotation", "structTomlResultAnnotation.html", null ]
 ];

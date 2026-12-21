@@ -128,7 +128,7 @@ $(function(){initNavTree('SceneDefinition_8cpp_source.html','',''); });
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">const</span> std::string tag_FED_PARENT = <span class="stringliteral">&quot;parent&quot;</span>;</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>duin::SceneDefinition::SceneDefinition(<span class="keyword">const</span> JSONValue &amp;json)</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    : uuid(<a class="code hl_struct" href="structUUID.html">UUID</a>::FromStringHex(json.GetMember(tag_SD_UUID).GetString())), name(json.GetMember(tag_SD_NAME).GetString()),</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    : uuid(UUID::FromStringHex(json.GetMember(tag_SD_UUID).GetString())), name(json.GetMember(tag_SD_NAME).GetString()),</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>      flecsJSON(json.GetMember(tag_SD_FLECSJSON).GetString())</div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>{</div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">if</span> (json.GetMember(tag_SD_EXT_SCN_DEPS).IsArray())</div>
@@ -143,12 +143,11 @@ $(function(){initNavTree('SceneDefinition_8cpp_source.html','',''); });
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>}</div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>duin::ExternalSceneDependency::ExternalSceneDependency(<span class="keyword">const</span> JSONValue &amp;json)</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    : exDepUUID(<a class="code hl_struct" href="structUUID.html">UUID</a>::FromStringHex(json.GetMember(tag_EDD_EXDEPUUID).GetString())),</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    : exDepUUID(UUID::FromStringHex(json.GetMember(tag_EDD_EXDEPUUID).GetString())),</div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>      localParent(static_cast&lt;uint64_t&gt;(json.GetMember(tag_EDD_LOCALPARENT).GetInt())),</div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>      type(json.GetMember(tag_EDD_TYPE).GetString())</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>{</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>}</div>
-<div class="ttc" id="astructUUID_html"><div class="ttname"><a href="structUUID.html">UUID</a></div><div class="ttdef"><b>Definition</b> <a href="uuid_8h_source.html#l00012">uuid.h:13</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

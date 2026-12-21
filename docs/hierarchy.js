@@ -320,7 +320,6 @@ var hierarchy =
       [ "duin::InputDevice_Keyboard", "structduin_1_1InputDevice__Keyboard.html", null ],
       [ "duin::InputDevice_Mouse", "structduin_1_1InputDevice__Mouse.html", null ]
     ] ],
-    [ "InputVector2DKeys", "structInputVector2DKeys.html", null ],
     [ "filewatch::Invokable&lt; Fn, Args &gt;", "structfilewatch_1_1Invokable.html", null ],
     [ "duin::io::IOStream", "classduin_1_1io_1_1IOStream.html", null ],
     [ "std::is_same", null, [
@@ -491,8 +490,6 @@ var hierarchy =
     [ "duin::Signal&lt; types &gt;", "classduin_1_1Signal.html", null ],
     [ "duin::SignalConnections", "structduin_1_1SignalConnections.html", null ],
     [ "duin::SignalImpl&lt; types &gt;", "classduin_1_1SignalImpl.html", null ],
-    [ "SM_Machine", "structSM__Machine.html", null ],
-    [ "SM_State", "structSM__State.html", null ],
     [ "span_t", "structspan__t.html", null ],
     [ "SpriteHandle", "structSpriteHandle.html", null ],
     [ "SpriteT&lt; MaxHandlesT, TextureSizeT &gt;", "structSpriteT.html", null ],
@@ -540,7 +537,6 @@ var hierarchy =
     [ "duin::Transform3D", "structduin_1_1Transform3D.html", null ],
     [ "duin::ECSComponent::Transform3D::Transform3DImpl", "structduin_1_1ECSComponent_1_1Transform3D_1_1Transform3DImpl.html", null ],
     [ "duin::UUID", "classduin_1_1UUID.html", null ],
-    [ "UUID", "structUUID.html", null ],
     [ "IMGUIZMO_NAMESPACE::vec_t", "structIMGUIZMO__NAMESPACE_1_1vec__t.html", null ],
     [ "duin::Vector2", "structduin_1_1Vector2.html", null ],
     [ "duin::Vector2::Vector2Impl", "structduin_1_1Vector2_1_1Vector2Impl.html", null ],

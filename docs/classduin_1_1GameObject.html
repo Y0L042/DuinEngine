@@ -125,8 +125,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a2ce6cd4080452aeb14b05e97a5b2688b" id="r_a2ce6cd4080452aeb14b05e97a5b2688b"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ce6cd4080452aeb14b05e97a5b2688b">GetChildrenCount</a> ()</td></tr>
 <tr class="memitem:a01f2b19206778e38ccf7cae3deff12d8" id="r_a01f2b19206778e38ccf7cae3deff12d8"><td class="memItemLeft" align="right" valign="top">GameObject *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01f2b19206778e38ccf7cae3deff12d8">GetParent</a> ()</td></tr>
 <tr class="memdesc:a01f2b19206778e38ccf7cae3deff12d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the parent object, or nullptr if root.  <br /></td></tr>
-<tr class="memitem:a9434e5fecafe0fab58dd915ef22c7b37" id="r_a9434e5fecafe0fab58dd915ef22c7b37"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structUUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9434e5fecafe0fab58dd915ef22c7b37">GetUUID</a> () const</td></tr>
-<tr class="memitem:aa65267cda43e25c35a066b520ba05852" id="r_aa65267cda43e25c35a066b520ba05852"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa65267cda43e25c35a066b520ba05852">SetUUID</a> (<a class="el" href="structUUID.html">UUID</a> newUUID)</td></tr>
+<tr class="memitem:a9434e5fecafe0fab58dd915ef22c7b37" id="r_a9434e5fecafe0fab58dd915ef22c7b37"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classduin_1_1UUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9434e5fecafe0fab58dd915ef22c7b37">GetUUID</a> () const</td></tr>
+<tr class="memitem:aa65267cda43e25c35a066b520ba05852" id="r_aa65267cda43e25c35a066b520ba05852"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa65267cda43e25c35a066b520ba05852">SetUUID</a> (<a class="el" href="classduin_1_1UUID.html">UUID</a> newUUID)</td></tr>
 <tr class="memitem:acc88e71a32dc1a84322601bf599bb7d5" id="r_acc88e71a32dc1a84322601bf599bb7d5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structduin_1_1SignalConnections.html">SignalConnections</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc88e71a32dc1a84322601bf599bb7d5">ConnectAllSignals</a> (std::function&lt; void()&gt; onReady, std::function&lt; void(<a class="el" href="classduin_1_1Event.html">Event</a>)&gt; onEvent, std::function&lt; void(double)&gt; onUpdate, std::function&lt; void(double)&gt; onPhysicsUpdate, std::function&lt; void()&gt; onDraw, std::function&lt; void()&gt; onDrawUI, std::function&lt; void()&gt; onDebug)</td></tr>
 <tr class="memdesc:acc88e71a32dc1a84322601bf599bb7d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Connects all lifecycle signals at once.  <br /></td></tr>
 <tr class="memitem:ab269640f8a3d5b2f9608559791acf9d2" id="r_ab269640f8a3d5b2f9608559791acf9d2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab269640f8a3d5b2f9608559791acf9d2">DisconnectAllSignals</a> (const <a class="el" href="structduin_1_1SignalConnections.html">SignalConnections</a> &amp;connections)</td></tr>
@@ -153,21 +153,21 @@ Public Member Functions</h2></td></tr>
 <tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Signal Connections</div></td></tr>
 <tr><td colspan="2" class="ititle"><div class="groupText"><p>Connect callbacks to lifecycle signals. </p>
 </div></td></tr>
-<tr class="memitem:a4725a8b8a2a6418ae5fe40873ac27909" id="r_a4725a8b8a2a6418ae5fe40873ac27909"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structUUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4725a8b8a2a6418ae5fe40873ac27909">ConnectOnObjectReady</a> (std::function&lt; void()&gt; callback)</td></tr>
-<tr class="memitem:a513a39da5b3b363b4ace17e3f58280bf" id="r_a513a39da5b3b363b4ace17e3f58280bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structUUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a513a39da5b3b363b4ace17e3f58280bf">ConnectOnObjectOnEvent</a> (std::function&lt; void(<a class="el" href="classduin_1_1Event.html">Event</a>)&gt; callback)</td></tr>
-<tr class="memitem:a5195fa430b3b978d8f13876b20976b9f" id="r_a5195fa430b3b978d8f13876b20976b9f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structUUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5195fa430b3b978d8f13876b20976b9f">ConnectOnObjectUpdate</a> (std::function&lt; void(double)&gt; callback)</td></tr>
-<tr class="memitem:a582ed20084bbc4544467d7ce4c73e07e" id="r_a582ed20084bbc4544467d7ce4c73e07e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structUUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a582ed20084bbc4544467d7ce4c73e07e">ConnectOnObjectPhysicsUpdate</a> (std::function&lt; void(double)&gt; callback)</td></tr>
-<tr class="memitem:a032eafa0685036d9cc3cfe7b0371272b" id="r_a032eafa0685036d9cc3cfe7b0371272b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structUUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a032eafa0685036d9cc3cfe7b0371272b">ConnectOnObjectDraw</a> (std::function&lt; void()&gt; callback)</td></tr>
-<tr class="memitem:a8ddef3f09e19997c1b1ebd2f319e6acb" id="r_a8ddef3f09e19997c1b1ebd2f319e6acb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structUUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ddef3f09e19997c1b1ebd2f319e6acb">ConnectOnObjectDrawUI</a> (std::function&lt; void()&gt; callback)</td></tr>
-<tr class="memitem:a22b853ed47721a8458bad6412195bf13" id="r_a22b853ed47721a8458bad6412195bf13"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structUUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22b853ed47721a8458bad6412195bf13">ConnectOnObjectDebug</a> (std::function&lt; void()&gt; callback)</td></tr>
+<tr class="memitem:a4725a8b8a2a6418ae5fe40873ac27909" id="r_a4725a8b8a2a6418ae5fe40873ac27909"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classduin_1_1UUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4725a8b8a2a6418ae5fe40873ac27909">ConnectOnObjectReady</a> (std::function&lt; void()&gt; callback)</td></tr>
+<tr class="memitem:a513a39da5b3b363b4ace17e3f58280bf" id="r_a513a39da5b3b363b4ace17e3f58280bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classduin_1_1UUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a513a39da5b3b363b4ace17e3f58280bf">ConnectOnObjectOnEvent</a> (std::function&lt; void(<a class="el" href="classduin_1_1Event.html">Event</a>)&gt; callback)</td></tr>
+<tr class="memitem:a5195fa430b3b978d8f13876b20976b9f" id="r_a5195fa430b3b978d8f13876b20976b9f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classduin_1_1UUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5195fa430b3b978d8f13876b20976b9f">ConnectOnObjectUpdate</a> (std::function&lt; void(double)&gt; callback)</td></tr>
+<tr class="memitem:a582ed20084bbc4544467d7ce4c73e07e" id="r_a582ed20084bbc4544467d7ce4c73e07e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classduin_1_1UUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a582ed20084bbc4544467d7ce4c73e07e">ConnectOnObjectPhysicsUpdate</a> (std::function&lt; void(double)&gt; callback)</td></tr>
+<tr class="memitem:a032eafa0685036d9cc3cfe7b0371272b" id="r_a032eafa0685036d9cc3cfe7b0371272b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classduin_1_1UUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a032eafa0685036d9cc3cfe7b0371272b">ConnectOnObjectDraw</a> (std::function&lt; void()&gt; callback)</td></tr>
+<tr class="memitem:a8ddef3f09e19997c1b1ebd2f319e6acb" id="r_a8ddef3f09e19997c1b1ebd2f319e6acb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classduin_1_1UUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ddef3f09e19997c1b1ebd2f319e6acb">ConnectOnObjectDrawUI</a> (std::function&lt; void()&gt; callback)</td></tr>
+<tr class="memitem:a22b853ed47721a8458bad6412195bf13" id="r_a22b853ed47721a8458bad6412195bf13"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classduin_1_1UUID.html">UUID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22b853ed47721a8458bad6412195bf13">ConnectOnObjectDebug</a> (std::function&lt; void()&gt; callback)</td></tr>
 <tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Signal Disconnections</div></td></tr>
-<tr class="memitem:a772827d3c4872f20b325085845863882" id="r_a772827d3c4872f20b325085845863882"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a772827d3c4872f20b325085845863882">DisconnectOnObjectReady</a> (<a class="el" href="structUUID.html">UUID</a> uuid)</td></tr>
-<tr class="memitem:a2c5a1821b20c7164b5332d6561bcd269" id="r_a2c5a1821b20c7164b5332d6561bcd269"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c5a1821b20c7164b5332d6561bcd269">DisconnectOnObjectOnEvent</a> (<a class="el" href="structUUID.html">UUID</a> uuid)</td></tr>
-<tr class="memitem:a2a68ab14a3d37826dc53714a7b6b54e0" id="r_a2a68ab14a3d37826dc53714a7b6b54e0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a68ab14a3d37826dc53714a7b6b54e0">DisconnectOnObjectUpdate</a> (<a class="el" href="structUUID.html">UUID</a> uuid)</td></tr>
-<tr class="memitem:ab6cb721e4365067a34cea82e90b7eaef" id="r_ab6cb721e4365067a34cea82e90b7eaef"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab6cb721e4365067a34cea82e90b7eaef">DisconnectOnObjectPhysicsUpdate</a> (<a class="el" href="structUUID.html">UUID</a> uuid)</td></tr>
-<tr class="memitem:a52fb38d732009f4840b7471229da3be2" id="r_a52fb38d732009f4840b7471229da3be2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a52fb38d732009f4840b7471229da3be2">DisconnectOnObjectDraw</a> (<a class="el" href="structUUID.html">UUID</a> uuid)</td></tr>
-<tr class="memitem:aeb35ede4d2567cd22cc2ad90137ff20a" id="r_aeb35ede4d2567cd22cc2ad90137ff20a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb35ede4d2567cd22cc2ad90137ff20a">DisconnectOnObjectDrawUI</a> (<a class="el" href="structUUID.html">UUID</a> uuid)</td></tr>
-<tr class="memitem:a7e6a7fc38761b2d85cb0fbf82785e2c5" id="r_a7e6a7fc38761b2d85cb0fbf82785e2c5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e6a7fc38761b2d85cb0fbf82785e2c5">DisconnectOnObjectDebug</a> (<a class="el" href="structUUID.html">UUID</a> uuid)</td></tr>
+<tr class="memitem:a772827d3c4872f20b325085845863882" id="r_a772827d3c4872f20b325085845863882"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a772827d3c4872f20b325085845863882">DisconnectOnObjectReady</a> (<a class="el" href="classduin_1_1UUID.html">UUID</a> uuid)</td></tr>
+<tr class="memitem:a2c5a1821b20c7164b5332d6561bcd269" id="r_a2c5a1821b20c7164b5332d6561bcd269"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c5a1821b20c7164b5332d6561bcd269">DisconnectOnObjectOnEvent</a> (<a class="el" href="classduin_1_1UUID.html">UUID</a> uuid)</td></tr>
+<tr class="memitem:a2a68ab14a3d37826dc53714a7b6b54e0" id="r_a2a68ab14a3d37826dc53714a7b6b54e0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a68ab14a3d37826dc53714a7b6b54e0">DisconnectOnObjectUpdate</a> (<a class="el" href="classduin_1_1UUID.html">UUID</a> uuid)</td></tr>
+<tr class="memitem:ab6cb721e4365067a34cea82e90b7eaef" id="r_ab6cb721e4365067a34cea82e90b7eaef"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab6cb721e4365067a34cea82e90b7eaef">DisconnectOnObjectPhysicsUpdate</a> (<a class="el" href="classduin_1_1UUID.html">UUID</a> uuid)</td></tr>
+<tr class="memitem:a52fb38d732009f4840b7471229da3be2" id="r_a52fb38d732009f4840b7471229da3be2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a52fb38d732009f4840b7471229da3be2">DisconnectOnObjectDraw</a> (<a class="el" href="classduin_1_1UUID.html">UUID</a> uuid)</td></tr>
+<tr class="memitem:aeb35ede4d2567cd22cc2ad90137ff20a" id="r_aeb35ede4d2567cd22cc2ad90137ff20a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb35ede4d2567cd22cc2ad90137ff20a">DisconnectOnObjectDrawUI</a> (<a class="el" href="classduin_1_1UUID.html">UUID</a> uuid)</td></tr>
+<tr class="memitem:a7e6a7fc38761b2d85cb0fbf82785e2c5" id="r_a7e6a7fc38761b2d85cb0fbf82785e2c5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e6a7fc38761b2d85cb0fbf82785e2c5">DisconnectOnObjectDebug</a> (<a class="el" href="classduin_1_1UUID.html">UUID</a> uuid)</td></tr>
 <tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Lifecycle Callbacks</div></td></tr>
 <tr><td colspan="2" class="ititle"><div class="groupText"><p>Override these in derived classes. </p>
 </div></td></tr>
@@ -635,7 +635,7 @@ template&lt;typename T, typename... Args&gt; </div>
         <tr>
           <td class="memname">void duin::GameObject::DisconnectOnObjectDebug </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structUUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classduin_1_1UUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -654,7 +654,7 @@ template&lt;typename T, typename... Args&gt; </div>
         <tr>
           <td class="memname">void duin::GameObject::DisconnectOnObjectDraw </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structUUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classduin_1_1UUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -673,7 +673,7 @@ template&lt;typename T, typename... Args&gt; </div>
         <tr>
           <td class="memname">void duin::GameObject::DisconnectOnObjectDrawUI </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structUUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classduin_1_1UUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -692,7 +692,7 @@ template&lt;typename T, typename... Args&gt; </div>
         <tr>
           <td class="memname">void duin::GameObject::DisconnectOnObjectOnEvent </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structUUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classduin_1_1UUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -711,7 +711,7 @@ template&lt;typename T, typename... Args&gt; </div>
         <tr>
           <td class="memname">void duin::GameObject::DisconnectOnObjectPhysicsUpdate </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structUUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classduin_1_1UUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -730,7 +730,7 @@ template&lt;typename T, typename... Args&gt; </div>
         <tr>
           <td class="memname">void duin::GameObject::DisconnectOnObjectReady </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structUUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classduin_1_1UUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -749,7 +749,7 @@ template&lt;typename T, typename... Args&gt; </div>
         <tr>
           <td class="memname">void duin::GameObject::DisconnectOnObjectUpdate </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structUUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classduin_1_1UUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1639,7 +1639,7 @@ template&lt;typename T, typename... Args&gt; </div>
         <tr>
           <td class="memname">void duin::GameObject::SetUUID </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structUUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>newUUID</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classduin_1_1UUID.html">UUID</a></td>          <td class="paramname"><span class="paramname"><em>newUUID</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
