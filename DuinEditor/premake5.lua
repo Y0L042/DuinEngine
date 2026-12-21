@@ -44,24 +44,12 @@ project "DuinEditor"
     }
 
     externalincludedirs(prependRoot(SolutionRoot, global_externalincludedirs))
-    externalincludedirs
-    {
-        "./vendor/nativefiledialog-extended/src/include",
-    }
 
     libdirs(prependRoot(SolutionRoot, global_libdirs))
-    libdirs
-    {
-        "./vendor/nativefiledialog-extended/build/src/Debug",
-    }
 
     defines(global_defines)
 
     links(global_links)
-    links
-    {
-        "nfd.lib",
-    }
 
     postbuildcommands
     {

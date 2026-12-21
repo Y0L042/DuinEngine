@@ -1,30 +1,14 @@
 local utils = require "utils"
-local dep_bx = {}
-local name = "BX"
+-- Fetched only: BGFX builds bx (and uses bx's genie to generate its projects).
+local dep = {
+    name    = "BX",
+    folder  = "bx",
+    after   = {  },
+    outputs = { "bx/include/bx/bx.h", "bx/tools/bin/windows/genie.exe" },
+}
 
-local repo   = "https://github.com/bkaradzic/bx"
-local commit = "cac72f6"
-local folder = "bx"
-
-function dep_bx.build()
-    print("START: " .. name)
-    local ok = true
-
-    if not os.isdir(folder) then
-        print("\t\tClone")
-        ok = utils.runCommand("git clone --recursive " .. repo .. " " .. folder) and ok
-        ok = utils.runCommand("cd " .. folder .. " && git checkout " .. commit) and ok
-    else
-        print("\t\tFetch")
-        utils.pushDir(folder)
-        utils.runCommand("git stash")
-        ok = utils.runCommand("git checkout " .. commit) and ok
-        utils.popDir()
-    end
-    print(name .. " downloaded.")
-
-    utils.reportBuildStatus(name, ok)
-    print("END: " .. name)
+function dep.build()
+    return utils.gitFetch{ folder = dep.folder, repo = "https://github.com/bkaradzic/bx", ref = "cac72f6" }
 end
 
-return dep_bx
+return dep

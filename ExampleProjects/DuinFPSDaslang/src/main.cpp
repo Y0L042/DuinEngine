@@ -1,6 +1,7 @@
 #include <daScript/daScript.h>
 
 #include <Duin.h>
+#include <Duin/Core/Globals.h>
 #include <Duin/EntryPoint.h>
 #include <Duin/Scene/SceneBuilder.h>
 #include <Duin/IO/FileModule.h>

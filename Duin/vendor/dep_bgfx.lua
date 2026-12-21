@@ -1,86 +1,73 @@
 local Cfg = require "premakeCfg"
 local utils = require "utils"
-local dep_bgfx = {}
-local name = "BGFX"
 
-local repo   = "https://github.com/bkaradzic/bgfx"
-local commit = "8532b2c"
-local folder = "bgfx"
+-- genie action and output folder names, e.g. "vs2026" -> .build/projects/vs2026, .build/win64_vs2026
+local vs = Cfg.VISUAL_STUDIO:lower()
 
-function dep_bgfx.build()
-    print("START: " .. name)
-    local ok = true
+local dep = {
+    name    = "BGFX",
+    folder  = "bgfx",
+    after   = { "BX", "BIMG" },
+    outputs = {
+        "bgfx/.build/win64_" .. vs .. "/bin/bgfx" .. Cfg.build_config .. ".lib",
+        "bgfx/.build/win64_" .. vs .. "/bin/bx" .. Cfg.build_config .. ".lib",
+        "bgfx/.build/win64_" .. vs .. "/bin/bimg" .. Cfg.build_config .. ".lib",
+        "../src/external/bgfx_utils.h",
+        "../src/external/backends/fs_ocornut_imgui.bin.h",
+    },
+}
 
-    if not os.isdir(folder) then
-        print("\t\tClone")
-        ok = utils.runCommand("git clone --recursive " .. repo .. " " .. folder) and ok
-        ok = utils.runCommand("cd " .. folder .. " && git checkout " .. commit) and ok
-    else
-        print("\t\tFetch")
-        utils.pushDir(folder)
-        utils.runCommand("git stash")
-        ok = utils.runCommand("git checkout " .. commit) and ok
-        utils.popDir()
+function dep.build()
+    if not utils.gitFetch{ folder = dep.folder, repo = "https://github.com/bkaradzic/bgfx", ref = "8532b2c", submodules = true } then
+        return false
     end
-    print(name .. " downloaded.")
 
-    utils.pushDir(folder)
-    ok = utils.runCommand("git submodule update --init --recursive") and ok
-    ok = utils.runCommand("..\\bx\\tools\\bin\\windows\\genie vs2026") and ok
+    if not utils.run('cd /d "' .. dep.folder .. '" && ..\\bx\\tools\\bin\\windows\\genie ' .. vs) then
+        return false
+    end
 
     -- Patch genie-generated vcxproj files to use the workspace CRT (MD/MDd).
     -- genie always emits static-CRT entries; /p:RuntimeLibrary= on msbuild is
     -- ignored for this property, so we rewrite the XML directly.
-    local vcxprojDir = ".build\\projects\\vs2026"
-    for _, proj in ipairs({ "bgfx", "bimg", "bimg_decode", "bx" }) do
-        local path = vcxprojDir .. "\\" .. proj .. ".vcxproj"
-        local f = io.open(path, "r")
-        if f then
-            local content = f:read("*a")
-            f:close()
-            content = content:gsub(
+    local vcxprojDir = dep.folder .. "/.build/projects/" .. vs
+    if Cfg.CRT ~= "MT" then
+        for _, proj in ipairs({ "bgfx", "bimg", "bimg_decode", "bx" }) do
+            local file = vcxprojDir .. "/" .. proj .. ".vcxproj"
+            utils.patchFile(file,
                 "<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>",
                 "<RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>")
-            content = content:gsub(
+            utils.patchFile(file,
                 "<RuntimeLibrary>MultiThreaded</RuntimeLibrary>",
                 "<RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>")
-            local out = io.open(path, "w")
-            out:write(content)
-            out:close()
-            print("\t\tPatched CRT to DLL in " .. path)
         end
     end
 
-    ok = utils.runCommand('cd .build\\projects\\vs2026 && "' .. Cfg.msbuild_exe .. '" "bgfx.slnx" /p:Configuration=Debug /p:Platform=x64 /p:CLCompileAdditionalOptions="/Zc:__cplusplus"') and ok
-    utils.popDir()
+    local ok = utils.msbuild{
+        dir   = vcxprojDir,
+        sln   = "bgfx.slnx",
+        extra = '/p:CLCompileAdditionalOptions="/Zc:__cplusplus"',
+    }
 
     -- Copy example helper files to external/
-    local externalDir = "../src/external"
-    print("\t\tCopying bgfx example helpers to " .. externalDir)
-    utils.copyFiles(folder .. "/examples/common", externalDir, {
+    ok = utils.copyFiles(dep.folder .. "/examples/common", "../src/external", {
         "bgfx_utils.cpp", "bgfx_utils.h",
         "camera.cpp", "camera.h",
         "common.h",
         "example-glue.cpp",
-    })
+    }) and ok
 
     -- Copy debugdraw sources to external/bgfx/
-    local bgfxDir = "../src/external/bgfx"
-    print("\t\tCopying debugdraw files to " .. bgfxDir)
-    utils.copyFiles(folder .. "/examples/common/debugdraw", bgfxDir, {
+    ok = utils.copyFiles(dep.folder .. "/examples/common/debugdraw", "../src/external/bgfx", {
         "*.cpp", "*.h", "*.sc",
-    })
+    }) and ok
 
     -- Copy imgui shader binaries to external/backends/
-    local backendsDir = "../src/external/backends"
-    print("\t\tCopying imgui shader binaries to " .. backendsDir)
-    utils.copyFiles(folder .. "/examples/common/imgui", backendsDir, {
+    ok = utils.copyFiles(dep.folder .. "/examples/common/imgui", "../src/external/backends", {
         "fs_ocornut_imgui.bin.h", "vs_ocornut_imgui.bin.h",
         "fs_ocornut_imgui.sc", "vs_ocornut_imgui.sc",
-    })
+    }) and ok
 
-    utils.reportBuildStatus(name, ok)
-    print("END: " .. name)
+    return ok
 end
 
-return dep_bgfx
+return dep

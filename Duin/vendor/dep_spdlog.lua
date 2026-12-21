@@ -1,30 +1,14 @@
 local utils = require "utils"
-local dep_spdlog = {}
-local name = "SPDLOG"
+-- Header-only: fetched, not built.
+local dep = {
+    name    = "SPDLOG",
+    folder  = "spdlog",
+    after   = {  },
+    outputs = { "spdlog/include/spdlog/spdlog.h" },
+}
 
-local repo   = "https://github.com/gabime/spdlog"
-local tag    = "v1.15.0"
-local folder = "spdlog"
-
-function dep_spdlog.build()
-    print("START: " .. name)
-    local ok = true
-
-    if not os.isdir(folder) then
-        print("\t\tClone")
-        ok = utils.runCommand("git clone --recursive " .. repo .. " " .. folder) and ok
-        ok = utils.runCommand("cd " .. folder .. " && git checkout tags/" .. tag) and ok
-    else
-        print("\t\tFetch")
-        utils.pushDir(folder)
-        utils.runCommand("git stash")
-        ok = utils.runCommand("git checkout tags/" .. tag) and ok
-        utils.popDir()
-    end
-    print(name .. " downloaded.")
-
-    utils.reportBuildStatus(name, ok)
-    print("END: " .. name)
+function dep.build()
+    return utils.gitFetch{ folder = dep.folder, repo = "https://github.com/gabime/spdlog", ref = "tags/v1.15.0" }
 end
 
-return dep_spdlog
+return dep
