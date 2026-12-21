@@ -1497,6 +1497,8 @@ class Entity
     template <typename... Components>
     friend class Query;
 
+    flecs::entity flecsEntity; // Carries own world
+
     /**
      * @brief Assert that the entity is valid and report whether it is.
      *
@@ -1511,8 +1513,6 @@ class Entity
         DN_CORE_ASSERT(valid, "Operation called on an invalid Entity");
         return valid;
     }
-
-    flecs::entity flecsEntity; ///< Internal flecs entity handle (carries its own world).
 
     /**
      * @brief Internal helper for recursive Set operations.
