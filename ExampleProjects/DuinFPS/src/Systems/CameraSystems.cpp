@@ -74,7 +74,7 @@ void ExecuteQueryMoveDebugCamera(duin::GameWorld &world)
     world.Deferred([&](duin::World &stage) {
         q.Each(stage, [&world](duin::Entity e, Movement3DInput &input, Transform3D &tx) {
             double delta = duin::GetPhysicsFrameTime();
-            duin::Vector3 inputV(input.x, input.y, input.z);
+            duin::Vector3 inputV{input.x, input.y, input.z};
             inputV = duin::Vector3Scale(inputV, PlayerConstants::DEBUG_CAMERA_SPEED);
             world.SetGlobalPosition(
                 e, duin::Vector3Add(world.GetGlobalPosition(e), duin::Vector3Scale(inputV, (float)delta)));
