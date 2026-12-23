@@ -32,34 +32,34 @@ void RegisterPrefabs(duin::World &world)
 
     Node2D = world.Prefab("Node2D");
     Node2D.IsA(Node)
-        .SetPair<ECSComponent::Position2D, ECSTag::Local>(ECSComponent::Position2D{0.0f, 0.0f})
-        .SetPair<ECSComponent::Rotation2D, ECSTag::Local>(ECSComponent::Rotation2D{0.0f})
-        .SetPair<ECSComponent::Scale2D, ECSTag::Local>(ECSComponent::Scale2D{0.0f, 0.0f})
-        .SetPair<ECSComponent::Position2D, ECSTag::Global>(ECSComponent::Position2D{0.0f, 0.0f})
-        .SetPair<ECSComponent::Rotation2D, ECSTag::Global>(ECSComponent::Rotation2D{0.0f})
-        .SetPair<ECSComponent::Scale2D, ECSTag::Global>(ECSComponent::Scale2D{0.0f, 0.0f});
+        .SetPair<ECSComponent::Position2D, ECSTag::Local>(ECSComponent::Position2D::FromFloats(0.0f, 0.0f))
+        .SetPair<ECSComponent::Rotation2D, ECSTag::Local>(ECSComponent::Rotation2D::FromRadians(0.0f))
+        .SetPair<ECSComponent::Scale2D, ECSTag::Local>(ECSComponent::Scale2D::FromFloats(0.0f, 0.0f))
+        .SetPair<ECSComponent::Position2D, ECSTag::Global>(ECSComponent::Position2D::FromFloats(0.0f, 0.0f))
+        .SetPair<ECSComponent::Rotation2D, ECSTag::Global>(ECSComponent::Rotation2D::FromRadians(0.0f))
+        .SetPair<ECSComponent::Scale2D, ECSTag::Global>(ECSComponent::Scale2D::FromFloats(0.0f, 0.0f));
 
     Node3D = world.Prefab("Node3D").IsA(Node).Set<ECSComponent::Transform3D>(ECSComponent::Transform3D{});
 
     PhysicsStaticBody = world.Prefab("PhysicsStaticBody")
                             .IsA(Node3D)
                             .Add<ECSTag::PxStatic>()
-                            .Set<ECSComponent::Velocity3D>(ECSComponent::Velocity3D{0.0f, 0.0f, 0.0f});
+                            .Set<ECSComponent::Velocity3D>(ECSComponent::Velocity3D::FromFloats(0.0f, 0.0f, 0.0f));
 
     PhysicsKinematicBody = world.Prefab("PhysicsKinematicBody")
                                .IsA(Node3D)
                                .Add<ECSTag::PxKinematic>()
-                               .Set<ECSComponent::Velocity3D>(ECSComponent::Velocity3D{0.0f, 0.0f, 0.0f});
+                               .Set<ECSComponent::Velocity3D>(ECSComponent::Velocity3D::FromFloats(0.0f, 0.0f, 0.0f));
 
     PhysicsDynamicBody = world.Prefab("PhysicsDynamicBody")
                              .IsA(Node3D)
                              .Add<ECSTag::PxDynamic>()
-                             .Set<ECSComponent::Velocity3D>(ECSComponent::Velocity3D{0.0f, 0.0f, 0.0f});
+                             .Set<ECSComponent::Velocity3D>(ECSComponent::Velocity3D::FromFloats(0.0f, 0.0f, 0.0f));
 
     PhysicsCharacterBody = world.Prefab("PhysicsCharacterBody")
                                .IsA(Node3D)
                                .Add<ECSTag::PxKinematic>()
-                               .Set<ECSComponent::Velocity3D>(ECSComponent::Velocity3D{0.0f, 0.0f, 0.0f});
+                               .Set<ECSComponent::Velocity3D>(ECSComponent::Velocity3D::FromFloats(0.0f, 0.0f, 0.0f));
 
     Camera3D = world.Prefab("Camera3D")
                    .IsA(Node3D)

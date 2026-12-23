@@ -13,6 +13,20 @@
 namespace duin
 {
 
+namespace detail
+{
+/** @brief True for rfl::Skip / SkipSerialization / SkipDeserialization fields. */
+template <typename T>
+struct IsRflSkip : std::false_type
+{
+};
+
+template <typename T, bool S, bool D>
+struct IsRflSkip<rfl::internal::Skip<T, S, D>> : std::true_type
+{
+};
+} // namespace detail
+
 /**
  * @class ComponentInspector
  * @brief Singleton registry that renders ImGui inspector widgets for any registered component.
@@ -89,8 +103,19 @@ class ComponentInspector
                     return;
                 }
                 T *comp = static_cast<T *>(ptr);
+                bool changed = false;
                 auto view = rfl::to_view(*comp);
-                view.apply([](const auto &field) { DrawField(field.name(), *field.value()); });
+                view.apply([&changed](const auto &field) {
+                    if (DrawField(field.name(), *field.value()))
+                        changed = true;
+                });
+                // Components with a cache (e.g. Transform3D) must be marked dirty
+                // when edited in place, since no setter ran.
+                if constexpr (requires { comp->InvalidateCacheFlags(); })
+                {
+                    if (changed)
+                        comp->InvalidateCacheFlags();
+                }
             };
         }
         else
@@ -135,7 +160,12 @@ class ComponentInspector
         char label[128];
         std::snprintf(label, sizeof(label), "%.*s", static_cast<int>(name.size()), name.data());
 
-        if constexpr (std::is_same_v<T, float>)
+        if constexpr (detail::IsRflSkip<T>::value)
+        {
+            // Skipped fields (runtime-only data such as caches) are not shown.
+            return false;
+        }
+        else if constexpr (std::is_same_v<T, float>)
         {
             return ImGui::DragFloat(label, &value, 0.05f);
         }

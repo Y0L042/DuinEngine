@@ -47,12 +47,12 @@ duin::ECSComponent::Transform3D duin::transform::GetGlobalTransform(duin::Entity
 {
     if (!e.IsValid() || !e.Has<ECSComponent::Transform3D>())
     {
-        return ECSComponent::Transform3D();
+        return ECSComponent::Transform3D{};
     }
     ECSComponent::Transform3D *tx = e.TryGetMut<ECSComponent::Transform3D>();
     if (!tx)
     {
-        return ECSComponent::Transform3D();
+        return ECSComponent::Transform3D{};
     }
 
     duin::Entity parent = e.Parent();
@@ -72,7 +72,7 @@ duin::ECSComponent::Transform3D duin::transform::GetGlobalTransform(duin::Entity
         tx->_UpdateGlobalScaleCache(globalScale);
         tx->_UpdateGlobalRotationCache(globalRot);
 
-        return ECSComponent::Transform3D(globalPos, globalScale, globalRot);
+        return ECSComponent::Transform3D::FromPositionScaleRotation(globalPos, globalScale, globalRot);
     }
     else
     {

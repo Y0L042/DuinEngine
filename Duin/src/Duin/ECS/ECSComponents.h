@@ -7,6 +7,7 @@
 #pragma once
 
 #include <flecs.h>
+#include <rfl/Skip.hpp>
 #include "Duin/ECS/DECS/World.h"
 #include "Duin/Core/Maths/DuinMaths.h"
 #include "Duin/Core/Debug/DNLog.h"
@@ -37,87 +38,41 @@ struct Position2D
 {
     Vector2 value;
 
-    Position2D() : value(Vector2Zero())
+    [[nodiscard]] static Position2D FromVector2(Vector2 vec)
     {
+        return Position2D{.value = vec};
     }
 
-    Position2D(Vector2 value) : value(value)
+    [[nodiscard]] static Position2D FromFloats(float x, float y)
     {
-    }
-
-    Position2D(float x, float y) : value(x, y)
-    {
-    }
-
-    struct Position2DImpl
-    {
-        Vector2 v;
-    };
-    using ReflectionType = Position2DImpl;
-    Position2D(const ReflectionType &impl) : value(impl.v)
-    {
-    }
-    ReflectionType reflection() const
-    {
-        return Position2DImpl{value};
+        return Position2D{.value = {x, y}};
     }
 };
 
 /** @brief 2D rotation component (angle in radians). */
 struct Rotation2D
 {
-    float value;
+    float value = 0.0f;
 
-    Rotation2D() : value(0.0f)
+    [[nodiscard]] static Rotation2D FromRadians(float radians)
     {
-    }
-
-    Rotation2D(float r) : value(r)
-    {
-    }
-
-    struct Rotation2DImpl
-    {
-        float v;
-    };
-    using ReflectionType = Rotation2DImpl;
-    Rotation2D(const ReflectionType &impl) : value(impl.v)
-    {
-    }
-    ReflectionType reflection() const
-    {
-        return Rotation2DImpl{value};
+        return Rotation2D{.value = radians};
     }
 };
 
 /** @brief 2D scale component. */
 struct Scale2D
 {
-    Vector2 value;
+    Vector2 value = Vector2Zero();
 
-    Scale2D() : value(Vector2Zero())
+    [[nodiscard]] static Scale2D FromVector2(Vector2 vec)
     {
+        return Scale2D{.value = vec};
     }
 
-    Scale2D(Vector2 value) : value(value)
+    [[nodiscard]] static Scale2D FromFloats(float x, float y)
     {
-    }
-
-    Scale2D(float x, float y) : value(x, y)
-    {
-    }
-
-    struct Scale2DImpl
-    {
-        Vector2 v;
-    };
-    using ReflectionType = Scale2DImpl;
-    Scale2D(const ReflectionType &impl) : value(impl.v)
-    {
-    }
-    ReflectionType reflection() const
-    {
-        return Scale2DImpl{value};
+        return Scale2D{.value = {x, y}};
     }
 };
 
@@ -133,31 +88,16 @@ struct Transform2D
  */
 struct Velocity2D
 {
-    Vector2 value;
+    Vector2 value = Vector2Zero();
 
-    Velocity2D() : value(Vector2Zero())
+    [[nodiscard]] static Velocity2D FromVector2(Vector2 vec)
     {
+        return Velocity2D{.value = vec};
     }
 
-    Velocity2D(Vector2 value) : value(value)
+    [[nodiscard]] static Velocity2D FromFloats(float x, float y)
     {
-    }
-
-    Velocity2D(float x, float y) : value(x, y)
-    {
-    }
-
-    struct Velocity2DImpl
-    {
-        Vector2 v;
-    };
-    using ReflectionType = Velocity2DImpl;
-    Velocity2D(const ReflectionType &impl) : value(impl.v)
-    {
-    }
-    ReflectionType reflection() const
-    {
-        return Velocity2DImpl{value};
+        return Velocity2D{.value = {x, y}};
     }
 };
 
@@ -170,93 +110,48 @@ struct Velocity2D
 /** @brief 3D position component. */
 struct Position3D
 {
-    Vector3 value;
+    Vector3 value = Vector3Zero();
 
-    Position3D() : value(Vector3Zero())
+    [[nodiscard]] static Position3D FromVector3(Vector3 vec)
     {
+        return Position3D{.value = vec};
     }
 
-    Position3D(Vector3 value) : value(value)
+    [[nodiscard]] static Position3D FromFloats(float x, float y, float z)
     {
-    }
-
-    Position3D(float x, float y, float z) : value(x, y, z)
-    {
-    }
-
-    struct Position3DImpl
-    {
-        Vector3 v;
-    };
-    using ReflectionType = Position3DImpl;
-    Position3D(const ReflectionType &impl) : value(impl.v)
-    {
-    }
-    ReflectionType reflection() const
-    {
-        return Position3DImpl{value};
+        return Position3D{.value = {x, y, z}};
     }
 };
 
 /** @brief 3D rotation component (quaternion). */
 struct Rotation3D
 {
-    Quaternion value;
+    Quaternion value = Vector4Zero();
 
-    Rotation3D() : value(Vector4Zero())
+    [[nodiscard]] static Rotation3D FromQuaternion(Quaternion quat)
     {
+        return Rotation3D{.value = quat};
     }
 
-    Rotation3D(Quaternion value) : value(value)
+    [[nodiscard]] static Rotation3D FromFloats(float x, float y, float z, float w)
     {
-    }
-
-    Rotation3D(float x, float y, float z, float w) : value(x, y, z, w)
-    {
-    }
-
-    struct Rotation3DImpl
-    {
-        Quaternion v;
-    };
-    using ReflectionType = Rotation3DImpl;
-    Rotation3D(const ReflectionType &impl) : value(impl.v)
-    {
-    }
-    ReflectionType reflection() const
-    {
-        return Rotation3DImpl{value};
+        return Rotation3D{.value = {x, y, z, w}};
     }
 };
 
 /** @brief 3D scale component. */
 struct Scale3D
 {
-    Vector3 value;
+    Vector3 value = Vector3Zero();
 
-    Scale3D() : value(Vector3Zero())
+    [[nodiscard]] static Scale3D FromVector3(Vector3 vec)
     {
+        return Scale3D{.value = vec};
     }
 
-    Scale3D(Vector3 value) : value(value)
+    [[nodiscard]] static Scale3D FromFloats(float x, float y, float z)
     {
-    }
-
-    Scale3D(float x, float y, float z) : value(x, y, z)
-    {
-    }
-
-    struct Scale3DImpl
-    {
-        Vector3 v;
-    };
-    using ReflectionType = Scale3DImpl;
-    Scale3D(const ReflectionType &impl) : value(impl.v)
-    {
-    }
-    ReflectionType reflection() const
-    {
-        return Scale3DImpl{value};
+        return Scale3D{.value = {x, y, z}};
     }
 };
 
@@ -273,151 +168,136 @@ struct Scale3D
  */
 struct Transform3D
 {
-  public:
-    Transform3D(
-        Vector3 position = Vector3Zero(), Vector3 scale = Vector3One(), Quaternion rotation = QuaternionIdentity())
-        : position_(position), scale_(scale), rotation_(rotation) {};
+    Vector3 position = Vector3Zero();
+    Vector3 scale = Vector3One();
+    Quaternion rotation = QuaternionIdentity();
 
-    Transform3D(Vector3 position, Quaternion rotation)
-        : position_(position), scale_(Vector3One()), rotation_(rotation) {};
+    rfl::Skip<Vector3> globalPositionCache;
+    rfl::Skip<Vector3> globalScaleCache;
+    rfl::Skip<Quaternion> globalRotationCache;
+    rfl::Skip<bool> globalPositionCacheValid = false;
+    rfl::Skip<bool> globalScaleCacheValid = false;
+    rfl::Skip<bool> globalRotationCacheValid = false;
 
-    Transform3D(const Transform3D &tx)
-        : position_(tx.GetPosition()), scale_(tx.GetScale()), rotation_(tx.GetRotation()) {};
+    [[nodiscard]] static Transform3D FromPositionScaleRotation(
+        Vector3 position, Vector3 scale = Vector3One(), Quaternion rotation = QuaternionIdentity())
+    {
+        return Transform3D{.position = position, .scale = scale, .rotation = rotation};
+    }
+
+    [[nodiscard]] static Transform3D FromPositionRotation(Vector3 position, Quaternion rotation)
+    {
+        return Transform3D{.position = position, .scale = Vector3One(), .rotation = rotation};
+    }
 
     void InvalidateCacheFlags()
     {
-        globalPositionCacheDirtyFlag = true;
-        globalScaleCacheDirtyFlag = true;
-        globalRotationCacheDirtyFlag = true;
+        globalPositionCacheValid = false;
+        globalScaleCacheValid = false;
+        globalRotationCacheValid = false;
     }
 
-    Vector3 SetPosition(Vector3 position)
+    Vector3 SetPosition(Vector3 newPosition)
     {
-        position_ = position;
+        position = newPosition;
         InvalidateCacheFlags();
 
-        return position_;
+        return position;
     }
 
     Vector3 GetPosition() const
     {
-        return position_;
+        return position;
     }
 
-    Vector3 SetScale(Vector3 scale)
+    Vector3 SetScale(Vector3 newScale)
     {
-        scale_ = scale;
+        scale = newScale;
         InvalidateCacheFlags();
 
-        return scale_;
+        return scale;
     }
 
     Vector3 GetScale() const
     {
-        return scale_;
+        return scale;
     }
 
-    Quaternion SetRotation(Quaternion rotation)
+    Quaternion SetRotation(Quaternion newRotation)
     {
-        rotation_ = rotation;
+        rotation = newRotation;
         InvalidateCacheFlags();
 
-        return rotation_;
+        return rotation;
     }
 
     Quaternion GetRotation() const
     {
-        return rotation_;
+        return rotation;
     }
 
     void _UpdateGlobalPositionCache(Vector3 newGlobalPosition)
     {
         globalPositionCache = newGlobalPosition;
-        globalPositionCacheDirtyFlag = false;
+        globalPositionCacheValid = true;
     }
 
     void _UpdateGlobalScaleCache(Vector3 newGlobalScale)
     {
         globalScaleCache = newGlobalScale;
-        globalScaleCacheDirtyFlag = false;
+        globalScaleCacheValid = true;
     }
 
     void _UpdateGlobalRotationCache(Quaternion newGlobalRotation)
     {
         globalRotationCache = newGlobalRotation;
-        globalRotationCacheDirtyFlag = false;
+        globalRotationCacheValid = true;
     }
 
-    Vector3 _GetGlobalPositionCache()
+    Vector3 _GetGlobalPositionCache() const
     {
-        return globalPositionCache;
+        return globalPositionCache.value();
     }
 
-    Vector3 _GetGlobalScaleCache()
+    Vector3 _GetGlobalScaleCache() const
     {
-        return globalScaleCache;
+        return globalScaleCache.value();
     }
 
-    Quaternion _GetGlobalRotationCache()
+    Quaternion _GetGlobalRotationCache() const
     {
-        return globalRotationCache;
+        return globalRotationCache.value();
     }
 
     void _SetGlobalPositionCacheDirtyFlag(bool isDirty)
     {
-        globalPositionCacheDirtyFlag = isDirty;
+        globalPositionCacheValid = !isDirty;
     }
 
     bool _GetGlobalPositionCacheDirtyFlag() const
     {
-        return globalPositionCacheDirtyFlag;
+        return !globalPositionCacheValid.value();
     }
 
     void _SetGlobalScaleCacheDirtyFlag(bool isDirty)
     {
-        globalScaleCacheDirtyFlag = isDirty;
+        globalScaleCacheValid = !isDirty;
     }
 
     bool _GetGlobalScaleCacheDirtyFlag() const
     {
-        return globalScaleCacheDirtyFlag;
+        return !globalScaleCacheValid.value();
     }
 
     void _SetGlobalRotationCacheDirtyFlag(bool isDirty)
     {
-        globalRotationCacheDirtyFlag = isDirty;
+        globalRotationCacheValid = !isDirty;
     }
 
     bool _GetGlobalRotationCacheDirtyFlag() const
     {
-        return globalRotationCacheDirtyFlag;
+        return !globalRotationCacheValid.value();
     }
-
-    struct Transform3DImpl
-    {
-        Vector3 pos;
-        Vector3 scale;
-        Quaternion rot;
-    };
-    using ReflectionType = Transform3DImpl;
-    Transform3D(const ReflectionType &impl) : position_(impl.pos), scale_(impl.scale), rotation_(impl.rot)
-    {
-    }
-    ReflectionType reflection() const
-    {
-        return Transform3DImpl{position_, scale_, rotation_};
-    }
-
-  private:
-    Vector3 position_;
-    Vector3 scale_;
-    Quaternion rotation_;
-    Vector3 globalPositionCache;
-    Vector3 globalScaleCache;
-    Quaternion globalRotationCache;
-    bool globalPositionCacheDirtyFlag = true;
-    bool globalScaleCacheDirtyFlag = true;
-    bool globalRotationCacheDirtyFlag = true;
 };
 
 /** @} */
@@ -428,31 +308,16 @@ struct Transform3D
  */
 struct Velocity3D
 {
-    Vector3 value;
+    Vector3 value = Vector3Zero();
 
-    Velocity3D() : value(Vector3Zero())
+    [[nodiscard]] static Velocity3D FromVector3(Vector3 vec)
     {
+        return Velocity3D{.value = vec};
     }
 
-    Velocity3D(Vector3 value) : value(value)
+    [[nodiscard]] static Velocity3D FromFloats(float x, float y, float z)
     {
-    }
-
-    Velocity3D(float x, float y, float z) : value(x, y, z)
-    {
-    }
-
-    struct Velocity3DImpl
-    {
-        Vector3 v;
-    };
-    using ReflectionType = Velocity3DImpl;
-    Velocity3D(const ReflectionType &impl) : value(impl.v)
-    {
-    }
-    ReflectionType reflection() const
-    {
-        return Velocity3DImpl{value};
+        return Velocity3D{.value = {x, y, z}};
     }
 };
 
@@ -464,7 +329,9 @@ struct Velocity3D
 /** @brief Cube geometry component. */
 struct CubeComponent
 {
-    float width, height, length;
+    float width = 0.0f;
+    float height = 0.0f;
+    float length = 0.0f;
     // TODO REPLACE_RAYLIB
     // ::Color color;
 };

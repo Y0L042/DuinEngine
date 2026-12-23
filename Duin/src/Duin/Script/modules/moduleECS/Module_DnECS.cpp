@@ -23,7 +23,7 @@ DAS_TYPE_DECL(DnQuaternion, duin::Quaternion);
 DAS_TYPE_DECL(DnPosition3D, duin::ECSComponent::Position3D);
 DAS_TYPE_DECL(DnRotation3D, duin::ECSComponent::Rotation3D);
 DAS_TYPE_DECL(DnScale3D, duin::ECSComponent::Scale3D);
-DAS_TYPE_DECL(DnTransform3D, duin::ECSComponent::Transform3D::Transform3DImpl);
+DAS_TYPE_DECL(DnTransform3D, duin::ECSComponent::Transform3D);
 DAS_TYPE_DECL(DnVelocity3D, duin::ECSComponent::Velocity3D);
 
 DAS_TYPE_ANNOTATION(DnVector3)
@@ -58,9 +58,9 @@ DAS_TYPE_ANNOTATION(DnScale3D)
 
 DAS_TYPE_ANNOTATION(DnTransform3D)
 {
-    DAS_ADD_FIELD_BIND(pos);
+    DAS_ADD_FIELD_BIND(position);
     DAS_ADD_FIELD_BIND(scale);
-    DAS_ADD_FIELD_BIND(rot);
+    DAS_ADD_FIELD_BIND(rotation);
 }
 
 DAS_TYPE_ANNOTATION(DnVelocity3D)
@@ -252,26 +252,25 @@ static duin::ECSComponent::Scale3D dn_entity_get_scale3d(ecs_world_t *w, uint64_
     return result;
 }
 
-static void dn_entity_set_transform3d(ecs_world_t *w, uint64_t eid,
-                                      const duin::ECSComponent::Transform3D::Transform3DImpl &transform)
+static void dn_entity_set_transform3d(ecs_world_t *w, uint64_t eid, const duin::ECSComponent::Transform3D &transform)
 {
     if (!w || !eid)
         return;
     flecs::world fw(w);
-    fw.entity(eid).set<duin::ECSComponent::Transform3D>(duin::ECSComponent::Transform3D(transform));
+    fw.entity(eid).set<duin::ECSComponent::Transform3D>(duin::ECSComponent::Transform3D::FromPositionScaleRotation(
+        transform.position, transform.scale, transform.rotation));
 }
 
-static duin::ECSComponent::Transform3D::Transform3DImpl dn_entity_get_transform3d(ecs_world_t *w, uint64_t eid)
+static duin::ECSComponent::Transform3D dn_entity_get_transform3d(ecs_world_t *w, uint64_t eid)
 {
-    duin::ECSComponent::Transform3D::Transform3DImpl result{duin::Vector3Zero(), duin::Vector3One(),
-                                                            duin::QuaternionIdentity()};
+    duin::ECSComponent::Transform3D result{};
     if (!w || !eid)
         return result;
     flecs::world fw(w);
     const auto *c = fw.entity(eid).try_get_mut<duin::ECSComponent::Transform3D>();
     if (c)
     {
-        result = c->reflection();
+        result = *c;
     }
     return result;
 }
