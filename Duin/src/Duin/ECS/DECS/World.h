@@ -2,6 +2,7 @@
 
 #include <flecs.h>
 #include "../ComponentSerializer.h"
+#include "Component.h"
 #include "Query.h"
 #include <cstdint>
 #include <string>
@@ -194,21 +195,68 @@ class World
     }
 
     /**
-     * @brief Register a component type with the world.
+     * @brief Register (or find) a component type with the world.
+     *
+     * Mirrors flecs::world::component<T>(). The returned duin::Component<T> is a
+     * duin::Entity, and also exposes the flecs reflection (meta) API:
+     * @code
+     * world.Component<Velocity2D>()
+     *     .Member<float>("x")
+     *     .Member<float>("y");
+     * @endcode
      * @tparam T The component type.
      */
     template <typename T>
-    duin::Entity Component()
+    duin::Component<T> Component()
     {
         flecs::entity typeEntity = flecsWorld.component<T>();
-
-        // typeEntity carries its own world.
-        duin::Entity e(typeEntity);
 
         auto &si = ComponentSerializer::Get();
         si.RegisterComponent<T>(flecsWorld, typeEntity);
 
-        return e;
+        // typeEntity carries its own world.
+        return duin::Component<T>(typeEntity);
+    }
+
+    /**
+     * @brief Find or create a runtime (untyped) component by name.
+     *
+     * Mirrors flecs::world::component(name). Use it for components that have
+     * no C++ type (script- or data-defined); describe their layout with Member().
+     * @param name The component name (may be a scoped path, e.g. "game::Health").
+     */
+    duin::UntypedComponent Component(const std::string &name);
+
+    // ========== JSON (requires reflected components, see Component::Member) ==========
+
+    /**
+     * @brief Serialize a value of a (reflected) component type to JSON.
+     * @param type  The component entity describing the value.
+     * @param value Pointer to the value.
+     * @return The JSON, or an empty string on failure.
+     */
+    std::string ToJson(const duin::Entity &type, const void *value) const;
+
+    /** @brief Serialize a value of component type T to JSON. */
+    template <typename T>
+    std::string ToJson(const T &value) const
+    {
+        flecs::string json = flecsWorld.to_json(&value);
+        return json.c_str() ? std::string(json.c_str()) : std::string();
+    }
+
+    /**
+     * @brief Deserialize JSON into a value of a (reflected) component type.
+     * Only members present in the JSON are written.
+     * @return True on success.
+     */
+    bool FromJson(const duin::Entity &type, void *value, const std::string &json);
+
+    /** @brief Deserialize JSON into a value of component type T. */
+    template <typename T>
+    bool FromJson(T &value, const std::string &json)
+    {
+        return flecsWorld.from_json(&value, json.c_str()) != nullptr;
     }
 
     template <typename... Comps>

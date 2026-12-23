@@ -101,6 +101,27 @@ duin::Entity duin::World::MakeAlive(uint64_t id)
     return duin::Entity(flecsWorld.make_alive(id));
 }
 
+duin::UntypedComponent duin::World::Component(const std::string &name)
+{
+    flecs::untyped_component c = flecsWorld.component(name.c_str());
+    return duin::UntypedComponent(c);
+}
+
+std::string duin::World::ToJson(const duin::Entity &type, const void *value) const
+{
+    if (!value)
+        return std::string();
+    flecs::string json = flecsWorld.to_json(type.GetID(), value);
+    return json.c_str() ? std::string(json.c_str()) : std::string();
+}
+
+bool duin::World::FromJson(const duin::Entity &type, void *value, const std::string &json)
+{
+    if (!value)
+        return false;
+    return flecsWorld.from_json(type.GetID(), value, json.c_str()) != nullptr;
+}
+
 std::string duin::World::ExportRegisteredComponentMeta()
 {
     return std::string();

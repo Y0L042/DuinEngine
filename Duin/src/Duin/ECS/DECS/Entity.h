@@ -11,6 +11,7 @@
 namespace duin
 {
 class World;
+template <typename T>
 class Component;
 template <typename... Comps>
 class Query;
@@ -697,6 +698,7 @@ class Entity
               typename = typename std::enable_if<!IsSingleEntityArg<Args...>::value>::type>
     Entity &Add(Args &&...args)
     {
+        GetWorld().Component<T>(); // TODO
         if constexpr (sizeof...(args) == 0)
         {
             flecsEntity.add<T>();
@@ -1053,6 +1055,56 @@ class Entity
     {
         flecsEntity.set<T>(std::move(value));
         return flecsEntity.get_mut<T>();
+    }
+
+    // ========== JSON (requires the component to be reflected, see Component::Member) ==========
+
+    /**
+     * @brief Set a component from JSON (adds it if missing).
+     *
+     * Only the members present in the JSON are written; the others keep their
+     * current (or default-constructed) value, so this also applies partial deltas.
+     * @param component The component entity (e.g. from World::Component<T>() or World::Component(name)).
+     * @param json      JSON object, e.g. {"x": 1, "y": 2}.
+     * @return Reference to this entity.
+     */
+    Entity &SetJson(const Entity &component, const std::string &json)
+    {
+        flecsEntity.set_json(component.GetID(), json.c_str());
+        return *this;
+    }
+
+    /** @brief Set component T from JSON (adds it if missing). */
+    template <typename T>
+    Entity &SetJson(const std::string &json)
+    {
+        flecsEntity.set_json<T>(json.c_str());
+        return *this;
+    }
+
+    /**
+     * @brief Serialize one component of this entity to JSON.
+     * @param component The component entity.
+     * @return The JSON, or an empty string if the entity does not have the component.
+     */
+    std::string GetJson(const Entity &component) const
+    {
+        const void *ptr = flecsEntity.try_get(component.GetID());
+        if (!ptr)
+            return std::string();
+        flecs::string json = flecsEntity.world().to_json(component.GetID(), ptr);
+        return json.c_str() ? std::string(json.c_str()) : std::string();
+    }
+
+    /** @brief Serialize component T of this entity to JSON (empty if absent). */
+    template <typename T>
+    std::string GetJson() const
+    {
+        const T *ptr = flecsEntity.try_get<T>();
+        if (!ptr)
+            return std::string();
+        flecs::string json = flecsEntity.world().to_json(ptr);
+        return json.c_str() ? std::string(json.c_str()) : std::string();
     }
 
     // ========== PAIR STORAGE TYPE HELPER ==========

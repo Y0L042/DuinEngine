@@ -116,6 +116,16 @@ void BasicECSWorld()
         Health{.health = 10.0f, .powerArmour = 100.0f, .armour = 20.0f, .canRespawn = false});
     world.IterateChildren([&](duin::Entity &child) {
         DN_INFO("ENtitooty: {}", child.GetID());
-        child.ForEachComponent([](duin::Entity::ID &cmp) { DN_INFO("\tCMP: {}", cmp.GetID()); });
+        child.ForEachComponent([](duin::Entity::ID &id) { 
+            if (auto e = id.IsEntity() ? id.GetEntity() : duin::Entity())
+            {
+                DN_INFO("\tCMP: {}", e.GetID());
+                DN_INFO("\tCMP Name: {}", e.GetName());
+                //DN_INFO("\tCMP Values: {}", e.)
+
+                
+                
+            }
+        });
     });
 }
