@@ -42,7 +42,7 @@ void Player::PhysicsUpdate(double delta)
         return;
     }
 
-    duin::Vector2 mouseInput(duin::Input::GetMouseDelta());
+    duin::Vector2 mouseInput = duin::Input::GetMouseDelta();
     player.Set<MouseInputVec2>({{mouseInput}});
     cameraRoot.Set<MouseInputVec2>({{mouseInput}});
 
