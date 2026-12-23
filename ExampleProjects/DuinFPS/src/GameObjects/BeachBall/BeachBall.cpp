@@ -10,7 +10,7 @@ float radius = 0.5f;
 
 void BeachBall::Ready()
 {
-    duin::Vector3 position(1.0f, 5.0f, 1.0f);
+    duin::Vector3 position{1.0f, 5.0f, 1.0f};
     body = duin::DynamicBody::Create({position}, duin::SphereGeometry(radius), duin::PhysicsMaterial(0.4f, 0.4f, 0.5f));
 
     entity = world->Entity("BeachBall")
