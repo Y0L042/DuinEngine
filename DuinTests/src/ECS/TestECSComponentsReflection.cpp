@@ -128,7 +128,7 @@ template <>
 Transform3D Sample<Transform3D>()
 {
     return Transform3D::FromPositionScaleRotation(
-        Vector3(1.0f, 2.0f, 3.0f), Vector3(2.0f, 2.0f, 2.0f), Quaternion(0.0f, 0.5f, 0.0f, 0.5f));
+        Vector3{1.0f, 2.0f, 3.0f}, Vector3{2.0f, 2.0f, 2.0f}, Quaternion{0.0f, 0.5f, 0.0f, 0.5f});
 }
 template <>
 CubeComponent Sample<CubeComponent>()
@@ -228,14 +228,14 @@ TEST_SUITE("ECSComponents - Defaults and factories")
     TEST_CASE("Default values")
     {
         CHECK(Rotation2D{}.value == 0.0f);
-        CHECK(Near(Position2D{}.value, Vector2(0.0f, 0.0f)));
-        CHECK(Near(Scale2D{}.value, Vector2(0.0f, 0.0f)));
-        CHECK(Near(Velocity2D{}.value, Vector2(0.0f, 0.0f)));
-        CHECK(Near(Position3D{}.value, Vector3(0.0f, 0.0f, 0.0f)));
-        CHECK(Near(Scale3D{}.value, Vector3(0.0f, 0.0f, 0.0f)));
-        CHECK(Near(Velocity3D{}.value, Vector3(0.0f, 0.0f, 0.0f)));
+        CHECK(Near(Position2D{}.value, Vector2{0.0f, 0.0f}));
+        CHECK(Near(Scale2D{}.value, Vector2{0.0f, 0.0f}));
+        CHECK(Near(Velocity2D{}.value, Vector2{0.0f, 0.0f}));
+        CHECK(Near(Position3D{}.value, Vector3{0.0f, 0.0f, 0.0f}));
+        CHECK(Near(Scale3D{}.value, Vector3{0.0f, 0.0f, 0.0f}));
+        CHECK(Near(Velocity3D{}.value, Vector3{0.0f, 0.0f, 0.0f}));
         // Kept on purpose: Rotation3D defaults to a zero quaternion, not identity.
-        CHECK(Near(Rotation3D{}.value, Quaternion(0.0f, 0.0f, 0.0f, 0.0f)));
+        CHECK(Near(Rotation3D{}.value, Quaternion{0.0f, 0.0f, 0.0f, 0.0f}));
 
         CubeComponent cube{};
         CHECK(cube.width == 0.0f);
@@ -243,8 +243,8 @@ TEST_SUITE("ECSComponents - Defaults and factories")
         CHECK(cube.length == 0.0f);
 
         Transform3D tx{};
-        CHECK(Near(tx.GetPosition(), Vector3(0.0f, 0.0f, 0.0f)));
-        CHECK(Near(tx.GetScale(), Vector3(1.0f, 1.0f, 1.0f)));
+        CHECK(Near(tx.GetPosition(), Vector3{0.0f, 0.0f, 0.0f}));
+        CHECK(Near(tx.GetScale(), Vector3{1.0f, 1.0f, 1.0f}));
         CHECK(Near(tx.GetRotation(), duin::QuaternionIdentity()));
         CHECK(tx._GetGlobalPositionCacheDirtyFlag());
         CHECK(tx._GetGlobalScaleCacheDirtyFlag());
@@ -253,45 +253,45 @@ TEST_SUITE("ECSComponents - Defaults and factories")
 
     TEST_CASE("2D factories")
     {
-        CHECK(Near(Position2D::FromVector2(Vector2(1.0f, 2.0f)).value, Vector2(1.0f, 2.0f)));
-        CHECK(Near(Position2D::FromFloats(3.0f, 4.0f).value, Vector2(3.0f, 4.0f)));
+        CHECK(Near(Position2D::FromVector2(Vector2{1.0f, 2.0f}).value, Vector2{1.0f, 2.0f}));
+        CHECK(Near(Position2D::FromFloats(3.0f, 4.0f).value, Vector2{3.0f, 4.0f}));
         CHECK(Rotation2D::FromRadians(1.25f).value == 1.25f);
-        CHECK(Near(Scale2D::FromVector2(Vector2(5.0f, 6.0f)).value, Vector2(5.0f, 6.0f)));
-        CHECK(Near(Scale2D::FromFloats(7.0f, 8.0f).value, Vector2(7.0f, 8.0f)));
-        CHECK(Near(Velocity2D::FromVector2(Vector2(-1.0f, -2.0f)).value, Vector2(-1.0f, -2.0f)));
-        CHECK(Near(Velocity2D::FromFloats(-3.0f, -4.0f).value, Vector2(-3.0f, -4.0f)));
+        CHECK(Near(Scale2D::FromVector2(Vector2{5.0f, 6.0f}).value, Vector2{5.0f, 6.0f}));
+        CHECK(Near(Scale2D::FromFloats(7.0f, 8.0f).value, Vector2{7.0f, 8.0f}));
+        CHECK(Near(Velocity2D::FromVector2(Vector2{-1.0f, -2.0f}).value, Vector2{-1.0f, -2.0f}));
+        CHECK(Near(Velocity2D::FromFloats(-3.0f, -4.0f).value, Vector2{-3.0f, -4.0f}));
     }
 
     TEST_CASE("3D factories")
     {
-        CHECK(Near(Position3D::FromVector3(Vector3(1.0f, 2.0f, 3.0f)).value, Vector3(1.0f, 2.0f, 3.0f)));
-        CHECK(Near(Position3D::FromFloats(4.0f, 5.0f, 6.0f).value, Vector3(4.0f, 5.0f, 6.0f)));
-        CHECK(Near(Scale3D::FromVector3(Vector3(1.0f, 2.0f, 3.0f)).value, Vector3(1.0f, 2.0f, 3.0f)));
-        CHECK(Near(Scale3D::FromFloats(4.0f, 5.0f, 6.0f).value, Vector3(4.0f, 5.0f, 6.0f)));
-        CHECK(Near(Velocity3D::FromVector3(Vector3(1.0f, 2.0f, 3.0f)).value, Vector3(1.0f, 2.0f, 3.0f)));
-        CHECK(Near(Velocity3D::FromFloats(4.0f, 5.0f, 6.0f).value, Vector3(4.0f, 5.0f, 6.0f)));
+        CHECK(Near(Position3D::FromVector3(Vector3{1.0f, 2.0f, 3.0f}).value, Vector3{1.0f, 2.0f, 3.0f}));
+        CHECK(Near(Position3D::FromFloats(4.0f, 5.0f, 6.0f).value, Vector3{4.0f, 5.0f, 6.0f}));
+        CHECK(Near(Scale3D::FromVector3(Vector3{1.0f, 2.0f, 3.0f}).value, Vector3{1.0f, 2.0f, 3.0f}));
+        CHECK(Near(Scale3D::FromFloats(4.0f, 5.0f, 6.0f).value, Vector3{4.0f, 5.0f, 6.0f}));
+        CHECK(Near(Velocity3D::FromVector3(Vector3{1.0f, 2.0f, 3.0f}).value, Vector3{1.0f, 2.0f, 3.0f}));
+        CHECK(Near(Velocity3D::FromFloats(4.0f, 5.0f, 6.0f).value, Vector3{4.0f, 5.0f, 6.0f}));
         CHECK(Near(Rotation3D::FromQuaternion(duin::QuaternionIdentity()).value, duin::QuaternionIdentity()));
-        CHECK(Near(Rotation3D::FromFloats(0.1f, 0.2f, 0.3f, 0.4f).value, Quaternion(0.1f, 0.2f, 0.3f, 0.4f)));
+        CHECK(Near(Rotation3D::FromFloats(0.1f, 0.2f, 0.3f, 0.4f).value, Quaternion{0.1f, 0.2f, 0.3f, 0.4f}));
     }
 
     TEST_CASE("Transform3D factories")
     {
-        Transform3D a = Transform3D::FromPositionScaleRotation(Vector3(1.0f, 2.0f, 3.0f));
-        CHECK(Near(a.GetPosition(), Vector3(1.0f, 2.0f, 3.0f)));
-        CHECK(Near(a.GetScale(), Vector3(1.0f, 1.0f, 1.0f)));
+        Transform3D a = Transform3D::FromPositionScaleRotation(Vector3{1.0f, 2.0f, 3.0f});
+        CHECK(Near(a.GetPosition(), Vector3{1.0f, 2.0f, 3.0f}));
+        CHECK(Near(a.GetScale(), Vector3{1.0f, 1.0f, 1.0f}));
         CHECK(Near(a.GetRotation(), duin::QuaternionIdentity()));
 
-        Transform3D b = Transform3D::FromPositionScaleRotation(Vector3(1.0f, 2.0f, 3.0f), Vector3(4.0f, 5.0f, 6.0f));
-        CHECK(Near(b.GetScale(), Vector3(4.0f, 5.0f, 6.0f)));
+        Transform3D b = Transform3D::FromPositionScaleRotation(Vector3{1.0f, 2.0f, 3.0f}, Vector3{4.0f, 5.0f, 6.0f});
+        CHECK(Near(b.GetScale(), Vector3{4.0f, 5.0f, 6.0f}));
         CHECK(Near(b.GetRotation(), duin::QuaternionIdentity()));
 
-        Quaternion q(0.0f, 0.5f, 0.0f, 0.5f);
-        Transform3D c = Transform3D::FromPositionScaleRotation(Vector3(1.0f, 2.0f, 3.0f), Vector3(4.0f, 5.0f, 6.0f), q);
+        Quaternion q{0.0f, 0.5f, 0.0f, 0.5f};
+        Transform3D c = Transform3D::FromPositionScaleRotation(Vector3{1.0f, 2.0f, 3.0f}, Vector3{4.0f, 5.0f, 6.0f}, q);
         CHECK(Near(c.GetRotation(), q));
 
-        Transform3D d = Transform3D::FromPositionRotation(Vector3(7.0f, 8.0f, 9.0f), q);
-        CHECK(Near(d.GetPosition(), Vector3(7.0f, 8.0f, 9.0f)));
-        CHECK(Near(d.GetScale(), Vector3(1.0f, 1.0f, 1.0f)));
+        Transform3D d = Transform3D::FromPositionRotation(Vector3{7.0f, 8.0f, 9.0f}, q);
+        CHECK(Near(d.GetPosition(), Vector3{7.0f, 8.0f, 9.0f}));
+        CHECK(Near(d.GetScale(), Vector3{1.0f, 1.0f, 1.0f}));
         CHECK(Near(d.GetRotation(), q));
 
         // Factories start dirty.
@@ -303,11 +303,11 @@ TEST_SUITE("ECSComponents - Defaults and factories")
     TEST_CASE("Designated initializers work")
     {
         Velocity3D v{.value = {1.0f, 2.0f, 3.0f}};
-        CHECK(Near(v.value, Vector3(1.0f, 2.0f, 3.0f)));
+        CHECK(Near(v.value, Vector3{1.0f, 2.0f, 3.0f}));
 
         Transform3D tx{.position = {1.0f, 0.0f, 0.0f}};
-        CHECK(Near(tx.GetPosition(), Vector3(1.0f, 0.0f, 0.0f)));
-        CHECK(Near(tx.GetScale(), Vector3(1.0f, 1.0f, 1.0f)));
+        CHECK(Near(tx.GetPosition(), Vector3{1.0f, 0.0f, 0.0f}));
+        CHECK(Near(tx.GetScale(), Vector3{1.0f, 1.0f, 1.0f}));
         CHECK(tx._GetGlobalPositionCacheDirtyFlag());
     }
 }
@@ -352,10 +352,10 @@ TEST_SUITE("ECSComponents - rfl reflection")
             CHECK(std::string(field.name()) == "value");
             using FieldT = std::remove_cvref_t<decltype(*field.value())>;
             if constexpr (std::is_same_v<FieldT, Vector3>)
-                *field.value() = Vector3(5.0f, 6.0f, 7.0f);
+                *field.value() = Vector3{5.0f, 6.0f, 7.0f};
         });
         CHECK(count == 1);
-        CHECK(Near(v.value, Vector3(5.0f, 6.0f, 7.0f)));
+        CHECK(Near(v.value, Vector3{5.0f, 6.0f, 7.0f}));
     }
 }
 
@@ -379,22 +379,22 @@ TEST_SUITE("ECSComponents - rfl serialization")
     {
         std::string json =
             rfl::json::write<rfl::AddStructName<"type">>(Velocity3D::FromFloats(1.0f, 2.0f, 3.0f));
-        CHECK(Norm(json) == Norm(R"({"type":"Velocity3D","value":{"type":"Vector3Impl","x":1.0,"y":2.0,"z":3.0}})"));
+        CHECK(Norm(json) == Norm(R"({"type":"Velocity3D","value":{"type":"Vector3","x":1.0,"y":2.0,"z":3.0}})"));
 
         std::string rot = rfl::json::write<rfl::AddStructName<"type">>(Rotation3D::FromQuaternion(duin::QuaternionIdentity()));
         CHECK(Contains(rot, R"("type":"Rotation3D")"));
-        CHECK(Contains(rot, R"("type":"Vector4Impl")"));
+        CHECK(Contains(rot, R"("type":"Vector4")"));
 
         std::string pos2 = rfl::json::write<rfl::AddStructName<"type">>(Position2D::FromFloats(1.0f, 2.0f));
         CHECK(Contains(pos2, R"("type":"Position2D")"));
-        CHECK(Contains(pos2, R"("type":"Vector2Impl")"));
+        CHECK(Contains(pos2, R"("type":"Vector2")"));
     }
 
     TEST_CASE("Transform3D JSON has no cache fields")
     {
         Transform3D tx = Sample<Transform3D>();
-        tx._UpdateGlobalPositionCache(Vector3(9.0f, 9.0f, 9.0f));
-        tx._UpdateGlobalScaleCache(Vector3(9.0f, 9.0f, 9.0f));
+        tx._UpdateGlobalPositionCache(Vector3{9.0f, 9.0f, 9.0f});
+        tx._UpdateGlobalScaleCache(Vector3{9.0f, 9.0f, 9.0f});
         tx._UpdateGlobalRotationCache(duin::QuaternionIdentity());
 
         std::string json = rfl::json::write<rfl::AddStructName<"type">>(tx);
@@ -437,9 +437,9 @@ TEST_SUITE("ECSComponents - rfl deserialization")
 
     TEST_CASE("Hand-written JSON reads correctly")
     {
-        auto p2 = rfl::json::read<Position2D>(R"({"value":{"type":"Vector2Impl","x":1.0,"y":2.0}})");
+        auto p2 = rfl::json::read<Position2D>(R"({"value":{"type":"Vector2","x":1.0,"y":2.0}})");
         REQUIRE(p2);
-        CHECK(Near(p2.value().value, Vector2(1.0f, 2.0f)));
+        CHECK(Near(p2.value().value, Vector2{1.0f, 2.0f}));
 
         auto r2 = rfl::json::read<Rotation2D>(R"({"value":1.5})");
         REQUIRE(r2);
@@ -447,27 +447,27 @@ TEST_SUITE("ECSComponents - rfl deserialization")
 
         auto s2 = rfl::json::read<Scale2D>(R"({"value":{"x":3.0,"y":4.0}})");
         REQUIRE(s2);
-        CHECK(Near(s2.value().value, Vector2(3.0f, 4.0f)));
+        CHECK(Near(s2.value().value, Vector2{3.0f, 4.0f}));
 
         auto v2 = rfl::json::read<Velocity2D>(R"({"value":{"x":-1.0,"y":-2.0}})");
         REQUIRE(v2);
-        CHECK(Near(v2.value().value, Vector2(-1.0f, -2.0f)));
+        CHECK(Near(v2.value().value, Vector2{-1.0f, -2.0f}));
 
-        auto p3 = rfl::json::read<Position3D>(R"({"value":{"type":"Vector3Impl","x":1.0,"y":2.0,"z":3.0}})");
+        auto p3 = rfl::json::read<Position3D>(R"({"value":{"type":"Vector3","x":1.0,"y":2.0,"z":3.0}})");
         REQUIRE(p3);
-        CHECK(Near(p3.value().value, Vector3(1.0f, 2.0f, 3.0f)));
+        CHECK(Near(p3.value().value, Vector3{1.0f, 2.0f, 3.0f}));
 
-        auto r3 = rfl::json::read<Rotation3D>(R"({"value":{"type":"Vector4Impl","x":0.0,"y":0.0,"z":0.0,"w":1.0}})");
+        auto r3 = rfl::json::read<Rotation3D>(R"({"value":{"type":"Vector4","x":0.0,"y":0.0,"z":0.0,"w":1.0}})");
         REQUIRE(r3);
         CHECK(Near(r3.value().value, duin::QuaternionIdentity()));
 
         auto s3 = rfl::json::read<Scale3D>(R"({"value":{"x":2.0,"y":2.0,"z":2.0}})");
         REQUIRE(s3);
-        CHECK(Near(s3.value().value, Vector3(2.0f, 2.0f, 2.0f)));
+        CHECK(Near(s3.value().value, Vector3{2.0f, 2.0f, 2.0f}));
 
         auto v3 = rfl::json::read<Velocity3D>(R"({"type":"Velocity3D","value":{"x":4.0,"y":5.0,"z":6.0}})");
         REQUIRE(v3);
-        CHECK(Near(v3.value().value, Vector3(4.0f, 5.0f, 6.0f)));
+        CHECK(Near(v3.value().value, Vector3{4.0f, 5.0f, 6.0f}));
 
         auto cube = rfl::json::read<CubeComponent>(R"({"width":1.0,"height":2.0,"length":3.0})");
         REQUIRE(cube);
@@ -475,21 +475,21 @@ TEST_SUITE("ECSComponents - rfl deserialization")
 
         auto tx = rfl::json::read<Transform3D>(R"({
             "type": "Transform3D",
-            "position": {"type": "Vector3Impl", "x": 1.0, "y": 2.0, "z": 3.0},
-            "scale":    {"type": "Vector3Impl", "x": 4.0, "y": 5.0, "z": 6.0},
-            "rotation": {"type": "Vector4Impl", "x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}
+            "position": {"type": "Vector3", "x": 1.0, "y": 2.0, "z": 3.0},
+            "scale":    {"type": "Vector3", "x": 4.0, "y": 5.0, "z": 6.0},
+            "rotation": {"type": "Vector4", "x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}
         })");
         REQUIRE(tx);
-        CHECK(Near(tx.value().GetPosition(), Vector3(1.0f, 2.0f, 3.0f)));
-        CHECK(Near(tx.value().GetScale(), Vector3(4.0f, 5.0f, 6.0f)));
+        CHECK(Near(tx.value().GetPosition(), Vector3{1.0f, 2.0f, 3.0f}));
+        CHECK(Near(tx.value().GetScale(), Vector3{4.0f, 5.0f, 6.0f}));
         CHECK(Near(tx.value().GetRotation(), duin::QuaternionIdentity()));
     }
 
     TEST_CASE("Transform3D loads dirty and ignores cache values in the input")
     {
         Transform3D src = Sample<Transform3D>();
-        src._UpdateGlobalPositionCache(Vector3(9.0f, 9.0f, 9.0f));
-        src._UpdateGlobalScaleCache(Vector3(9.0f, 9.0f, 9.0f));
+        src._UpdateGlobalPositionCache(Vector3{9.0f, 9.0f, 9.0f});
+        src._UpdateGlobalScaleCache(Vector3{9.0f, 9.0f, 9.0f});
         src._UpdateGlobalRotationCache(duin::QuaternionIdentity());
 
         auto result = rfl::json::read<Transform3D>(rfl::json::write(src));
@@ -508,7 +508,7 @@ TEST_SUITE("ECSComponents - rfl deserialization")
         })");
         REQUIRE(injected);
         CHECK(injected.value()._GetGlobalPositionCacheDirtyFlag());
-        CHECK(Near(injected.value()._GetGlobalPositionCache(), Vector3(0.0f, 0.0f, 0.0f)));
+        CHECK(Near(injected.value()._GetGlobalPositionCache(), Vector3{0.0f, 0.0f, 0.0f}));
     }
 
     TEST_CASE("Malformed JSON fails")
@@ -536,7 +536,7 @@ TEST_SUITE("ECSComponents - rfl deserialization")
         // key written by AddStructName relies on this.
         auto result = rfl::json::read<Velocity3D>(R"({"value":{"x":1.0,"y":2.0,"z":3.0},"extra":42})");
         REQUIRE(result);
-        CHECK(Near(result.value().value, Vector3(1.0f, 2.0f, 3.0f)));
+        CHECK(Near(result.value().value, Vector3{1.0f, 2.0f, 3.0f}));
     }
 
     TEST_CASE("The old pre-aggregate format no longer reads")
@@ -617,7 +617,7 @@ TEST_SUITE("ECSComponents - ComponentSerializer")
         CHECK(out->_GetGlobalPositionCacheDirtyFlag());
         CHECK(out->_GetGlobalScaleCacheDirtyFlag());
         CHECK(out->_GetGlobalRotationCacheDirtyFlag());
-        CHECK(Near(duin::transform::GetGlobalPosition(dst), Vector3(1.0f, 2.0f, 3.0f)));
+        CHECK(Near(duin::transform::GetGlobalPosition(dst), Vector3{1.0f, 2.0f, 3.0f}));
     }
 
     TEST_CASE("Blocks in the .pscn scene format deserialize")
@@ -631,24 +631,24 @@ TEST_SUITE("ECSComponents - ComponentSerializer")
         // Copied from ExampleProjects/DuinFPS/data/playerScene.pscn.
         s.Deserialize(e, txName, nullptr, R"({
             "type": "Transform3D",
-            "position": {"type": "Vector3Impl", "x": 0.0, "y": 1.0, "z": 5.0},
-            "scale":    {"type": "Vector3Impl", "x": 1.0, "y": 1.0, "z": 1.0},
-            "rotation": {"type": "Vector4Impl", "x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}
+            "position": {"type": "Vector3", "x": 0.0, "y": 1.0, "z": 5.0},
+            "scale":    {"type": "Vector3", "x": 1.0, "y": 1.0, "z": 1.0},
+            "rotation": {"type": "Vector4", "x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}
         })");
         s.Deserialize(e, velName, nullptr, R"({
             "type": "Velocity3D",
-            "value": {"type": "Vector3Impl", "x": 0.0, "y": 2.5485321318574616e-13, "z": 2.2841164968494522e-43}
+            "value": {"type": "Vector3", "x": 0.0, "y": 2.5485321318574616e-13, "z": 2.2841164968494522e-43}
         })");
 
         const Transform3D *tx = e.TryGet<Transform3D>();
         REQUIRE(tx != nullptr);
-        CHECK(Near(tx->GetPosition(), Vector3(0.0f, 1.0f, 5.0f)));
-        CHECK(Near(tx->GetScale(), Vector3(1.0f, 1.0f, 1.0f)));
+        CHECK(Near(tx->GetPosition(), Vector3{0.0f, 1.0f, 5.0f}));
+        CHECK(Near(tx->GetScale(), Vector3{1.0f, 1.0f, 1.0f}));
         CHECK(Near(tx->GetRotation(), duin::QuaternionIdentity()));
 
         const Velocity3D *vel = e.TryGet<Velocity3D>();
         REQUIRE(vel != nullptr);
-        CHECK(Near(vel->value, Vector3(0.0f, 0.0f, 0.0f)));
+        CHECK(Near(vel->value, Vector3{0.0f, 0.0f, 0.0f}));
     }
 
     TEST_CASE("Old Impl type names and fields add nothing")
