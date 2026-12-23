@@ -24,7 +24,7 @@ static std::vector<duin::Vector3> CubePoints()
     for (int x = -1; x <= 1; x += 2)
         for (int y = -1; y <= 1; y += 2)
             for (int z = -1; z <= 1; z += 2)
-                pts.push_back(duin::Vector3((float)x, (float)y, (float)z));
+                pts.push_back(duin::Vector3{(float)x, (float)y, (float)z});
     return pts;
 }
 
@@ -32,10 +32,10 @@ static duin::PxMesh QuadMesh()
 {
     duin::PxMesh mesh;
     mesh.vertices = {
-        duin::Vector3(-1.0f, 0.0f, -1.0f),
-        duin::Vector3(1.0f, 0.0f, -1.0f),
-        duin::Vector3(1.0f, 0.0f, 1.0f),
-        duin::Vector3(-1.0f, 0.0f, 1.0f),
+        duin::Vector3{-1.0f, 0.0f, -1.0f},
+        duin::Vector3{1.0f, 0.0f, -1.0f},
+        duin::Vector3{1.0f, 0.0f, 1.0f},
+        duin::Vector3{-1.0f, 0.0f, 1.0f},
     };
     mesh.triangles = {std::array<uint32_t, 3>{0, 1, 2}, std::array<uint32_t, 3>{0, 2, 3}};
     return mesh;
@@ -71,7 +71,7 @@ TEST_SUITE("Physics - Collision shapes")
         duin::CollisionShape shape(hull);
 
         JPH::uint before = PhysicsPeek::BodyCount();
-        server.CreateStaticBody(shape, duin::Vector3(0.0f, -100.0f, 0.0f));
+        server.CreateStaticBody(shape, duin::Vector3{0.0f, -100.0f, 0.0f});
         CHECK(PhysicsPeek::BodyCount() == before + 1);
     }
 
@@ -84,16 +84,16 @@ TEST_SUITE("Physics - Collision shapes")
             duin::PxConvexHull hull;
             duin::CollisionShape shape(hull);
             JPH::uint before = PhysicsPeek::BodyCount();
-            server.CreateStaticBody(shape, duin::Vector3(0.0f, -100.0f, 0.0f));
+            server.CreateStaticBody(shape, duin::Vector3{0.0f, -100.0f, 0.0f});
             CHECK(PhysicsPeek::BodyCount() == before);
         }
         SUBCASE("Too few points")
         {
             duin::PxConvexHull hull;
-            hull.points = {duin::Vector3(0.0f, 0.0f, 0.0f), duin::Vector3(1.0f, 0.0f, 0.0f)};
+            hull.points = {duin::Vector3{0.0f, 0.0f, 0.0f}, duin::Vector3{1.0f, 0.0f, 0.0f}};
             duin::CollisionShape shape(hull);
             JPH::uint before = PhysicsPeek::BodyCount();
-            server.CreateStaticBody(shape, duin::Vector3(0.0f, -100.0f, 0.0f));
+            server.CreateStaticBody(shape, duin::Vector3{0.0f, -100.0f, 0.0f});
             CHECK(PhysicsPeek::BodyCount() == before);
         }
     }
@@ -104,7 +104,7 @@ TEST_SUITE("Physics - Collision shapes")
         duin::CollisionShape shape(QuadMesh());
 
         JPH::uint before = PhysicsPeek::BodyCount();
-        server.CreateStaticBody(shape, duin::Vector3(0.0f, -110.0f, 0.0f));
+        server.CreateStaticBody(shape, duin::Vector3{0.0f, -110.0f, 0.0f});
         CHECK(PhysicsPeek::BodyCount() == before + 1);
     }
 
@@ -114,7 +114,7 @@ TEST_SUITE("Physics - Collision shapes")
         duin::CollisionShape shape(duin::PxMesh{});
 
         JPH::uint before = PhysicsPeek::BodyCount();
-        server.CreateStaticBody(shape, duin::Vector3(0.0f, -120.0f, 0.0f));
+        server.CreateStaticBody(shape, duin::Vector3{0.0f, -120.0f, 0.0f});
         CHECK(PhysicsPeek::BodyCount() == before);
     }
 
@@ -124,12 +124,12 @@ TEST_SUITE("Physics - Collision shapes")
         duin::CollisionShape box(duin::PxBox{});
 
         JPH::uint before = PhysicsPeek::BodyCount();
-        server.CreateStaticBody(box, duin::Vector3(0.0f, -130.0f, 0.0f), duin::Vector3(2.0f, 1.0f, 3.0f));
+        server.CreateStaticBody(box, duin::Vector3{0.0f, -130.0f, 0.0f}, duin::Vector3{2.0f, 1.0f, 3.0f});
         server.CreateStaticBody(
             box,
-            duin::Vector3(5.0f, -130.0f, 0.0f),
-            duin::Vector3(1.0f, 1.0f, 1.0f),
-            duin::QuaternionFromAxisAngle(duin::Vector3(0.0f, 1.0f, 0.0f), 0.5f));
+            duin::Vector3{5.0f, -130.0f, 0.0f},
+            duin::Vector3{1.0f, 1.0f, 1.0f},
+            duin::QuaternionFromAxisAngle(duin::Vector3{0.0f, 1.0f, 0.0f}, 0.5f));
         CHECK(PhysicsPeek::BodyCount() == before + 2);
     }
 
@@ -141,8 +141,8 @@ TEST_SUITE("Physics - Collision shapes")
         duin::CollisionShape shape(hull);
 
         JPH::uint before = PhysicsPeek::BodyCount();
-        server.CreateStaticBody(shape, duin::Vector3(10.0f, -140.0f, 0.0f));
-        server.CreateStaticBody(shape, duin::Vector3(20.0f, -140.0f, 0.0f), duin::Vector3(2.0f, 2.0f, 2.0f));
+        server.CreateStaticBody(shape, duin::Vector3{10.0f, -140.0f, 0.0f});
+        server.CreateStaticBody(shape, duin::Vector3{20.0f, -140.0f, 0.0f}, duin::Vector3{2.0f, 2.0f, 2.0f});
         CHECK(PhysicsPeek::BodyCount() == before + 2);
     }
 }
