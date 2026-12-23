@@ -1,6 +1,7 @@
 #include "PackedSceneSandbox.h"
 
 #include <Duin/ECS/DECS/DECS.h>
+#include <Duin/ECS/ECSComponents.h>
 
 #include <rapidjson/document.h>
 #include <rapidjson/writer.h>
@@ -112,19 +113,25 @@ void BasicReflectCPPTest()
 void BasicECSWorld()
 {
     duin::World world;
-    auto &e1 = world.Entity("e1").Add<Health>(
-        Health{.health = 10.0f, .powerArmour = 100.0f, .armour = 20.0f, .canRespawn = false});
-    world.IterateChildren([&](duin::Entity &child) {
-        DN_INFO("ENtitooty: {}", child.GetID());
-        child.ForEachComponent([](duin::Entity::ID &id) { 
-            if (auto e = id.IsEntity() ? id.GetEntity() : duin::Entity())
-            {
-                DN_INFO("\tCMP: {}", e.GetID());
-                DN_INFO("\tCMP Name: {}", e.GetName());
-                //DN_INFO("\tCMP Values: {}", e.)
 
-                
-                
+    auto &e1 = world.Entity("e1")
+                   .Add<Health>(Health{.health = 10.0f, .powerArmour = 100.0f, .armour = 20.0f, .canRespawn = false})
+                   .Add<duin::ECSComponent::Transform3D>(duin::ECSComponent::Transform3D::FromPositionRotation(
+                       duin::Vector3Zero(), duin::QuaternionIdentity()));
+
+    world.IterateChildren([&](duin::Entity &child) {
+        DN_INFO("Entity: {}", child.GetID());
+        child.ForEachComponent([&child](duin::Entity::ID &id) {
+            if (!id.IsEntity())
+                return;
+
+            duin::Entity cmp = id.GetEntity();
+            DN_INFO("\tCMP: [{}] {}", cmp.GetID(), cmp.GetName());
+
+            auto &serializer = duin::ComponentSerializer::Get();
+            if (!cmp.IsTag() && serializer.IsRegistered(cmp.GetName()))
+            {
+                DN_INFO("\tCMP Values: {}", serializer.Serialize(cmp.GetName(), child.Get(cmp)));
             }
         });
     });
