@@ -11,10 +11,10 @@
 
 struct Health
 {
-    float health;
-    std::optional<float> powerArmour;
-    float armour;
-    bool canRespawn;
+    float health = 0.0f;
+    std::optional<float> powerArmour = 0.0f;
+    float armour = 0.0f;
+    bool canRespawn = false;
     rfl::ExtraFields<rfl::Generic> extra_fields;
 };
 
