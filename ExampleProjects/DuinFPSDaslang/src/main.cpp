@@ -66,7 +66,7 @@ static void SpawnStairsCollision()
 
     stairs.emplace(mesh);
 
-    duin::PhysicsServer::Get().CreateStaticBody(stairs.value(), STAIRS_POSITION, duin::Vector3(STAIRS_SCALE));
+    duin::PhysicsServer::Get().CreateStaticBody(stairs.value(), STAIRS_POSITION, duin::Vector3::Splat(STAIRS_SCALE));
 
     DN_INFO("Stairs collision: {} verts, {} triangles.", mesh.vertices.size(), mesh.triangles.size());
 }
