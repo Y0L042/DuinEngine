@@ -159,16 +159,9 @@ typedef struct Vector3
     static const Vector3 TOWARD;
     static const Vector3 AWAY;
 
-    Vector3() : x(0.0f), y(0.0f), z(0.0f)
+    [[nodiscard]] static Vector3 Splat(float value)
     {
-    }
-
-    Vector3(float x, float y, float z) : x(x), y(y), z(z)
-    {
-    }
-
-    Vector3(float a) : x(a), y(a), z(a)
-    {
+        return Vector3{.x = value, .y = value, .z = value};
     }
 } Vector3;
 #define DN_VECTOR3_TYPE
@@ -178,24 +171,10 @@ typedef struct Vector3
 // Vector4 type
 typedef struct Vector4
 {
-    struct Vector4Impl
-    {
-        float x, y, z, w;
-    };
-    using ReflectionType = Vector4Impl;
-    Vector4(const ReflectionType &impl) : x(impl.x), y(impl.y), z(impl.z), w(impl.w)
-    {
-    }
-
-    ReflectionType reflection() const
-    {
-        return Vector4Impl{x, y, z, w};
-    }
-
-    float x;
-    float y;
-    float z;
-    float w;
+    float x = 0.0f;
+    float y = 0.0f;
+    float z = 0.0f;
+    float w = 1.0f; // A default Vector4 is the identity quaternion
 
     static const Vector4 IDENTITY_QUAT;
     static const Vector4 ZERO;
@@ -209,14 +188,6 @@ typedef struct Vector4
     static const Vector4 RIGHT;
     static const Vector4 TOWARD;
     static const Vector4 AWAY;
-
-    Vector4() : x(0.0f), y(0.0f), z(0.0f), w(1.0f)
-    {
-    }
-
-    Vector4(float x, float y, float z, float w) : x(x), y(y), z(z), w(w)
-    {
-    }
 } Vector4;
 #define DN_VECTOR4_TYPE
 #endif
@@ -231,50 +202,10 @@ typedef Vector4 Quaternion;
 // Matrix type (OpenGL style 4x4 - right handed, column major)
 typedef struct Matrix
 {
-    struct MatrixImpl
-    {
-        float m0, m4, m8, m12;
-        float m1, m5, m9, m13;
-        float m2, m6, m10, m14;
-        float m3, m7, m11, m15;
-    };
-    using ReflectionType = MatrixImpl;
-
-    Matrix(const ReflectionType &impl)
-        : m0(impl.m0), m4(impl.m4), m8(impl.m8), m12(impl.m12), m1(impl.m1), m5(impl.m5), m9(impl.m9), m13(impl.m13),
-          m2(impl.m2), m6(impl.m6), m10(impl.m10), m14(impl.m14), m3(impl.m3), m7(impl.m7), m11(impl.m11), m15(impl.m15)
-    {
-    }
-
-    ReflectionType reflection() const
-    {
-        return MatrixImpl{m0, m4, m8, m12, m1, m5, m9, m13, m2, m6, m10, m14, m3, m7, m11, m15};
-    }
-
-    float m0, m4, m8, m12;  // Matrix first row (4 components)
-    float m1, m5, m9, m13;  // Matrix second row (4 components)
-    float m2, m6, m10, m14; // Matrix third row (4 components)
-    float m3, m7, m11, m15; // Matrix fourth row (4 components)
-
-    Matrix()
-        : m0(0.0f), m4(0.0f), m8(0.0f), m12(0.0f), m1(0.0f), m5(0.0f), m9(0.0f), m13(0.0f), m2(0.0f), m6(0.0f),
-          m10(0.0f), m14(0.0f), m3(0.0f), m7(0.0f), m11(0.0f), m15(0.0f)
-    {
-    }
-
-    Matrix(
-        float m0, float m4, float m8, float m12, float m1, float m5, float m9, float m13, float m2, float m6, float m10,
-        float m14, float m3, float m7, float m11, float m15)
-        : m0(m0), m4(m4), m8(m8), m12(m12), m1(m1), m5(m5), m9(m9), m13(m13), m2(m2), m6(m6), m10(m10), m14(m14),
-          m3(m3), m7(m7), m11(m11), m15(m15)
-    {
-    }
-
-    Matrix(const Vector4 &row1, const Vector4 &row2, const Vector4 &row3, const Vector4 &row4)
-        : m0(row1.x), m4(row1.y), m8(row1.z), m12(row1.w), m1(row2.x), m5(row2.y), m9(row2.z), m13(row2.w), m2(row3.x),
-          m6(row3.y), m10(row3.z), m14(row3.w), m3(row4.x), m7(row4.y), m11(row4.z), m15(row4.w)
-    {
-    }
+    float m0 = 0.0f, m4 = 0.0f, m8 = 0.0f, m12 = 0.0f;  // Matrix first row (4 components)
+    float m1 = 0.0f, m5 = 0.0f, m9 = 0.0f, m13 = 0.0f;  // Matrix second row (4 components)
+    float m2 = 0.0f, m6 = 0.0f, m10 = 0.0f, m14 = 0.0f; // Matrix third row (4 components)
+    float m3 = 0.0f, m7 = 0.0f, m11 = 0.0f, m15 = 0.0f; // Matrix fourth row (4 components)
 } Matrix;
 #define DN_MATRIX_TYPE
 #endif
@@ -1250,7 +1181,7 @@ DNMAPI Quaternion Vector3ToQuaternion(Vector3 a)
 #if !defined(EPSILON)
 #define EPSILON 0.000001f
 #endif
-    Vector3 z = Vector3(1.0f, 0.0f, 0.0f);
+    Vector3 z = Vector3{1.0f, 0.0f, 0.0f};
     a = Vector3NormalizeF(a);
 
     float dot = Vector3DotProduct(z, a);
