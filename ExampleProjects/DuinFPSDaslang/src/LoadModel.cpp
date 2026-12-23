@@ -18,6 +18,6 @@ void DrawMesh(const std::optional<duin::Model> &model, duin::Vector3 position, f
 {
     if (model.has_value())
     {
-        model.value().Draw(position, rotation, duin::Vector3(scale));
+        model.value().Draw(position, rotation, duin::Vector3::Splat(scale));
     }
 }
