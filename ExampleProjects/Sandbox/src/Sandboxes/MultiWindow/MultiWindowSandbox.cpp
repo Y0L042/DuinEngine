@@ -42,7 +42,7 @@ void MultiWindowSandbox::Draw()
         }
         sandboxWindow->window->QueueDraw([sandboxWindow]() {
             duin::DrawDebugGrid(10.0f);
-            duin::DrawBox(duin::Vector3(0.0f, sandboxWindow->boxHeight, 0.0f));
+            duin::DrawBox(duin::Vector3{0.0f, sandboxWindow->boxHeight, 0.0f});
         });
     }
 }
