@@ -15,7 +15,7 @@ void BeachBall::Ready()
 
     entity = world->Entity("BeachBall")
                  .IsA(duin::ECSPrefab::PhysicsDynamicBody)
-                 .Set<duin::ECSComponent::Transform3D>({position})
+                 .Set<duin::ECSComponent::Transform3D>(duin::ECSComponent::Transform3D::FromPositionScaleRotation(position))
                  .Set<duin::ECSComponent::DynamicBodyComponent>(body);
 }
 

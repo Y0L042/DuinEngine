@@ -38,8 +38,8 @@
 			],
 			"components": [
 				{
-					"type": "Transform3DImpl",
-					"pos": {
+					"type": "Transform3D",
+					"position": {
 						"type": "Vector3Impl",
 						"x": 0.0,
 						"y": 0.0,
@@ -51,7 +51,7 @@
 						"y": 1.0,
 						"z": 1.0
 					},
-					"rot": {
+					"rotation": {
 						"type": "Vector4Impl",
 						"x": 0.0,
 						"y": 0.0,
