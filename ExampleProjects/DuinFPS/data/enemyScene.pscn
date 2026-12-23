@@ -35,19 +35,19 @@
 				{
 					"type": "Transform3D",
 					"position": {
-						"type": "Vector3Impl",
+						"type": "Vector3",
 						"x": 0.0,
 						"y": 1.0,
 						"z": 1.0
 					},
 					"scale": {
-						"type": "Vector3Impl",
+						"type": "Vector3",
 						"x": 1.0,
 						"y": 1.0,
 						"z": 1.0
 					},
 					"rotation": {
-						"type": "Vector4Impl",
+						"type": "Vector4",
 						"x": 0.0,
 						"y": 0.0,
 						"z": 0.0,
@@ -57,7 +57,7 @@
 				{
 					"type": "Velocity3D",
 					"value": {
-						"type": "Vector3Impl",
+						"type": "Vector3",
 						"x": 0.0,
 						"y": 2.5485321318574616e-13,
 						"z": 2.2841164968494522e-43
@@ -71,13 +71,13 @@
 					"stepOffset": 0.5,
 					"contactOffset": 0.10000000149011612,
 					"position": {
-						"type": "Vector3Impl",
+						"type": "Vector3",
 						"x": 0.0,
 						"y": 1.0,
 						"z": 1.0
 					},
 					"upDirection": {
-						"type": "Vector3Impl",
+						"type": "Vector3",
 						"x": 0.0,
 						"y": 1.0,
 						"z": 0.0
@@ -86,7 +86,7 @@
 				{
 					"type": "GravityComponent",
 					"value": {
-						"type": "Vector3Impl",
+						"type": "Vector3",
 						"x": 0.0,
 						"y": -9.8100004196167,
 						"z": 0.0
@@ -107,7 +107,7 @@
 				{
 					"type": "InputVelocityDirection",
 					"value": {
-						"type": "Vector3Impl",
+						"type": "Vector3",
 						"x": 0.0,
 						"y": 0.0,
 						"z": 0.0
@@ -162,19 +162,19 @@
 						{
 							"type": "Transform3D",
 							"position": {
-								"type": "Vector3Impl",
+								"type": "Vector3",
 								"x": 0.0,
 								"y": 1.75,
 								"z": 0.0
 							},
 							"scale": {
-								"type": "Vector3Impl",
+								"type": "Vector3",
 								"x": 1.0,
 								"y": 1.0,
 								"z": 1.0
 							},
 							"rotation": {
-								"type": "Vector4Impl",
+								"type": "Vector4",
 								"x": 0.0,
 								"y": 0.0,
 								"z": 0.0,
@@ -184,7 +184,7 @@
 						{
 							"type": "MouseInputVec2",
 							"value": {
-								"type": "Vector2Impl",
+								"type": "Vector2",
 								"x": 0.0,
 								"y": 0.0
 							}

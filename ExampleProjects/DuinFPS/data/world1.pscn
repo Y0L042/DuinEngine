@@ -40,19 +40,19 @@
 				{
 					"type": "Transform3D",
 					"position": {
-						"type": "Vector3Impl",
+						"type": "Vector3",
 						"x": 0.0,
 						"y": 0.0,
 						"z": 0.0
 					},
 					"scale": {
-						"type": "Vector3Impl",
+						"type": "Vector3",
 						"x": 1.0,
 						"y": 1.0,
 						"z": 1.0
 					},
 					"rotation": {
-						"type": "Vector4Impl",
+						"type": "Vector4",
 						"x": 0.0,
 						"y": 0.0,
 						"z": 0.0,
