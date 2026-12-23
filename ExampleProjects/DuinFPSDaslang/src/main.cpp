@@ -141,7 +141,7 @@ class DuinFPSDaslangApp : public duin::Application
 
     void Draw() override
     {
-        DrawMesh(model, duin::Vector3(0.0f, 3.0f, 0.0f), 0.05f);
+        DrawMesh(model, duin::Vector3{0.0f, 3.0f, 0.0f}, 0.05f);
         //DrawMesh(model_too, STAIRS_POSITION, STAIRS_SCALE);
     }
 
