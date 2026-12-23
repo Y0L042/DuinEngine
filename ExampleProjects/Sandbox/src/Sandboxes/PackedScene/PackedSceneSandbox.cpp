@@ -114,21 +114,45 @@ void BasicECSWorld()
 {
     duin::World world;
 
-    auto &e1 = world.Entity("e1")
+    duin::Entity e1 = world.Entity("e1")
                    .Add<Health>(Health{.health = 10.0f, .powerArmour = 100.0f, .armour = 20.0f, .canRespawn = false})
                    .Add<duin::ECSComponent::Transform3D>(duin::ECSComponent::Transform3D::FromPositionRotation(
                        duin::Vector3Zero(), duin::QuaternionIdentity()));
+            
+    auto &serializer = duin::ComponentSerializer::Get();
 
     world.IterateChildren([&](duin::Entity &child) {
         DN_INFO("Entity: {}", child.GetID());
-        child.ForEachComponent([&child](duin::Entity::ID &id) {
+        child.ForEachComponent([&serializer, &child](duin::Entity::ID &id) {
             if (!id.IsEntity())
                 return;
 
             duin::Entity cmp = id.GetEntity();
             DN_INFO("\tCMP: [{}] {}", cmp.GetID(), cmp.GetName());
 
-            auto &serializer = duin::ComponentSerializer::Get();
+            if (!cmp.IsTag() && serializer.IsRegistered(cmp.GetName()))
+            {
+                DN_INFO("\tCMP Values: {}", serializer.Serialize(cmp.GetName(), child.Get(cmp)));
+            }
+        });
+    });
+
+    e1.Clear();
+    
+    std::string json =
+        R"({"type":"Transform3D","position":{"type":"Vector3","x":0.0,"y":0.0,"z":0.0},"scale":{"type":"Vector3","x":1.0,"y":1.0,"z":1.0},"rotation":{"type":"Vector4","x":0.0,"y":0.0,"z":0.0,"w":1.0}})";
+    
+    serializer.Deserialize(e1, "Transform3D", nullptr, json);
+
+        world.IterateChildren([&](duin::Entity &child) {
+        DN_INFO("Entity: {}", child.GetID());
+        child.ForEachComponent([&serializer, &child](duin::Entity::ID &id) {
+            if (!id.IsEntity())
+                return;
+
+            duin::Entity cmp = id.GetEntity();
+            DN_INFO("\tCMP: [{}] {}", cmp.GetID(), cmp.GetName());
+
             if (!cmp.IsTag() && serializer.IsRegistered(cmp.GetName()))
             {
                 DN_INFO("\tCMP Values: {}", serializer.Serialize(cmp.GetName(), child.Get(cmp)));
