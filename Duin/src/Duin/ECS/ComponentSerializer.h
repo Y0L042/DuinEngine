@@ -117,6 +117,20 @@ class ComponentSerializer
         remove_[typeName] = [](Entity e, const std::string &typeName) { e.Remove<T>(); };
     }
 
+    /**
+     * @brief Register T using its component entity.
+     * @code
+     * serializer.RegisterComponent<Velocity3D>(world.Component<Velocity3D>());
+     * @endcode
+     */
+    template <typename T>
+    void RegisterComponent(const Entity &typeEntity)
+    {
+        flecs::entity fe = typeEntity.GetFlecsEntity();
+        flecs::world fw = fe.world();
+        RegisterComponent<T>(fw, fe);
+    }
+
     std::string Serialize(const std::string &typeName, const void *componentPtr) const
     {
         auto it = serializers_.find(typeName);
