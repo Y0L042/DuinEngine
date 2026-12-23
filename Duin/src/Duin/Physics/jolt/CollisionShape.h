@@ -34,7 +34,7 @@ enum class CollisionShapeType
 
 struct PxBox
 {
-    Vector3 sides = Vector3(1.0f, 1.0f, 1.0f);
+    Vector3 sides = Vector3{1.0f, 1.0f, 1.0f};
 };
 
 struct PxSphere
@@ -50,7 +50,7 @@ struct PxCapsule
 
 struct PxPlane
 {
-    Vector3 normal = Vector3(0.0f, 1.0f, 0.0f);
+    Vector3 normal = Vector3{0.0f, 1.0f, 0.0f};
     float height = 1.0f;
 };
 
@@ -63,9 +63,9 @@ struct PxCylinder
 
 struct PxTriangle
 {
-    Vector3 v1 = Vector3(-0.5f, 0.0f, -0.5f);
-    Vector3 v2 = Vector3( 0.5f, 0.0f, -0.5f);
-    Vector3 v3 = Vector3( 0.0f, 0.0f,  0.5f);
+    Vector3 v1 = Vector3{-0.5f, 0.0f, -0.5f};
+    Vector3 v2 = Vector3{ 0.5f, 0.0f, -0.5f};
+    Vector3 v3 = Vector3{ 0.0f, 0.0f,  0.5f};
     float   convexRadius = 0.0f;
 };
 
