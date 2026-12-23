@@ -151,12 +151,12 @@ void EndEncoderFrame();
 // void QueueRender(
 //     const GeometryBufferHandle handle, const Vector3 position, const Quaternion rotation, const Vector3 size);
 void QueueRender(
-    RHIVertexBufferHandle vbh, RHIIndexBufferHandle ibh, const Vector3 position = Vector3(),
-    const Quaternion rotation = QuaternionIdentity(), const Vector3 size = Vector3(1.0f, 1.0f, 1.0f));
+    RHIVertexBufferHandle vbh, RHIIndexBufferHandle ibh, const Vector3 position = Vector3{},
+    const Quaternion rotation = QuaternionIdentity(), const Vector3 size = Vector3{1.0f, 1.0f, 1.0f});
 
 void QueueRender(
-    RHIVertexBufferHandle vbh, RHIIndexBufferHandle ibh, RHIProgramHandle program, const Vector3 position = Vector3(),
-    const Quaternion rotation = QuaternionIdentity(), const Vector3 size = Vector3(1.0f, 1.0f, 1.0f));
+    RHIVertexBufferHandle vbh, RHIIndexBufferHandle ibh, RHIProgramHandle program, const Vector3 position = Vector3{},
+    const Quaternion rotation = QuaternionIdentity(), const Vector3 size = Vector3{1.0f, 1.0f, 1.0f});
 
 void QueueRender(const RenderGeometryType::Type type); // DEP
 void QueueRender(
@@ -174,30 +174,30 @@ void ClearBackground(Color color = Color(0x443355FF));
  * @{
  */
 void DrawBox(
-    const Vector3 position = Vector3(), const Quaternion rotation = QuaternionIdentity(),
-    const Vector3 size = Vector3(1.0f, 1.0f, 1.0f));
+    const Vector3 position = Vector3{}, const Quaternion rotation = QuaternionIdentity(),
+    const Vector3 size = Vector3{1.0f, 1.0f, 1.0f});
 void DrawSphere(
-    const Vector3 position = Vector3(), const Quaternion rotation = QuaternionIdentity(),
-    const Vector3 size = Vector3(1.0f, 1.0f, 1.0f));
+    const Vector3 position = Vector3{}, const Quaternion rotation = QuaternionIdentity(),
+    const Vector3 size = Vector3{1.0f, 1.0f, 1.0f});
 void DrawSquare(
-    const Vector3 position = Vector3(), const Quaternion rotation = QuaternionIdentity(),
-    const Vector3 size = Vector3(1.0f, 1.0f, 1.0f));
+    const Vector3 position = Vector3{}, const Quaternion rotation = QuaternionIdentity(),
+    const Vector3 size = Vector3{1.0f, 1.0f, 1.0f});
 void DrawPlane(const Vector3 size);
 void DrawCapsule(
-    const Vector3 position = Vector3(), const Quaternion rotation = QuaternionIdentity(),
-    const Vector3 size = Vector3(1.0f, 1.0f, 1.0f));
+    const Vector3 position = Vector3{}, const Quaternion rotation = QuaternionIdentity(),
+    const Vector3 size = Vector3{1.0f, 1.0f, 1.0f});
 void DrawCylinder(
-    const Vector3 position = Vector3(), const Quaternion rotation = QuaternionIdentity(),
-    const Vector3 size = Vector3(1.0f, 1.0f, 1.0f));
+    const Vector3 position = Vector3{}, const Quaternion rotation = QuaternionIdentity(),
+    const Vector3 size = Vector3{1.0f, 1.0f, 1.0f});
 void DrawCone(
-    const Vector3 position = Vector3(), const Quaternion rotation = QuaternionIdentity(),
-    const Vector3 size = Vector3(1.0f, 1.0f, 1.0f));
+    const Vector3 position = Vector3{}, const Quaternion rotation = QuaternionIdentity(),
+    const Vector3 size = Vector3{1.0f, 1.0f, 1.0f});
 void DrawDisk(
-    const Vector3 position = Vector3(), const Quaternion rotation = QuaternionIdentity(),
-    const Vector3 size = Vector3(1.0f, 1.0f, 1.0f));
+    const Vector3 position = Vector3{}, const Quaternion rotation = QuaternionIdentity(),
+    const Vector3 size = Vector3{1.0f, 1.0f, 1.0f});
 void DrawTriangle(
-    const Vector3 position = Vector3(), const Quaternion rotation = QuaternionIdentity(),
-    const Vector3 size = Vector3(1.0f, 1.0f, 1.0f));
+    const Vector3 position = Vector3{}, const Quaternion rotation = QuaternionIdentity(),
+    const Vector3 size = Vector3{1.0f, 1.0f, 1.0f});
 
 /**
  * @name Debug Draw Functions

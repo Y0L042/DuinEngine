@@ -29,7 +29,7 @@ class CharacterBody : public PhysicsObject
     ~CharacterBody();
 
     virtual void Initialize(Vector3 position);
-    void CreateBody(const CollisionShape &shape, const Vector3 &position, const Quaternion &rotation = Quaternion());
+    void CreateBody(const CollisionShape &shape, const Vector3 &position, const Quaternion &rotation = Quaternion{});
 
     void Move(Vector3 displacement, double delta);
 

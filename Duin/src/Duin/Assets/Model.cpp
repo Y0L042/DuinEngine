@@ -8,7 +8,7 @@ void duin::Model::Draw(Vector3 position, Quaternion rotation, Vector3 scale) con
 {
     if (data)
     {
-        Vector3 vScale(scale.x * baseScale.x, scale.y * baseScale.y, scale.z * baseScale.z);
+        Vector3 vScale{scale.x * baseScale.x, scale.y * baseScale.y, scale.z * baseScale.z};
         QueueRender(data->vertexBufferHandle, data->indexBufferHandle, position, rotation, vScale);
     }
     else

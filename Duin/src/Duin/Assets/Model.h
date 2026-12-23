@@ -23,7 +23,7 @@ class Model
 {
   public:
     std::string path;
-    Vector3 baseScale = Vector3(1.0f, 1.0f, 1.0f);
+    Vector3 baseScale = Vector3{1.0f, 1.0f, 1.0f};
     std::shared_ptr<ModelData> data;
 
     Model()
@@ -34,7 +34,7 @@ class Model
     {
     }
 
-    void Draw(Vector3 position, Quaternion rotation, Vector3 scale = Vector3(1.0f, 1.0f, 1.0f)) const;
+    void Draw(Vector3 position, Quaternion rotation, Vector3 scale = Vector3{1.0f, 1.0f, 1.0f}) const;
 };
 
 } // namespace duin

@@ -55,8 +55,8 @@ class PhysicsServer
     void CreateStaticBody(
         CollisionShape &shape,
         const Vector3 &position,
-        const Vector3 &scale = Vector3(1.0f, 1.0f, 1.0f),
-        const Quaternion &rotation = Quaternion());
+        const Vector3 &scale = Vector3{1.0f, 1.0f, 1.0f},
+        const Quaternion &rotation = Quaternion{});
 
   protected:
     friend class StaticBody;
