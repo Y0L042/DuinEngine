@@ -1083,7 +1083,7 @@ class Entity
     }
 
     /**
-     * @brief Serialize one component of this entity to JSON.
+     * @brief Serialize one component of this entity to JSON using flecs.
      * @param component The component entity.
      * @return The JSON, or an empty string if the entity does not have the component.
      */
@@ -1096,7 +1096,7 @@ class Entity
         return json.c_str() ? std::string(json.c_str()) : std::string();
     }
 
-    /** @brief Serialize component T of this entity to JSON (empty if absent). */
+    /** @brief Serialize component T of this entity to JSON using flecs (empty if absent). */
     template <typename T>
     std::string GetJson() const
     {
