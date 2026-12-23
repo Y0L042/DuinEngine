@@ -35,7 +35,7 @@ void ExecuteQueryOnGroundJump(duin::GameWorld &world)
     world.Deferred([&](duin::World &stage) {
         q.Each(stage, [](duin::Entity e, InputForces &inputForces, const CanJumpComponent &moveSpeed) {
             debugConsole.Log("Jumping!");
-            duin::Vector3 iForce(0.0f, moveSpeed.impulse, 0.0f);
+            duin::Vector3 iForce{0.0f, moveSpeed.impulse, 0.0f};
             inputForces.vec.push_back(iForce);
             e.Remove<JumpTag>();
         });
@@ -73,7 +73,7 @@ void ExecuteQueryResolveInputForces(duin::GameWorld &world)
             netForce = duin::Vector3Add(netForce, vec);
         }
         float mass_ = mass.value < 0.1f ? 1.0f : mass.value;
-        duin::Vector3 a(duin::Vector3Scale(netForce, (1.0f / mass_)));
+        duin::Vector3 a = duin::Vector3Scale(netForce, (1.0f / mass_));
         duin::Vector3Scale(a, duin::GetPhysicsFrameTime());
 
         if (inputForces.vec.size() > 0)
