@@ -44,6 +44,12 @@ flowchart TD
     sysinfoPerfLog --> sysinfoCollect
 
     packedScene(["Engine · Rework PackedScene serialisation/deserialisation"]):::todo
+
+    tomlRework(["Engine · Rename ConfigValue (TOML) to TOML and use Optional/Expected"]):::todo
+
+    jsonRename(["Engine · Find better name for JSONValue"]):::todo
+
+    entityIterRename(["Engine · Rename Entity.ForEachTarget() and Entity.ForEachComponent() to Entity.IterateXXX()"]):::todo
 ```
 
 ## Done
