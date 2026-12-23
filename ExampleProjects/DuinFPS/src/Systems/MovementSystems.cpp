@@ -18,7 +18,7 @@ void ExecuteQueryComputePlayerInputVelocity(duin::GameWorld &world)
     q.Each([&world](duin::Entity e, PlayerMovementInputVec3 &input, InputVelocityDirection &iDir, const Transform3D &tx) {
         duin::Quaternion r = world.GetGlobalRotation(e);
         duin::Vector3 alignedInput = duin::Vector3RotateByQuaternion(input.value, r);
-        iDir.value = duin::Vector3(alignedInput.x, 0.0f, alignedInput.z);
+        iDir.value = duin::Vector3{alignedInput.x, 0.0f, alignedInput.z};
     });
 }
 
@@ -52,7 +52,7 @@ void ExecuteQueryIdle(duin::GameWorld &world)
                 friction = PlayerConstants::AIR_FRICTION;
             }
 
-            duin::Vector3 outputVel(outputVelX, 0.0f, outputVelZ);
+            duin::Vector3 outputVel{outputVelX, 0.0f, outputVelZ};
             outputVel = duin::Vector3Scale(outputVel, friction);
             outputVel = duin::Vector3Scale(outputVel, alpha);
 
@@ -81,7 +81,7 @@ void ExecuteQueryRun(duin::GameWorld &world)
             else if (e.Has<InAirTag>())
             {
                 acceleration = PlayerConstants::AIR_ACCELERATION;
-                duin::Vector3 velXZ(velocity.value.x, 0.0f, velocity.value.z);
+                duin::Vector3 velXZ{velocity.value.x, 0.0f, velocity.value.z};
                 float currentSpeed = duin::Vector3LengthF(velXZ);
                 targetSpeed = std::max(currentSpeed, moveSpeed.speed * PlayerConstants::AIR_SPEED_FACTOR);
             }
@@ -98,7 +98,7 @@ void ExecuteQueryRun(duin::GameWorld &world)
 
             debugWatchlist.Post("outputVel:", "{ %.2f, 0.00, %.2f }", outputVelX, outputVelZ);
 
-            duin::Vector3 outputVel(outputVelX, 0.0f, outputVelZ);
+            duin::Vector3 outputVel{outputVelX, 0.0f, outputVelZ};
 
             outputVel = duin::Vector3Scale(outputVel, acceleration);
             outputVel = duin::Vector3Scale(outputVel, alpha);
@@ -136,7 +136,7 @@ void ExecuteQuerySprint(duin::GameWorld &world)
 
             debugWatchlist.Post("outputVel:", "{ %.2f, 0.00, %.2f }", outputVelX, outputVelZ);
 
-            duin::Vector3 outputVel(outputVelX, 0.0f, outputVelZ);
+            duin::Vector3 outputVel{outputVelX, 0.0f, outputVelZ};
             outputVel = duin::Vector3Scale(outputVel, alpha);
 
             inputVels.vec.push_back(outputVel);
