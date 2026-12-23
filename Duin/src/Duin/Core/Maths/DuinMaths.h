@@ -118,22 +118,8 @@ namespace duin
 // Vector2 type
 typedef struct Vector2
 {
-    struct Vector2Impl
-    {
-        float x, y;
-    };
-    using ReflectionType = Vector2Impl;
-    Vector2(const ReflectionType &impl) : x(impl.x), y(impl.y)
-    {
-    }
-
-    ReflectionType reflection() const
-    {
-        return Vector2Impl{x, y};
-    }
-
-    float x;
-    float y;
+    float x = 0.0f;
+    float y = 0.0f;
 
     static const Vector2 ZERO;
     static const Vector2 ONE;
@@ -144,16 +130,10 @@ typedef struct Vector2
     static const Vector2 RIGHT;
     static const Vector2 LEFT;
 
-    Vector2() : x(0.0f), y(0.0f)
-    {
-    }
 
-    Vector2(float x, float y) : x(x), y(y)
+    [[nodiscard]] static Vector2 Splat(float value)
     {
-    }
-
-    Vector2(float a) : x(a), y(a)
-    {
+        return Vector2{.x = value, .y = value};
     }
 } Vector2;
 #define DN_VECTOR2_TYPE
@@ -163,23 +143,9 @@ typedef struct Vector2
 // Vector3 type
 typedef struct Vector3
 {
-    struct Vector3Impl
-    {
-        float x, y, z;
-    };
-    using ReflectionType = Vector3Impl;
-    Vector3(const ReflectionType &impl) : x(impl.x), y(impl.y), z(impl.z)
-    {
-    }
-
-    ReflectionType reflection() const
-    {
-        return Vector3Impl{x, y, z};
-    }
-
-    float x;
-    float y;
-    float z;
+    float x = 0.0f;
+    float y = 0.0f;
+    float z = 0.0f;
 
     static const Vector3 ZERO;
     static const Vector3 ONE;
