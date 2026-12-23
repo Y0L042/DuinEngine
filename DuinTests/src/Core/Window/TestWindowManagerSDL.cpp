@@ -255,9 +255,9 @@ TEST_SUITE("WindowSDL - bgfx" * doctest::skip(!EnvEnabled("DUIN_TEST_BGFX")))
     {
         BgfxScope bgfx;
         duin::CameraImpl impl{};
-        impl.position = duin::Vector3(0.0f, 0.0f, 5.0f);
-        impl.target = duin::Vector3(0.0f, 0.0f, 0.0f);
-        impl.globalUp = duin::Vector3(0.0f, 1.0f, 0.0f);
+        impl.position = duin::Vector3{0.0f, 0.0f, 5.0f};
+        impl.target = duin::Vector3{0.0f, 0.0f, 0.0f};
+        impl.globalUp = duin::Vector3{0.0f, 1.0f, 0.0f};
         impl.fovy = 60.0f;
 
         for (float aspect : {1.0f, 16.0f / 9.0f, 0.5f})
