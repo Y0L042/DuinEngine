@@ -1389,6 +1389,7 @@ class Entity
      * @tparam Args Event argument types.
      * @param args Arguments for the event.
      */
+    // TODO
     template <typename Event, typename... Args>
     void Emit(Args &&...args) const
     {
@@ -1434,6 +1435,7 @@ class Entity
     template <typename Relationship, typename Func>
     void ForEachTarget(Func &&func) const;
 
+    // TODO
     // template <typename Func>
     // void ForEachComponent(Func &&func) const
     //{
