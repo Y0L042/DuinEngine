@@ -40,7 +40,7 @@ TEST_SUITE("Transform - Global")
     {
         duin::World w;
         duin::Entity e = w.Entity("Root");
-        e.Set<Transform3D>(Transform3D(Vector3(1.0f, 2.0f, 3.0f), Vector3(2.0f, 2.0f, 2.0f), YawQuarter()));
+        e.Set<Transform3D>(Transform3D::FromPositionScaleRotation(Vector3(1.0f, 2.0f, 3.0f), Vector3(2.0f, 2.0f, 2.0f), YawQuarter()));
 
         CHECK(Near(duin::transform::GetGlobalPosition(e), Vector3(1.0f, 2.0f, 3.0f)));
         CHECK(Near(duin::transform::GetGlobalScale(e), Vector3(2.0f, 2.0f, 2.0f)));
@@ -56,11 +56,11 @@ TEST_SUITE("Transform - Global")
     {
         duin::World w;
         duin::Entity parent = w.Entity("Parent");
-        parent.Set<Transform3D>(Transform3D(Vector3(10.0f, 0.0f, 0.0f), Vector3(2.0f, 2.0f, 2.0f), YawQuarter()));
+        parent.Set<Transform3D>(Transform3D::FromPositionScaleRotation(Vector3(10.0f, 0.0f, 0.0f), Vector3(2.0f, 2.0f, 2.0f), YawQuarter()));
 
         duin::Entity child = w.Entity("Child");
         child.ChildOf(parent);
-        child.Set<Transform3D>(Transform3D(Vector3(1.0f, 0.0f, 0.0f)));
+        child.Set<Transform3D>(Transform3D::FromPositionScaleRotation(Vector3(1.0f, 0.0f, 0.0f)));
 
         Vector3 expected = duin::Vector3Add(
             Vector3(10.0f, 0.0f, 0.0f), duin::Vector3RotateByQuaternion(Vector3(2.0f, 0.0f, 0.0f), YawQuarter()));
@@ -75,15 +75,15 @@ TEST_SUITE("Transform - Global")
     {
         duin::World w;
         duin::Entity a = w.Entity("A");
-        a.Set<Transform3D>(Transform3D(Vector3(0.0f, 1.0f, 0.0f), Vector3(1.0f, 2.0f, 3.0f)));
+        a.Set<Transform3D>(Transform3D::FromPositionScaleRotation(Vector3(0.0f, 1.0f, 0.0f), Vector3(1.0f, 2.0f, 3.0f)));
 
         duin::Entity b = w.Entity("B");
         b.ChildOf(a);
-        b.Set<Transform3D>(Transform3D(Vector3(0.0f, 1.0f, 1.0f), Vector3(2.0f, 1.0f, 1.0f)));
+        b.Set<Transform3D>(Transform3D::FromPositionScaleRotation(Vector3(0.0f, 1.0f, 1.0f), Vector3(2.0f, 1.0f, 1.0f)));
 
         duin::Entity c = w.Entity("C");
         c.ChildOf(b);
-        c.Set<Transform3D>(Transform3D(Vector3(1.0f, 1.0f, 1.0f)));
+        c.Set<Transform3D>(Transform3D::FromPositionScaleRotation(Vector3(1.0f, 1.0f, 1.0f)));
 
         CHECK(Near(duin::transform::GetGlobalScale(c), Vector3(2.0f, 2.0f, 3.0f)));
         CHECK(Near(duin::transform::GetGlobalPosition(b), Vector3(0.0f, 3.0f, 3.0f)));
@@ -110,11 +110,11 @@ TEST_SUITE("Transform - Global")
     {
         duin::World w;
         duin::Entity parent = w.Entity("Parent");
-        parent.Set<Transform3D>(Transform3D(Vector3(10.0f, 0.0f, 0.0f), Vector3(2.0f, 2.0f, 2.0f)));
+        parent.Set<Transform3D>(Transform3D::FromPositionScaleRotation(Vector3(10.0f, 0.0f, 0.0f), Vector3(2.0f, 2.0f, 2.0f)));
 
         duin::Entity child = w.Entity("Child");
         child.ChildOf(parent);
-        child.Set<Transform3D>(Transform3D());
+        child.Set<Transform3D>(Transform3D{});
 
         duin::transform::SetGlobalPosition(child, Vector3(14.0f, 2.0f, 0.0f));
 
@@ -126,13 +126,14 @@ TEST_SUITE("Transform - Global")
     {
         duin::World w;
         duin::Entity parent = w.Entity("Parent");
-        parent.Set<Transform3D>(Transform3D(Vector3(1.0f, 0.0f, 0.0f), Vector3(2.0f, 2.0f, 2.0f), YawQuarter()));
+        parent.Set<Transform3D>(Transform3D::FromPositionScaleRotation(Vector3(1.0f, 0.0f, 0.0f), Vector3(2.0f, 2.0f, 2.0f), YawQuarter()));
 
         duin::Entity child = w.Entity("Child");
         child.ChildOf(parent);
-        child.Set<Transform3D>(Transform3D());
+        child.Set<Transform3D>(Transform3D{});
 
-        Transform3D target(Vector3(3.0f, 4.0f, 5.0f), Vector3(4.0f, 4.0f, 4.0f), YawQuarter());
+        Transform3D target =
+            Transform3D::FromPositionScaleRotation(Vector3(3.0f, 4.0f, 5.0f), Vector3(4.0f, 4.0f, 4.0f), YawQuarter());
         duin::transform::SetGlobalTransform(child, target);
 
         const Transform3D *local = child.TryGet<Transform3D>();
@@ -150,11 +151,11 @@ TEST_SUITE("Transform - Global")
     {
         duin::World w;
         duin::Entity parent = w.Entity("Parent");
-        parent.Set<Transform3D>(Transform3D(Vector3(0.0f, 0.0f, 0.0f), Vector3(2.0f, 4.0f, 8.0f), YawQuarter()));
+        parent.Set<Transform3D>(Transform3D::FromPositionScaleRotation(Vector3(0.0f, 0.0f, 0.0f), Vector3(2.0f, 4.0f, 8.0f), YawQuarter()));
 
         duin::Entity child = w.Entity("Child");
         child.ChildOf(parent);
-        child.Set<Transform3D>(Transform3D());
+        child.Set<Transform3D>(Transform3D{});
 
         duin::transform::SetGlobalScale(child, Vector3(4.0f, 4.0f, 4.0f));
         duin::transform::SetGlobalRotation(child, duin::QuaternionIdentity());
@@ -167,11 +168,11 @@ TEST_SUITE("Transform - Global")
     {
         duin::World w;
         duin::Entity parent = w.Entity("Parent");
-        parent.Set<Transform3D>(Transform3D(Vector3(0.0f, 0.0f, 0.0f)));
+        parent.Set<Transform3D>(Transform3D::FromPositionScaleRotation(Vector3(0.0f, 0.0f, 0.0f)));
 
         duin::Entity child = w.Entity("Child");
         child.ChildOf(parent);
-        child.Set<Transform3D>(Transform3D(Vector3(1.0f, 0.0f, 0.0f)));
+        child.Set<Transform3D>(Transform3D::FromPositionScaleRotation(Vector3(1.0f, 0.0f, 0.0f)));
 
         CHECK(Near(duin::transform::GetGlobalPosition(child), Vector3(1.0f, 0.0f, 0.0f)));
 
@@ -184,11 +185,11 @@ TEST_SUITE("Transform - Global")
     {
         duin::World w;
         duin::Entity parent = w.Entity("Parent");
-        parent.Set<Transform3D>(Transform3D());
+        parent.Set<Transform3D>(Transform3D{});
 
         duin::Entity child = w.Entity("Child");
         child.ChildOf(parent);
-        child.Set<Transform3D>(Transform3D());
+        child.Set<Transform3D>(Transform3D{});
 
         CHECK(Near(duin::transform::GetGlobalScale(child), Vector3(1.0f, 1.0f, 1.0f)));
         CHECK(Near(duin::transform::GetGlobalRotation(child), duin::QuaternionIdentity()));
@@ -262,7 +263,7 @@ TEST_SUITE("Transform - Transform3D cache")
     {
         duin::World w;
         duin::Entity e = w.Entity("Root");
-        e.Set<Transform3D>(Transform3D(Vector3(3.0f, 2.0f, 1.0f)));
+        e.Set<Transform3D>(Transform3D::FromPositionScaleRotation(Vector3(3.0f, 2.0f, 1.0f)));
 
         duin::transform::GetGlobalTransform(e);
 
