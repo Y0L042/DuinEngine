@@ -79,7 +79,7 @@ void ClearCurrentMouseKeyState()
 
 void ClearCurrentMouseDelta()
 {
-    mouseScrollDelta = Vector2();
+    mouseScrollDelta = Vector2{};
 }
 
 void StepInputStates()
@@ -100,10 +100,10 @@ void StepInputStates()
     memset(currentMouseKeyState, 0, sizeof(currentMouseKeyState));
 
     // Mouse scroll delta
-    mouseScrollDelta = Vector2();
+    mouseScrollDelta = Vector2{};
 
     // Mouse position state
-    previousMouseLocalPos = Vector2();
+    previousMouseLocalPos = Vector2{};
     previousMouseLocalPos = currentMouseLocalPos;
     mouseDeltaX = 0.0f;
     mouseDeltaY = 0.0f;
@@ -114,7 +114,7 @@ void ResetMouseFrameState()
     previousMouseLocalPos = currentMouseLocalPos;
     mouseDeltaX = 0.0f;
     mouseDeltaY = 0.0f;
-    mouseScrollDelta = Vector2();
+    mouseScrollDelta = Vector2{};
 }
 
 void ResetAllInputState()
@@ -125,10 +125,10 @@ void ResetAllInputState()
     memset(currentMouseKeyState, 0, sizeof(currentMouseKeyState));
     currentModifierState = DN_KEY_MOD_NONE;
     previousModifierState = DN_KEY_MOD_NONE;
-    previousMouseLocalPos = Vector2();
-    currentMouseLocalPos = Vector2();
-    mouseFrameDelta = Vector2();
-    mouseScrollDelta = Vector2();
+    previousMouseLocalPos = Vector2{};
+    currentMouseLocalPos = Vector2{};
+    mouseFrameDelta = Vector2{};
+    mouseScrollDelta = Vector2{};
     mouseDeltaX = 0.0f;
     mouseDeltaY = 0.0f;
 }
@@ -199,7 +199,7 @@ int IsInputVectorPressed(DN_Scancode up, DN_Scancode down, DN_Scancode left, DN_
 Vector2 GetInputVector(DN_Scancode up, DN_Scancode down, DN_Scancode left, DN_Scancode right)
 {
     return Vector2NormalizeF(
-        Vector2((float)(IsKeyDown(left) - IsKeyDown(right)), (float)(IsKeyDown(down) - IsKeyDown(up))));
+        Vector2{(float)(IsKeyDown(left) - IsKeyDown(right)), (float)(IsKeyDown(down) - IsKeyDown(up))});
 }
 
 DN_Scancode GetKeyPressed()
@@ -273,7 +273,7 @@ void ProcessSDLMouseEvent(::SDL_Event e)
     {
         float x = e.motion.x;
         float y = e.motion.y;
-        currentMouseLocalPos = Vector2(x, y);
+        currentMouseLocalPos = Vector2{x, y};
 
         mouseDeltaX += e.motion.xrel;
         mouseDeltaY += e.motion.yrel;
@@ -304,7 +304,7 @@ void ProcessSDLMouseEvent(::SDL_Event e)
 
 void UpdateMouseFrameDelta()
 {
-    mouseFrameDelta = Vector2(mouseDeltaX, mouseDeltaY);
+    mouseFrameDelta = Vector2{mouseDeltaX, mouseDeltaY};
 }
 
 void CaptureMouse(int enable)
@@ -337,7 +337,7 @@ Vector2 GetMouseGlobalPosition(void)
     float x = 0, y = 0;
     ::SDL_GetGlobalMouseState(&x, &y);
 
-    return Vector2(x, y);
+    return Vector2{x, y};
 }
 
 Vector2 GetMousePosition(void)
