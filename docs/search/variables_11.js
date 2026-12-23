@@ -7,5 +7,5 @@ var searchData=
   ['targetpath_4',['targetPath',['../structduin_1_1PackedPair.html#a5ee8adec6a8652af30d7e6f7bfc0b80c',1,'duin::PackedPair']]],
   ['texture_5',['texture',['../structduin_1_1RenderTexture.html#a1b97f8ffd11ccf25e3ae6e8973e5c6ff',1,'duin::RenderTexture']]],
   ['textureuuid_6',['textureUUID',['../structduin_1_1RenderTexture.html#a012a83f9dd1e68a3a5d46ff8ff5bbe56',1,'duin::RenderTexture']]],
-  ['type_7',['type',['../structduin_1_1fs_1_1PathInfo.html#a6cee40602989ceec53916d9bfeab5cd1',1,'duin::fs::PathInfo']]]
+  ['type_7',['type',['../structduin_1_1ComponentMember.html#a13076db165a66753cc318d58e4f091fd',1,'duin::ComponentMember::type'],['../structduin_1_1fs_1_1PathInfo.html#a6cee40602989ceec53916d9bfeab5cd1',1,'duin::fs::PathInfo::type']]]
 ];

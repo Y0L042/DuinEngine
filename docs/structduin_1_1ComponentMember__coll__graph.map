@@ -1,0 +1,7 @@
+<map id="duin::ComponentMember" name="duin::ComponentMember">
+<area shape="rect" id="Node000001" title="Reflection data of one member of a component, as registered with Member()." alt="" coords="33,151,220,178"/>
+<area shape="rect" id="Node000002" href="$classduin_1_1Entity.html" title="Represents an entity in the ECS world." alt="" coords="5,5,101,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="68,45,122,149,117,151,65,49"/>
+<area shape="rect" id="Node000003" href="$structduin_1_1MemberRange.html" title="Numeric range of a reflected member (min == max == 0 when unset)." alt="" coords="125,5,277,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="191,46,151,128,137,152,133,148,147,125,186,48"/>
+</map>

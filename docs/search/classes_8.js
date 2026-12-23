@@ -245,9 +245,11 @@ var searchData=
   ['inputevent_242',['InputEvent',['../classduin_1_1InputEvent.html',1,'duin']]],
   ['invokable_243',['Invokable',['../structfilewatch_1_1Invokable.html',1,'filewatch']]],
   ['iostream_244',['IOStream',['../classduin_1_1io_1_1IOStream.html',1,'duin::io']]],
-  ['issingleentityarg_245',['IsSingleEntityArg',['../structduin_1_1Entity_1_1IsSingleEntityArg.html',1,'duin::Entity']]],
-  ['issingleentityarg_3c_20t_20_3e_246',['IsSingleEntityArg&lt; T &gt;',['../structduin_1_1Entity_1_1IsSingleEntityArg_3_01T_01_4.html',1,'duin::Entity']]],
-  ['iswchar_247',['IsWChar',['../structfilewatch_1_1IsWChar.html',1,'filewatch']]],
-  ['iswchar_3c_20wchar_5ft_20_3e_248',['IsWChar&lt; wchar_t &gt;',['../structfilewatch_1_1IsWChar_3_01wchar__t_01_4.html',1,'filewatch']]],
-  ['iter_249',['Iter',['../classduin_1_1Iter.html',1,'duin']]]
+  ['isrflskip_245',['IsRflSkip',['../structduin_1_1detail_1_1IsRflSkip.html',1,'duin::detail']]],
+  ['isrflskip_3c_20rfl_3a_3ainternal_3a_3askip_3c_20t_2c_20s_2c_20d_20_3e_20_3e_246',['IsRflSkip&lt; rfl::internal::Skip&lt; T, S, D &gt; &gt;',['../structduin_1_1detail_1_1IsRflSkip_3_01rfl_1_1internal_1_1Skip_3_01T_00_01S_00_01D_01_4_01_4.html',1,'duin::detail']]],
+  ['issingleentityarg_247',['IsSingleEntityArg',['../structduin_1_1Entity_1_1IsSingleEntityArg.html',1,'duin::Entity']]],
+  ['issingleentityarg_3c_20t_20_3e_248',['IsSingleEntityArg&lt; T &gt;',['../structduin_1_1Entity_1_1IsSingleEntityArg_3_01T_01_4.html',1,'duin::Entity']]],
+  ['iswchar_249',['IsWChar',['../structfilewatch_1_1IsWChar.html',1,'filewatch']]],
+  ['iswchar_3c_20wchar_5ft_20_3e_250',['IsWChar&lt; wchar_t &gt;',['../structfilewatch_1_1IsWChar_3_01wchar__t_01_4.html',1,'filewatch']]],
+  ['iter_251',['Iter',['../classduin_1_1Iter.html',1,'duin']]]
 ];

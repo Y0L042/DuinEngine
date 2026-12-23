@@ -185,7 +185,7 @@ $(function(){initNavTree('Input_8cpp_source.html','',''); });
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="keywordtype">void</span> ClearCurrentMouseDelta()</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>{</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    mouseScrollDelta = Vector2();</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    mouseScrollDelta = Vector2{};</div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>}</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="keywordtype">void</span> StepInputStates()</div>
@@ -206,10 +206,10 @@ $(function(){initNavTree('Input_8cpp_source.html','',''); });
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    memset(currentMouseKeyState, 0, <span class="keyword">sizeof</span>(currentMouseKeyState));</div>
 <div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
 <div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="comment">// Mouse scroll delta</span></div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    mouseScrollDelta = Vector2();</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    mouseScrollDelta = Vector2{};</div>
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
 <div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="comment">// Mouse position state</span></div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    previousMouseLocalPos = Vector2();</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    previousMouseLocalPos = Vector2{};</div>
 <div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    previousMouseLocalPos = currentMouseLocalPos;</div>
 <div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    mouseDeltaX = 0.0f;</div>
 <div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    mouseDeltaY = 0.0f;</div>
@@ -220,7 +220,7 @@ $(function(){initNavTree('Input_8cpp_source.html','',''); });
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    previousMouseLocalPos = currentMouseLocalPos;</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    mouseDeltaX = 0.0f;</div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    mouseDeltaY = 0.0f;</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    mouseScrollDelta = Vector2();</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    mouseScrollDelta = Vector2{};</div>
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>}</div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="keywordtype">void</span> ResetAllInputState()</div>
@@ -231,10 +231,10 @@ $(function(){initNavTree('Input_8cpp_source.html','',''); });
 <div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    memset(currentMouseKeyState, 0, <span class="keyword">sizeof</span>(currentMouseKeyState));</div>
 <div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    currentModifierState = DN_KEY_MOD_NONE;</div>
 <div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    previousModifierState = DN_KEY_MOD_NONE;</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    previousMouseLocalPos = Vector2();</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    currentMouseLocalPos = Vector2();</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    mouseFrameDelta = Vector2();</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    mouseScrollDelta = Vector2();</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    previousMouseLocalPos = Vector2{};</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    currentMouseLocalPos = Vector2{};</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    mouseFrameDelta = Vector2{};</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    mouseScrollDelta = Vector2{};</div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    mouseDeltaX = 0.0f;</div>
 <div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    mouseDeltaY = 0.0f;</div>
 <div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>}</div>
@@ -315,7 +315,7 @@ $(function(){initNavTree('Input_8cpp_source.html','',''); });
 <div class="line"><a id="l00199" name="l00199"></a><span class="lineno"><a class="line" href="namespaceduin_1_1Input.html#aeb963df8c4f10113595ced1a83b6b977">  199</a></span><a class="code hl_struct" href="structduin_1_1Vector2.html">Vector2</a> <a class="code hl_function" href="namespaceduin_1_1Input.html#aeb963df8c4f10113595ced1a83b6b977">GetInputVector</a>(DN_Scancode up, DN_Scancode down, DN_Scancode left, DN_Scancode right)</div>
 <div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>{</div>
 <div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="keywordflow">return</span> Vector2NormalizeF(</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        <a class="code hl_struct" href="structduin_1_1Vector2.html">Vector2</a>((<span class="keywordtype">float</span>)(<a class="code hl_function" href="namespaceduin_1_1Input.html#ae5ec92361e46c8e525dfb518a8dffe20">IsKeyDown</a>(left) - <a class="code hl_function" href="namespaceduin_1_1Input.html#ae5ec92361e46c8e525dfb518a8dffe20">IsKeyDown</a>(right)), (<span class="keywordtype">float</span>)(<a class="code hl_function" href="namespaceduin_1_1Input.html#ae5ec92361e46c8e525dfb518a8dffe20">IsKeyDown</a>(down) - <a class="code hl_function" href="namespaceduin_1_1Input.html#ae5ec92361e46c8e525dfb518a8dffe20">IsKeyDown</a>(up))));</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        <a class="code hl_struct" href="structduin_1_1Vector2.html">Vector2</a>{(float)(<a class="code hl_function" href="namespaceduin_1_1Input.html#ae5ec92361e46c8e525dfb518a8dffe20">IsKeyDown</a>(left) - <a class="code hl_function" href="namespaceduin_1_1Input.html#ae5ec92361e46c8e525dfb518a8dffe20">IsKeyDown</a>(right)), (float)(<a class="code hl_function" href="namespaceduin_1_1Input.html#ae5ec92361e46c8e525dfb518a8dffe20">IsKeyDown</a>(down) - <a class="code hl_function" href="namespaceduin_1_1Input.html#ae5ec92361e46c8e525dfb518a8dffe20">IsKeyDown</a>(up))});</div>
 <div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>}</div>
 </div>
 <div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span> </div>
@@ -390,7 +390,7 @@ $(function(){initNavTree('Input_8cpp_source.html','',''); });
 <div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    {</div>
 <div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        <span class="keywordtype">float</span> x = e.motion.x;</div>
 <div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>        <span class="keywordtype">float</span> y = e.motion.y;</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        currentMouseLocalPos = <a class="code hl_struct" href="structduin_1_1Vector2.html">Vector2</a>(x, y);</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        currentMouseLocalPos = <a class="code hl_struct" href="structduin_1_1Vector2.html">Vector2</a>{x, y};</div>
 <div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span> </div>
 <div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>        mouseDeltaX += e.motion.xrel;</div>
 <div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>        mouseDeltaY += e.motion.yrel;</div>
@@ -422,7 +422,7 @@ $(function(){initNavTree('Input_8cpp_source.html','',''); });
 <div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span> </div>
 <div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span><span class="keywordtype">void</span> UpdateMouseFrameDelta()</div>
 <div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>{</div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    mouseFrameDelta = <a class="code hl_struct" href="structduin_1_1Vector2.html">Vector2</a>(mouseDeltaX, mouseDeltaY);</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    mouseFrameDelta = <a class="code hl_struct" href="structduin_1_1Vector2.html">Vector2</a>{mouseDeltaX, mouseDeltaY};</div>
 <div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>}</div>
 <div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span> </div>
 <div class="foldopen" id="foldopen00310" data-start="{" data-end="}">
@@ -466,7 +466,7 @@ $(function(){initNavTree('Input_8cpp_source.html','',''); });
 <div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>    <span class="keywordtype">float</span> x = 0, y = 0;</div>
 <div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    ::SDL_GetGlobalMouseState(&amp;x, &amp;y);</div>
 <div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span> </div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    <span class="keywordflow">return</span> <a class="code hl_struct" href="structduin_1_1Vector2.html">Vector2</a>(x, y);</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    <span class="keywordflow">return</span> <a class="code hl_struct" href="structduin_1_1Vector2.html">Vector2</a>{x, y};</div>
 <div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>}</div>
 </div>
 <div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span> </div>

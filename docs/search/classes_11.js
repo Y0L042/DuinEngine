@@ -21,7 +21,5 @@ var searchData=
   ['rhivertexbufferhandle_18',['RHIVertexBufferHandle',['../structduin_1_1RHIVertexBufferHandle.html',1,'duin']]],
   ['rhivertexlayout_19',['RHIVertexLayout',['../structduin_1_1RHIVertexLayout.html',1,'duin']]],
   ['rotation2d_20',['Rotation2D',['../structduin_1_1ECSComponent_1_1Rotation2D.html',1,'duin::ECSComponent']]],
-  ['rotation2dimpl_21',['Rotation2DImpl',['../structduin_1_1ECSComponent_1_1Rotation2D_1_1Rotation2DImpl.html',1,'duin::ECSComponent::Rotation2D']]],
-  ['rotation3d_22',['Rotation3D',['../structduin_1_1ECSComponent_1_1Rotation3D.html',1,'duin::ECSComponent']]],
-  ['rotation3dimpl_23',['Rotation3DImpl',['../structduin_1_1ECSComponent_1_1Rotation3D_1_1Rotation3DImpl.html',1,'duin::ECSComponent::Rotation3D']]]
+  ['rotation3d_21',['Rotation3D',['../structduin_1_1ECSComponent_1_1Rotation3D.html',1,'duin::ECSComponent']]]
 ];

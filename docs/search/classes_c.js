@@ -2,8 +2,8 @@ var searchData=
 [
   ['matrix_0',['Matrix',['../structduin_1_1Matrix.html',1,'duin']]],
   ['matrix_5ft_1',['matrix_t',['../structIMGUIZMO__NAMESPACE_1_1matrix__t.html',1,'IMGUIZMO_NAMESPACE']]],
-  ['matriximpl_2',['MatrixImpl',['../structduin_1_1Matrix_1_1MatrixImpl.html',1,'duin::Matrix']]],
-  ['matrixstack_3',['MatrixStack',['../structDebugDrawEncoderImpl_1_1MatrixStack.html',1,'DebugDrawEncoderImpl']]],
+  ['matrixstack_2',['MatrixStack',['../structDebugDrawEncoderImpl_1_1MatrixStack.html',1,'DebugDrawEncoderImpl']]],
+  ['memberrange_3',['MemberRange',['../structduin_1_1MemberRange.html',1,'duin']]],
   ['mesh_4',['Mesh',['../structMesh.html',1,'']]],
   ['meshdata_5',['MeshData',['../structduin_1_1MeshData.html',1,'duin']]],
   ['meshstate_6',['MeshState',['../structMeshState.html',1,'']]],

@@ -148,7 +148,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a5f917eb1c0161a4ad084e3427cbbf7e1" id="r_a5f917eb1c0161a4ad084e3427cbbf7e1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f917eb1c0161a4ad084e3427cbbf7e1">DebugDrawBodies</a> ()</td></tr>
 <tr class="memitem:af6544e2a6823422c81a3d97ef1fda312" id="r_af6544e2a6823422c81a3d97ef1fda312"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6544e2a6823422c81a3d97ef1fda312">CreatePlane</a> (const <a class="el" href="structduin_1_1Vector3.html">Vector3</a> &amp;normal, const float height)</td></tr>
 <tr class="memitem:a54357c5c62aa3f27a5ef4f27e90101bc" id="r_a54357c5c62aa3f27a5ef4f27e90101bc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54357c5c62aa3f27a5ef4f27e90101bc">CreateBox</a> (const <a class="el" href="structduin_1_1Vector3.html">Vector3</a> &amp;position, const <a class="el" href="structduin_1_1Vector3.html">Vector3</a> &amp;size)</td></tr>
-<tr class="memitem:aa6e4b40bf31406c5f85bc553a3b63477" id="r_aa6e4b40bf31406c5f85bc553a3b63477"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6e4b40bf31406c5f85bc553a3b63477">CreateStaticBody</a> (CollisionShape &amp;shape, const <a class="el" href="structduin_1_1Vector3.html">Vector3</a> &amp;position, const <a class="el" href="structduin_1_1Vector3.html">Vector3</a> &amp;scale=<a class="el" href="structduin_1_1Vector3.html">Vector3</a>(1.0f, 1.0f, 1.0f), const Quaternion &amp;rotation=Quaternion())</td></tr>
+<tr class="memitem:a3f67936bd65932e6bc793bd380bece59" id="r_a3f67936bd65932e6bc793bd380bece59"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f67936bd65932e6bc793bd380bece59">CreateStaticBody</a> (CollisionShape &amp;shape, const <a class="el" href="structduin_1_1Vector3.html">Vector3</a> &amp;position, const <a class="el" href="structduin_1_1Vector3.html">Vector3</a> &amp;scale=<a class="el" href="structduin_1_1Vector3.html">Vector3</a>{1.0f, 1.0f, 1.0f}, const Quaternion &amp;rotation=Quaternion{})</td></tr>
 <tr class="memitem:a0539ef81e30be42293ca094122ae4903" id="r_a0539ef81e30be42293ca094122ae4903"><td class="memItemLeft" align="right" valign="top"><a id="a0539ef81e30be42293ca094122ae4903" name="a0539ef81e30be42293ca094122ae4903"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>Initialize</b> ()</td></tr>
 <tr class="memdesc:a0539ef81e30be42293ca094122ae4903"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes PhysX foundation, physics, and scene. <br /></td></tr>
@@ -362,8 +362,8 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="aa6e4b40bf31406c5f85bc553a3b63477" name="aa6e4b40bf31406c5f85bc553a3b63477"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa6e4b40bf31406c5f85bc553a3b63477">&#9670;&#160;</a></span>CreateStaticBody()</h2>
+<a id="a3f67936bd65932e6bc793bd380bece59" name="a3f67936bd65932e6bc793bd380bece59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f67936bd65932e6bc793bd380bece59">&#9670;&#160;</a></span>CreateStaticBody()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -381,12 +381,12 @@ Friends</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structduin_1_1Vector3.html">Vector3</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>scale</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structduin_1_1Vector3.html">Vector3</a>(1.0f,&#160;1.0f,&#160;1.0f)</span>, </td>
+          <td class="paramtype">const <a class="el" href="structduin_1_1Vector3.html">Vector3</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>scale</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structduin_1_1Vector3.html">Vector3</a>{1.0f,&#160;1.0f,&#160;1.0f}</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const Quaternion &amp;</td>          <td class="paramname"><span class="paramname"><em>rotation</em></span><span class="paramdefsep"> = </span><span class="paramdefval">Quaternion()</span>&#160;)</td>
+          <td class="paramtype">const Quaternion &amp;</td>          <td class="paramname"><span class="paramname"><em>rotation</em></span><span class="paramdefsep"> = </span><span class="paramdefval">Quaternion{}</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

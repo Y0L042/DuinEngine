@@ -1,6 +1,0 @@
-<map id="duin::ECSComponent::Scale2D::Scale2DImpl" name="duin::ECSComponent::Scale2D::Scale2DImpl">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,260,178,304"/>
-<area shape="rect" id="Node000002" href="$structduin_1_1Vector2.html" title=" " alt="" coords="38,82,145,110"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,124,94,260,89,259,89,126"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="120,73,139,70,155,72,167,81,171,96,165,113,149,122,128,121,108,113,107,108,129,116,148,116,161,110,166,96,162,84,153,77,139,75,123,78"/>
-</map>

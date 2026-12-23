@@ -2,13 +2,16 @@ var classduin_1_1World =
 [
     [ "World", "classduin_1_1World.html#a5671bad8729f782406f211f7d00d3201", null ],
     [ "~World", "classduin_1_1World.html#ac2ea76616131c376b7ab78d3d070c8b7", null ],
-    [ "Component", "classduin_1_1World.html#a026ce4e2f49543aaeded80467ac50ea6", null ],
+    [ "Component", "classduin_1_1World.html#aa0a97b50fe5388ad26822cbb7a1ad0d7", null ],
+    [ "Component", "classduin_1_1World.html#a325f6dbe335fc8c323e6e27ce967d6ff", null ],
     [ "DeleteEntity", "classduin_1_1World.html#a4680c52eb2cace2f4937e471f261f3e6", null ],
     [ "DeleteEntity", "classduin_1_1World.html#ae09fe967922ca19078997066af8c93fc", null ],
     [ "DeleteWith", "classduin_1_1World.html#a233e74dcebf1c77fffac169056ba95ff", null ],
     [ "DeleteWith", "classduin_1_1World.html#ae257698b1a693e83ce3b3040396b0adb", null ],
     [ "DeleteWith", "classduin_1_1World.html#ae55aaaf75442844fb0883c554685f4fe", null ],
     [ "Entity", "classduin_1_1World.html#a537cb917b6599fa16c030220dd7ce74d", null ],
+    [ "FromJson", "classduin_1_1World.html#a3613127c5cd828baae0a33adb172ab66", null ],
+    [ "FromJson", "classduin_1_1World.html#af72daecd67233e497d8e036582694827", null ],
     [ "GetWorldEntity", "classduin_1_1World.html#ab30e43eeb95ec838041700aefd762bba", null ],
     [ "IsAlive", "classduin_1_1World.html#aa0d9964391cedfd38a85466dfabde49a", null ],
     [ "IsValid", "classduin_1_1World.html#a1edc0c919ab3fb24b50c98ec02c9c253", null ],
@@ -22,5 +25,7 @@ var classduin_1_1World =
     [ "RemoveAll", "classduin_1_1World.html#aa4d6f1aca7e06b4197ad3a9ab6330aa6", null ],
     [ "RemoveAll", "classduin_1_1World.html#a02e8e39cdd6d1fe77cc443b526e31772", null ],
     [ "SetVersion", "classduin_1_1World.html#a836de3d15c9a49fde1c665e8a8d555c9", null ],
-    [ "System", "classduin_1_1World.html#a2eb0bd43ab3948318bd76f10d602624d", null ]
+    [ "System", "classduin_1_1World.html#a2eb0bd43ab3948318bd76f10d602624d", null ],
+    [ "ToJson", "classduin_1_1World.html#a3d8d6abb739db3551aa6cc72026f1458", null ],
+    [ "ToJson", "classduin_1_1World.html#aee1ced8e08b7ca7a09a181488a1920f2", null ]
 ];

@@ -159,9 +159,21 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a911c6989e08bc31bfa3e0d57c9184329" id="r_a911c6989e08bc31bfa3e0d57c9184329"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classduin_1_1Entity.html">duin::Entity</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a911c6989e08bc31bfa3e0d57c9184329">GetChildren</a> (bool filterBuiltins=true)</td></tr>
 <tr class="memitem:af61b69e468d6a169ab7d6d5f874f3d53" id="r_af61b69e468d6a169ab7d6d5f874f3d53"><td class="memTemplParams" colspan="2">template&lt;typename Func&gt; </td></tr>
 <tr class="memitem:af61b69e468d6a169ab7d6d5f874f3d53 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af61b69e468d6a169ab7d6d5f874f3d53">Each</a> (Func &amp;&amp;func) const</td></tr>
-<tr class="memitem:a026ce4e2f49543aaeded80467ac50ea6" id="r_a026ce4e2f49543aaeded80467ac50ea6"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:a026ce4e2f49543aaeded80467ac50ea6 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classduin_1_1Entity.html">duin::Entity</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a026ce4e2f49543aaeded80467ac50ea6">Component</a> ()</td></tr>
-<tr class="memdesc:a026ce4e2f49543aaeded80467ac50ea6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a component type with the world.  <br /></td></tr>
+<tr class="memitem:aa0a97b50fe5388ad26822cbb7a1ad0d7" id="r_aa0a97b50fe5388ad26822cbb7a1ad0d7"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:aa0a97b50fe5388ad26822cbb7a1ad0d7 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classduin_1_1Component.html">duin::Component</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0a97b50fe5388ad26822cbb7a1ad0d7">Component</a> ()</td></tr>
+<tr class="memdesc:aa0a97b50fe5388ad26822cbb7a1ad0d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register (or find) a component type with the world.  <br /></td></tr>
+<tr class="memitem:a325f6dbe335fc8c323e6e27ce967d6ff" id="r_a325f6dbe335fc8c323e6e27ce967d6ff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classduin_1_1UntypedComponent.html">duin::UntypedComponent</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a325f6dbe335fc8c323e6e27ce967d6ff">Component</a> (const std::string &amp;name)</td></tr>
+<tr class="memdesc:a325f6dbe335fc8c323e6e27ce967d6ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find or create a runtime (untyped) component by name.  <br /></td></tr>
+<tr class="memitem:a3d8d6abb739db3551aa6cc72026f1458" id="r_a3d8d6abb739db3551aa6cc72026f1458"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d8d6abb739db3551aa6cc72026f1458">ToJson</a> (const <a class="el" href="classduin_1_1Entity.html">duin::Entity</a> &amp;type, const void *value) const</td></tr>
+<tr class="memdesc:a3d8d6abb739db3551aa6cc72026f1458"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize a value of a (reflected) component type to JSON.  <br /></td></tr>
+<tr class="memitem:aee1ced8e08b7ca7a09a181488a1920f2" id="r_aee1ced8e08b7ca7a09a181488a1920f2"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:aee1ced8e08b7ca7a09a181488a1920f2 template"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee1ced8e08b7ca7a09a181488a1920f2">ToJson</a> (const T &amp;value) const</td></tr>
+<tr class="memdesc:aee1ced8e08b7ca7a09a181488a1920f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize a value of component type T to JSON.  <br /></td></tr>
+<tr class="memitem:a3613127c5cd828baae0a33adb172ab66" id="r_a3613127c5cd828baae0a33adb172ab66"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3613127c5cd828baae0a33adb172ab66">FromJson</a> (const <a class="el" href="classduin_1_1Entity.html">duin::Entity</a> &amp;type, void *value, const std::string &amp;json)</td></tr>
+<tr class="memdesc:a3613127c5cd828baae0a33adb172ab66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deserialize JSON into a value of a (reflected) component type. Only members present in the JSON are written.  <br /></td></tr>
+<tr class="memitem:af72daecd67233e497d8e036582694827" id="r_af72daecd67233e497d8e036582694827"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:af72daecd67233e497d8e036582694827 template"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af72daecd67233e497d8e036582694827">FromJson</a> (T &amp;value, const std::string &amp;json)</td></tr>
+<tr class="memdesc:af72daecd67233e497d8e036582694827"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deserialize JSON into a value of component type T.  <br /></td></tr>
 <tr class="memitem:a35a1538da525b239500cf7e4ed559cb3" id="r_a35a1538da525b239500cf7e4ed559cb3"><td class="memTemplParams" colspan="2">template&lt;typename... Comps&gt; </td></tr>
 <tr class="memitem:a35a1538da525b239500cf7e4ed559cb3 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classduin_1_1QueryBuilder.html">duin::QueryBuilder</a>&lt; Comps... &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35a1538da525b239500cf7e4ed559cb3">QueryBuilder</a> () const</td></tr>
 <tr class="memitem:a85e2b160402a07ede786b340c5059027" id="r_a85e2b160402a07ede786b340c5059027"><td class="memTemplParams" colspan="2">template&lt;typename... Comps&gt; </td></tr>
@@ -190,7 +202,7 @@ Friends</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00021">21</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00022">22</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a5671bad8729f782406f211f7d00d3201" name="a5671bad8729f782406f211f7d00d3201"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5671bad8729f782406f211f7d00d3201">&#9670;&#160;</a></span>World() <span class="overload">[1/3]</span></h2>
@@ -273,8 +285,8 @@ Friends</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a026ce4e2f49543aaeded80467ac50ea6" name="a026ce4e2f49543aaeded80467ac50ea6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a026ce4e2f49543aaeded80467ac50ea6">&#9670;&#160;</a></span>Component()</h2>
+<a id="aa0a97b50fe5388ad26822cbb7a1ad0d7" name="aa0a97b50fe5388ad26822cbb7a1ad0d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0a97b50fe5388ad26822cbb7a1ad0d7">&#9670;&#160;</a></span>Component() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -285,7 +297,7 @@ template&lt;typename T&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classduin_1_1Entity.html">duin::Entity</a> duin::World::Component </td>
+          <td class="memname"><a class="el" href="classduin_1_1Component.html">duin::Component</a>&lt; T &gt; duin::World::Component </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -298,15 +310,45 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Register a component type with the world. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
+<p>Register (or find) a component type with the world. </p>
+<p>Mirrors flecs::world::component&lt;T&gt;(). The returned <a class="el" href="classduin_1_1Component.html" title="Typed component: returned by World::Component&lt;T&gt;().">duin::Component&lt;T&gt;</a> is a <a class="el" href="classduin_1_1Entity.html" title="Represents an entity in the ECS world.">duin::Entity</a>, and also exposes the flecs reflection (meta) API: </p><div class="fragment"><div class="line">world.Component&lt;Velocity2D&gt;()</div>
+<div class="line">    .Member&lt;float&gt;(<span class="stringliteral">&quot;x&quot;</span>)</div>
+<div class="line">    .Member&lt;<span class="keywordtype">float</span>&gt;(<span class="stringliteral">&quot;y&quot;</span>);</div>
+</div><!-- fragment --> <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>The component type. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00201">201</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00210">210</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
+
+</div>
+</div>
+<a id="a325f6dbe335fc8c323e6e27ce967d6ff" name="a325f6dbe335fc8c323e6e27ce967d6ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a325f6dbe335fc8c323e6e27ce967d6ff">&#9670;&#160;</a></span>Component() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classduin_1_1UntypedComponent.html">duin::UntypedComponent</a> duin::World::Component </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Find or create a runtime (untyped) component by name. </p>
+<p>Mirrors flecs::world::component(name). Use it for components that have no C++ type (script- or data-defined); describe their layout with Member(). </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>The component name (may be a scoped path, e.g. "game::Health"). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00104">104</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
 
 </div>
 </div>
@@ -335,7 +377,7 @@ template&lt;typename Func&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00107">107</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00108">108</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
 
 </div>
 </div>
@@ -426,7 +468,7 @@ template&lt;typename T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00069">69</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00070">70</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
 
 </div>
 </div>
@@ -514,7 +556,7 @@ template&lt;typename Func&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00191">191</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00192">192</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
 
 </div>
 </div>
@@ -580,7 +622,73 @@ template&lt;typename Func&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00104">104</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00125">125</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a3613127c5cd828baae0a33adb172ab66" name="a3613127c5cd828baae0a33adb172ab66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3613127c5cd828baae0a33adb172ab66">&#9670;&#160;</a></span>FromJson() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool duin::World::FromJson </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classduin_1_1Entity.html">duin::Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>type</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>json</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Deserialize JSON into a value of a (reflected) component type. Only members present in the JSON are written. </p>
+<dl class="section return"><dt>Returns</dt><dd>True on success. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00118">118</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
+
+</div>
+</div>
+<a id="af72daecd67233e497d8e036582694827" name="af72daecd67233e497d8e036582694827"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af72daecd67233e497d8e036582694827">&#9670;&#160;</a></span>FromJson() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool duin::World::FromJson </td>
+          <td>(</td>
+          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>json</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Deserialize JSON into a value of component type T. </p>
+
+<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00257">257</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
 
 </div>
 </div>
@@ -599,7 +707,7 @@ template&lt;typename Func&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00130">130</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00151">151</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
 
 </div>
 </div>
@@ -618,7 +726,7 @@ template&lt;typename Func&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00155">155</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00176">176</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
 
 </div>
 </div>
@@ -637,7 +745,7 @@ template&lt;typename Func&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00160">160</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00181">181</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
 
 </div>
 </div>
@@ -659,7 +767,7 @@ template&lt;typename Func&gt; </div>
 <p>Get the world as an entity. </p>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="classduin_1_1Entity.html" title="Represents an entity in the ECS world.">Entity</a> representing the world itself. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00109">109</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00130">130</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
 
 </div>
 </div>
@@ -688,7 +796,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00242">242</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00290">290</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
 
 </div>
 </div>
@@ -791,7 +899,7 @@ template&lt;typename Func&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00166">166</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00167">167</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
 
 </div>
 </div>
@@ -824,7 +932,7 @@ template&lt;typename Func&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00124">124</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00145">145</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
 
 </div>
 </div>
@@ -937,7 +1045,7 @@ template&lt;typename... Comps&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00215">215</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00263">263</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
 
 </div>
 </div>
@@ -958,7 +1066,7 @@ template&lt;typename... Comps&gt; </div>
 
 <p>Quit and clean up the world. </p>
 
-<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00119">119</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00140">140</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
 
 </div>
 </div>
@@ -979,7 +1087,7 @@ template&lt;typename... Comps&gt; </div>
 
 <p>Release the world resources. </p>
 
-<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00114">114</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00135">135</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
 
 </div>
 </div>
@@ -1016,7 +1124,7 @@ template&lt;typename T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00090">90</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00091">91</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
 
 </div>
 </div>
@@ -1131,7 +1239,7 @@ template&lt;typename... Comps&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00221">221</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00269">269</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
 
 </div>
 </div>
@@ -1157,6 +1265,70 @@ template&lt;typename... Comps&gt; </div>
 
 </div>
 </div>
+<a id="a3d8d6abb739db3551aa6cc72026f1458" name="a3d8d6abb739db3551aa6cc72026f1458"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d8d6abb739db3551aa6cc72026f1458">&#9670;&#160;</a></span>ToJson() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string duin::World::ToJson </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classduin_1_1Entity.html">duin::Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>type</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Serialize a value of a (reflected) component type to JSON. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">type</td><td>The component entity describing the value. </td></tr>
+    <tr><td class="paramname">value</td><td>Pointer to the value. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The JSON, or an empty string on failure. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="World_8cpp_source.html#l00110">110</a> of file <a class="el" href="World_8cpp_source.html">World.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aee1ced8e08b7ca7a09a181488a1920f2" name="aee1ced8e08b7ca7a09a181488a1920f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee1ced8e08b7ca7a09a181488a1920f2">&#9670;&#160;</a></span>ToJson() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string duin::World::ToJson </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Serialize a value of component type T to JSON. </p>
+
+<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00242">242</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
+
+</div>
+</div>
 <a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Friends And Related Symbol Documentation</h2>
 <a id="a614439ccac0344926adc4c0165d64060" name="a614439ccac0344926adc4c0165d64060"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a614439ccac0344926adc4c0165d64060">&#9670;&#160;</a></span>Entity</h2>
@@ -1178,7 +1350,7 @@ template&lt;typename... Comps&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00260">260</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="World_8h_source.html#l00308">308</a> of file <a class="el" href="World_8h_source.html">World.h</a>.</p>
 
 </div>
 </div>

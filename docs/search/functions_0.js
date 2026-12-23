@@ -13,6 +13,8 @@ var searchData=
   ['addstage_10',['AddStage',['../classduin_1_1EcsPipeline.html#ac1760deec6980a9c7bc360e2c826d21d',1,'duin::EcsPipeline']]],
   ['addstages_11',['AddStages',['../classduin_1_1EcsPipeline.html#aad1f35aa234237605b693dce7a4d4684',1,'duin::EcsPipeline']]],
   ['addsystem_12',['AddSystem',['../classduin_1_1EcsPipeline.html#a4f471d6390b9e1c876dc80b4d9aaa2ff',1,'duin::EcsPipeline']]],
-  ['assign_13',['Assign',['../classduin_1_1Entity.html#a61b0fb5d5cc523df91dd00b919eb4219',1,'duin::Entity::Assign(const T &amp;value)'],['../classduin_1_1Entity.html#a6f9bbf386091df246f83072d0ba7c2bb',1,'duin::Entity::Assign(T &amp;&amp;value)']]],
-  ['atlas_14',['Atlas',['../classAtlas.html#a226154ccd3bfd64dcc8c119377e15924',1,'Atlas::Atlas(uint16_t _textureSize, uint16_t _maxRegionsCount=4096)'],['../classAtlas.html#a108e8c56ea6d84501971cac219b522ca',1,'Atlas::Atlas(uint16_t _textureSize, const uint8_t *_textureBuffer, uint16_t _regionCount, const uint8_t *_regionBuffer, uint16_t _maxRegionsCount=4096)']]]
+  ['array_13',['Array',['../classduin_1_1UntypedComponent.html#abb20f39ea2555108cdab52b4222b1756',1,'duin::UntypedComponent']]],
+  ['assign_14',['Assign',['../classduin_1_1Entity.html#a61b0fb5d5cc523df91dd00b919eb4219',1,'duin::Entity::Assign(const T &amp;value)'],['../classduin_1_1Entity.html#a6f9bbf386091df246f83072d0ba7c2bb',1,'duin::Entity::Assign(T &amp;&amp;value)']]],
+  ['astype_15',['AsType',['../classduin_1_1Opaque.html#ad086a401ad0c2f304d89561e725e6c64',1,'duin::Opaque']]],
+  ['atlas_16',['Atlas',['../classAtlas.html#a226154ccd3bfd64dcc8c119377e15924',1,'Atlas::Atlas(uint16_t _textureSize, uint16_t _maxRegionsCount=4096)'],['../classAtlas.html#a108e8c56ea6d84501971cac219b522ca',1,'Atlas::Atlas(uint16_t _textureSize, const uint8_t *_textureBuffer, uint16_t _regionCount, const uint8_t *_regionBuffer, uint16_t _maxRegionsCount=4096)']]]
 ];

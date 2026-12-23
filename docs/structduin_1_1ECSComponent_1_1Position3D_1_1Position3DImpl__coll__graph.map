@@ -1,6 +1,0 @@
-<map id="duin::ECSComponent::Position3D::Position3DImpl" name="duin::ECSComponent::Position3D::Position3DImpl">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,327,212,371"/>
-<area shape="rect" id="Node000002" href="$structduin_1_1Vector3.html" title=" " alt="" coords="55,116,162,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,158,111,327,106,326,106,160"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="131,104,151,97,170,99,183,110,188,130,181,152,164,162,141,160,121,146,120,141,143,154,163,156,177,148,183,129,179,113,168,104,152,102,134,108"/>
-</map>

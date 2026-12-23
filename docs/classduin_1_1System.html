@@ -351,6 +351,16 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a234751dd79e5f68f6cab1e8316d41119 inherit pub_methods_classduin_1_1Entity" id="r_a234751dd79e5f68f6cab1e8316d41119"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a234751dd79e5f68f6cab1e8316d41119 inherit pub_methods_classduin_1_1Entity template"><td class="memItemLeft" align="right" valign="top">T &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classduin_1_1Entity.html#a234751dd79e5f68f6cab1e8316d41119">Ensure</a> (T value)</td></tr>
 <tr class="memdesc:a234751dd79e5f68f6cab1e8316d41119 inherit pub_methods_classduin_1_1Entity"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ensure a component exists, creating if needed.  <br /></td></tr>
+<tr class="memitem:a6d91401217a365dac639fd3b2f2f59e3 inherit pub_methods_classduin_1_1Entity" id="r_a6d91401217a365dac639fd3b2f2f59e3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classduin_1_1Entity.html#ab19c54f29d625b54c8f5f398b07eda54">Entity</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classduin_1_1Entity.html#a6d91401217a365dac639fd3b2f2f59e3">SetJson</a> (const <a class="el" href="classduin_1_1Entity.html#ab19c54f29d625b54c8f5f398b07eda54">Entity</a> &amp;component, const std::string &amp;json)</td></tr>
+<tr class="memdesc:a6d91401217a365dac639fd3b2f2f59e3 inherit pub_methods_classduin_1_1Entity"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set a component from JSON (adds it if missing).  <br /></td></tr>
+<tr class="memitem:a236574c9f84bee567395918b40ba2513 inherit pub_methods_classduin_1_1Entity" id="r_a236574c9f84bee567395918b40ba2513"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a236574c9f84bee567395918b40ba2513 inherit pub_methods_classduin_1_1Entity template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classduin_1_1Entity.html#ab19c54f29d625b54c8f5f398b07eda54">Entity</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classduin_1_1Entity.html#a236574c9f84bee567395918b40ba2513">SetJson</a> (const std::string &amp;json)</td></tr>
+<tr class="memdesc:a236574c9f84bee567395918b40ba2513 inherit pub_methods_classduin_1_1Entity"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set component T from JSON (adds it if missing).  <br /></td></tr>
+<tr class="memitem:aad4b2705c9716cf53e12f867af74d36e inherit pub_methods_classduin_1_1Entity" id="r_aad4b2705c9716cf53e12f867af74d36e"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classduin_1_1Entity.html#aad4b2705c9716cf53e12f867af74d36e">GetJson</a> (const <a class="el" href="classduin_1_1Entity.html#ab19c54f29d625b54c8f5f398b07eda54">Entity</a> &amp;component) const</td></tr>
+<tr class="memdesc:aad4b2705c9716cf53e12f867af74d36e inherit pub_methods_classduin_1_1Entity"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize one component of this entity to JSON using flecs.  <br /></td></tr>
+<tr class="memitem:a2b9ed7df825a9f631c8bd9d46b424597 inherit pub_methods_classduin_1_1Entity" id="r_a2b9ed7df825a9f631c8bd9d46b424597"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a2b9ed7df825a9f631c8bd9d46b424597 inherit pub_methods_classduin_1_1Entity template"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classduin_1_1Entity.html#a2b9ed7df825a9f631c8bd9d46b424597">GetJson</a> () const</td></tr>
+<tr class="memdesc:a2b9ed7df825a9f631c8bd9d46b424597 inherit pub_methods_classduin_1_1Entity"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize component T of this entity to JSON using flecs (empty if absent).  <br /></td></tr>
 <tr class="memitem:abaaa98b371b87a6500ea11b641096b54 inherit pub_methods_classduin_1_1Entity" id="r_abaaa98b371b87a6500ea11b641096b54"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="classduin_1_1Entity.html#a4e4b41854325ef5a7adaab1b6060eb47">First</a>, typename <a class="el" href="classduin_1_1Entity.html#a60f08518d58237c7b525711eb3aa94e3">Second</a>&gt; </td></tr>
 <tr class="memitem:abaaa98b371b87a6500ea11b641096b54 inherit pub_methods_classduin_1_1Entity template"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classduin_1_1Entity.html#abaaa98b371b87a6500ea11b641096b54">HasPair</a> () const</td></tr>
 <tr class="memdesc:abaaa98b371b87a6500ea11b641096b54 inherit pub_methods_classduin_1_1Entity"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the entity has a pair of components.  <br /></td></tr>
@@ -612,7 +622,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Default constructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="Entity_8cpp_source.html#l00231">231</a> of file <a class="el" href="Entity_8cpp_source.html">Entity.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Entity_8cpp_source.html#l00232">232</a> of file <a class="el" href="Entity_8cpp_source.html">Entity.cpp</a>.</p>
 
 </div>
 </div>
@@ -639,7 +649,7 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Entity_8cpp_source.html#l00244">244</a> of file <a class="el" href="Entity_8cpp_source.html">Entity.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Entity_8cpp_source.html#l00245">245</a> of file <a class="el" href="Entity_8cpp_source.html">Entity.cpp</a>.</p>
 
 </div>
 </div>
@@ -666,7 +676,7 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Entity_8cpp_source.html#l00253">253</a> of file <a class="el" href="Entity_8cpp_source.html">Entity.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Entity_8cpp_source.html#l00254">254</a> of file <a class="el" href="Entity_8cpp_source.html">Entity.cpp</a>.</p>
 
 </div>
 </div>
@@ -698,7 +708,7 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Entity_8cpp_source.html#l00238">238</a> of file <a class="el" href="Entity_8cpp_source.html">Entity.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Entity_8cpp_source.html#l00239">239</a> of file <a class="el" href="Entity_8cpp_source.html">Entity.cpp</a>.</p>
 
 </div>
 </div>
@@ -733,7 +743,7 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Entity_8cpp_source.html#l00272">272</a> of file <a class="el" href="Entity_8cpp_source.html">Entity.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Entity_8cpp_source.html#l00273">273</a> of file <a class="el" href="Entity_8cpp_source.html">Entity.cpp</a>.</p>
 
 </div>
 </div>

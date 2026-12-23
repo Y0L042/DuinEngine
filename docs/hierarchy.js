@@ -48,6 +48,7 @@ var hierarchy =
     [ "duin::Color", "structduin_1_1Color.html", null ],
     [ "duin::ComponentData", "structduin_1_1ComponentData.html", null ],
     [ "duin::ComponentInspector", "classduin_1_1ComponentInspector.html", null ],
+    [ "duin::ComponentMember", "structduin_1_1ComponentMember.html", null ],
     [ "duin::ComponentSerializer", "classduin_1_1ComponentSerializer.html", null ],
     [ "duin::ConfigValue", "classduin_1_1ConfigValue.html", null ],
     [ "ConstDataIterator", "classConstDataIterator.html", null ],
@@ -110,7 +111,10 @@ var hierarchy =
       [ "duin::GameObjectImpl", "classduin_1_1GameObjectImpl.html", null ]
     ] ],
     [ "duin::Entity", "classduin_1_1Entity.html", [
-      [ "duin::System", "classduin_1_1System.html", null ]
+      [ "duin::System", "classduin_1_1System.html", null ],
+      [ "duin::UntypedComponent", "classduin_1_1UntypedComponent.html", [
+        [ "duin::Component< T >", "classduin_1_1Component.html", null ]
+      ] ]
     ] ],
     [ "duin::EntityData", "structduin_1_1EntityData.html", null ],
     [ "das::Enumeration", null, [
@@ -133,7 +137,9 @@ var hierarchy =
     [ "duin::ExternalSceneDependency", "classduin_1_1ExternalSceneDependency.html", null ],
     [ "std::false_type", null, [
       [ "duin::Entity::IsSingleEntityArg< T >", "structduin_1_1Entity_1_1IsSingleEntityArg_3_01T_01_4.html", null ],
-      [ "duin::Entity::IsSingleEntityArg< Args >", "structduin_1_1Entity_1_1IsSingleEntityArg.html", null ]
+      [ "duin::detail::IsRflSkip< rfl::internal::Skip< T, S, D > >", "structduin_1_1detail_1_1IsRflSkip_3_01rfl_1_1internal_1_1Skip_3_01T_00_01S_00_01D_01_4_01_4.html", null ],
+      [ "duin::Entity::IsSingleEntityArg< Args >", "structduin_1_1Entity_1_1IsSingleEntityArg.html", null ],
+      [ "duin::detail::IsRflSkip< T >", "structduin_1_1detail_1_1IsRflSkip.html", null ]
     ] ],
     [ "duin::FileExtension", "structduin_1_1FileExtension.html", null ],
     [ "duin::FileUtils", "classduin_1_1FileUtils.html", null ],
@@ -343,8 +349,8 @@ var hierarchy =
     ] ],
     [ "duin::Matrix", "structduin_1_1Matrix.html", null ],
     [ "IMGUIZMO_NAMESPACE::matrix_t", "structIMGUIZMO__NAMESPACE_1_1matrix__t.html", null ],
-    [ "duin::Matrix::MatrixImpl", "structduin_1_1Matrix_1_1MatrixImpl.html", null ],
     [ "DebugDrawEncoderImpl::MatrixStack", "structDebugDrawEncoderImpl_1_1MatrixStack.html", null ],
+    [ "duin::MemberRange", "structduin_1_1MemberRange.html", null ],
     [ "Mesh", "structMesh.html", null ],
     [ "duin::MeshData", "structduin_1_1MeshData.html", null ],
     [ "MeshState", "structMeshState.html", null ],
@@ -383,6 +389,7 @@ var hierarchy =
     [ "JPH::ObjectVsBroadPhaseLayerFilter", null, [
       [ "duin::ObjectVsBroadPhaseLayerFilterImpl", "classduin_1_1ObjectVsBroadPhaseLayerFilterImpl.html", null ]
     ] ],
+    [ "duin::Opaque&lt; T, Elem &gt;", "classduin_1_1Opaque.html", null ],
     [ "GraphEditor::Options", "structGraphEditor_1_1Options.html", null ],
     [ "Pack2D", "structPack2D.html", null ],
     [ "PackCube", "structPackCube.html", null ],
@@ -403,9 +410,7 @@ var hierarchy =
     [ "duin::ECSComponent::PhysicsStaticCubeComponent", "structduin_1_1ECSComponent_1_1PhysicsStaticCubeComponent.html", null ],
     [ "pool_t", "structpool__t.html", null ],
     [ "duin::ECSComponent::Position2D", "structduin_1_1ECSComponent_1_1Position2D.html", null ],
-    [ "duin::ECSComponent::Position2D::Position2DImpl", "structduin_1_1ECSComponent_1_1Position2D_1_1Position2DImpl.html", null ],
     [ "duin::ECSComponent::Position3D", "structduin_1_1ECSComponent_1_1Position3D.html", null ],
-    [ "duin::ECSComponent::Position3D::Position3DImpl", "structduin_1_1ECSComponent_1_1Position3D_1_1Position3DImpl.html", null ],
     [ "duin::PrefabRegistry", "classduin_1_1PrefabRegistry.html", null ],
     [ "Primitive", "structPrimitive.html", null ],
     [ "duin::Process", "structduin_1_1Process.html", null ],
@@ -465,14 +470,10 @@ var hierarchy =
     [ "duin::RHIVertexBufferHandle", "structduin_1_1RHIVertexBufferHandle.html", null ],
     [ "duin::RHIVertexLayout", "structduin_1_1RHIVertexLayout.html", null ],
     [ "duin::ECSComponent::Rotation2D", "structduin_1_1ECSComponent_1_1Rotation2D.html", null ],
-    [ "duin::ECSComponent::Rotation2D::Rotation2DImpl", "structduin_1_1ECSComponent_1_1Rotation2D_1_1Rotation2DImpl.html", null ],
     [ "duin::ECSComponent::Rotation3D", "structduin_1_1ECSComponent_1_1Rotation3D.html", null ],
-    [ "duin::ECSComponent::Rotation3D::Rotation3DImpl", "structduin_1_1ECSComponent_1_1Rotation3D_1_1Rotation3DImpl.html", null ],
     [ "SampleData", "structSampleData.html", null ],
     [ "duin::ECSComponent::Scale2D", "structduin_1_1ECSComponent_1_1Scale2D.html", null ],
-    [ "duin::ECSComponent::Scale2D::Scale2DImpl", "structduin_1_1ECSComponent_1_1Scale2D_1_1Scale2DImpl.html", null ],
     [ "duin::ECSComponent::Scale3D", "structduin_1_1ECSComponent_1_1Scale3D.html", null ],
-    [ "duin::ECSComponent::Scale3D::Scale3DImpl", "structduin_1_1ECSComponent_1_1Scale3D_1_1Scale3DImpl.html", null ],
     [ "scanner_state_t", "structscanner__state__t.html", null ],
     [ "scanner_t", "structscanner__t.html", null ],
     [ "duin::Scene", "structduin_1_1Scene.html", null ],
@@ -535,19 +536,16 @@ var hierarchy =
     [ "duin::ECSComponent::Transform2D", "structduin_1_1ECSComponent_1_1Transform2D.html", null ],
     [ "duin::ECSComponent::Transform3D", "structduin_1_1ECSComponent_1_1Transform3D.html", null ],
     [ "duin::Transform3D", "structduin_1_1Transform3D.html", null ],
-    [ "duin::ECSComponent::Transform3D::Transform3DImpl", "structduin_1_1ECSComponent_1_1Transform3D_1_1Transform3DImpl.html", null ],
+    [ "std::true_type", null, [
+      [ "duin::detail::IsRflSkip< rfl::internal::Skip< T, S, D > >", "structduin_1_1detail_1_1IsRflSkip_3_01rfl_1_1internal_1_1Skip_3_01T_00_01S_00_01D_01_4_01_4.html", null ]
+    ] ],
     [ "duin::UUID", "classduin_1_1UUID.html", null ],
     [ "IMGUIZMO_NAMESPACE::vec_t", "structIMGUIZMO__NAMESPACE_1_1vec__t.html", null ],
     [ "duin::Vector2", "structduin_1_1Vector2.html", null ],
-    [ "duin::Vector2::Vector2Impl", "structduin_1_1Vector2_1_1Vector2Impl.html", null ],
     [ "duin::Vector3", "structduin_1_1Vector3.html", null ],
-    [ "duin::Vector3::Vector3Impl", "structduin_1_1Vector3_1_1Vector3Impl.html", null ],
     [ "duin::Vector4", "structduin_1_1Vector4.html", null ],
-    [ "duin::Vector4::Vector4Impl", "structduin_1_1Vector4_1_1Vector4Impl.html", null ],
     [ "duin::ECSComponent::Velocity2D", "structduin_1_1ECSComponent_1_1Velocity2D.html", null ],
-    [ "duin::ECSComponent::Velocity2D::Velocity2DImpl", "structduin_1_1ECSComponent_1_1Velocity2D_1_1Velocity2DImpl.html", null ],
     [ "duin::ECSComponent::Velocity3D", "structduin_1_1ECSComponent_1_1Velocity3D.html", null ],
-    [ "duin::ECSComponent::Velocity3D::Velocity3DImpl", "structduin_1_1ECSComponent_1_1Velocity3D_1_1Velocity3DImpl.html", null ],
     [ "duin::Vertex", "structduin_1_1Vertex.html", [
       [ "duin::PosColorVertex", "structduin_1_1PosColorVertex.html", null ]
     ] ],

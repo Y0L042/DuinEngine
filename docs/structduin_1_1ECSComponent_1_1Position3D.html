@@ -121,49 +121,22 @@ Collaboration diagram for duin::ECSComponent::Position3D:</div>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-Classes</h2></td></tr>
-<tr class="memitem:Position3DImpl" id="r_Position3DImpl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structduin_1_1ECSComponent_1_1Position3D_1_1Position3DImpl.html">Position3DImpl</a></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
-Public Types</h2></td></tr>
-<tr class="memitem:a8cb0693ae95999a0454b3907ebd368b1" id="r_a8cb0693ae95999a0454b3907ebd368b1"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8cb0693ae95999a0454b3907ebd368b1">ReflectionType</a> = <a class="el" href="structduin_1_1ECSComponent_1_1Position3D_1_1Position3DImpl.html">Position3DImpl</a></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
-Public Member Functions</h2></td></tr>
-<tr class="memitem:a96d308e985d58e9ec70f32099154475e" id="r_a96d308e985d58e9ec70f32099154475e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96d308e985d58e9ec70f32099154475e">Position3D</a> (<a class="el" href="structduin_1_1Vector3.html">Vector3</a> value)</td></tr>
-<tr class="memitem:af31a028013eb17ee3c6b329cc06e750d" id="r_af31a028013eb17ee3c6b329cc06e750d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af31a028013eb17ee3c6b329cc06e750d">Position3D</a> (float x, float y, float z)</td></tr>
-<tr class="memitem:ac3e8714f1043f304229edb384555e7de" id="r_ac3e8714f1043f304229edb384555e7de"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3e8714f1043f304229edb384555e7de">Position3D</a> (const ReflectionType &amp;impl)</td></tr>
-<tr class="memitem:a71379d5d6ef3df34ff4b409537974f25" id="r_a71379d5d6ef3df34ff4b409537974f25"><td class="memItemLeft" align="right" valign="top">ReflectionType&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a71379d5d6ef3df34ff4b409537974f25">reflection</a> () const</td></tr>
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:acda918d15cc77d773ec0f36dde985d7f" id="r_acda918d15cc77d773ec0f36dde985d7f"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structduin_1_1ECSComponent_1_1Position3D.html">Position3D</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acda918d15cc77d773ec0f36dde985d7f">FromVector3</a> (<a class="el" href="structduin_1_1Vector3.html">Vector3</a> vec)</td></tr>
+<tr class="memitem:afa6e3d5f1ad21d22dd6cbbfb81c8b21d" id="r_afa6e3d5f1ad21d22dd6cbbfb81c8b21d"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structduin_1_1ECSComponent_1_1Position3D.html">Position3D</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa6e3d5f1ad21d22dd6cbbfb81c8b21d">FromFloats</a> (float x, float y, float z)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a4a0f61a4b9d31f40504834fcff74fcca" id="r_a4a0f61a4b9d31f40504834fcff74fcca"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structduin_1_1Vector3.html">Vector3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a0f61a4b9d31f40504834fcff74fcca">value</a></td></tr>
+<tr class="memitem:a4a0f61a4b9d31f40504834fcff74fcca" id="r_a4a0f61a4b9d31f40504834fcff74fcca"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structduin_1_1Vector3.html">Vector3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a0f61a4b9d31f40504834fcff74fcca">value</a> = Vector3Zero()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>3D position component. </p>
 
-<p class="definition">Definition at line <a class="el" href="ECSComponents_8h_source.html#l00171">171</a> of file <a class="el" href="ECSComponents_8h_source.html">ECSComponents.h</a>.</p>
-</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
-<a id="a8cb0693ae95999a0454b3907ebd368b1" name="a8cb0693ae95999a0454b3907ebd368b1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8cb0693ae95999a0454b3907ebd368b1">&#9670;&#160;</a></span>ReflectionType</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">using duin::ECSComponent::Position3D::ReflectionType = <a class="el" href="structduin_1_1ECSComponent_1_1Position3D_1_1Position3DImpl.html">Position3DImpl</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="ECSComponents_8h_source.html#l00191">191</a> of file <a class="el" href="ECSComponents_8h_source.html">ECSComponents.h</a>.</p>
-
-</div>
-</div>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a8fa2f53d21bb77ea69fb1582508856eb" name="a8fa2f53d21bb77ea69fb1582508856eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8fa2f53d21bb77ea69fb1582508856eb">&#9670;&#160;</a></span>Position3D() <span class="overload">[1/4]</span></h2>
+<p class="definition">Definition at line <a class="el" href="ECSComponents_8h_source.html#l00111">111</a> of file <a class="el" href="ECSComponents_8h_source.html">ECSComponents.h</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="afa6e3d5f1ad21d22dd6cbbfb81c8b21d" name="afa6e3d5f1ad21d22dd6cbbfb81c8b21d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa6e3d5f1ad21d22dd6cbbfb81c8b21d">&#9670;&#160;</a></span>FromFloats()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -172,61 +145,7 @@ Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">duin::ECSComponent::Position3D::Position3D </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="ECSComponents_8h_source.html#l00175">175</a> of file <a class="el" href="ECSComponents_8h_source.html">ECSComponents.h</a>.</p>
-
-</div>
-</div>
-<a id="a96d308e985d58e9ec70f32099154475e" name="a96d308e985d58e9ec70f32099154475e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a96d308e985d58e9ec70f32099154475e">&#9670;&#160;</a></span>Position3D() <span class="overload">[2/4]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">duin::ECSComponent::Position3D::Position3D </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structduin_1_1Vector3.html">Vector3</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="ECSComponents_8h_source.html#l00179">179</a> of file <a class="el" href="ECSComponents_8h_source.html">ECSComponents.h</a>.</p>
-
-</div>
-</div>
-<a id="af31a028013eb17ee3c6b329cc06e750d" name="af31a028013eb17ee3c6b329cc06e750d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af31a028013eb17ee3c6b329cc06e750d">&#9670;&#160;</a></span>Position3D() <span class="overload">[3/4]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">duin::ECSComponent::Position3D::Position3D </td>
+          <td class="memname"><a class="el" href="structduin_1_1ECSComponent_1_1Position3D.html">Position3D</a> duin::ECSComponent::Position3D::FromFloats </td>
           <td>(</td>
           <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
         </tr>
@@ -243,17 +162,17 @@ Public Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ECSComponents_8h_source.html#l00183">183</a> of file <a class="el" href="ECSComponents_8h_source.html">ECSComponents.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ECSComponents_8h_source.html#l00120">120</a> of file <a class="el" href="ECSComponents_8h_source.html">ECSComponents.h</a>.</p>
 
 </div>
 </div>
-<a id="ac3e8714f1043f304229edb384555e7de" name="ac3e8714f1043f304229edb384555e7de"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac3e8714f1043f304229edb384555e7de">&#9670;&#160;</a></span>Position3D() <span class="overload">[4/4]</span></h2>
+<a id="acda918d15cc77d773ec0f36dde985d7f" name="acda918d15cc77d773ec0f36dde985d7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acda918d15cc77d773ec0f36dde985d7f">&#9670;&#160;</a></span>FromVector3()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -262,48 +181,20 @@ Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">duin::ECSComponent::Position3D::Position3D </td>
+          <td class="memname"><a class="el" href="structduin_1_1ECSComponent_1_1Position3D.html">Position3D</a> duin::ECSComponent::Position3D::FromVector3 </td>
           <td>(</td>
-          <td class="paramtype">const ReflectionType &amp;</td>          <td class="paramname"><span class="paramname"><em>impl</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="structduin_1_1Vector3.html">Vector3</a></td>          <td class="paramname"><span class="paramname"><em>vec</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ECSComponents_8h_source.html#l00192">192</a> of file <a class="el" href="ECSComponents_8h_source.html">ECSComponents.h</a>.</p>
-
-</div>
-</div>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a71379d5d6ef3df34ff4b409537974f25" name="a71379d5d6ef3df34ff4b409537974f25"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a71379d5d6ef3df34ff4b409537974f25">&#9670;&#160;</a></span>reflection()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">ReflectionType duin::ECSComponent::Position3D::reflection </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="ECSComponents_8h_source.html#l00195">195</a> of file <a class="el" href="ECSComponents_8h_source.html">ECSComponents.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ECSComponents_8h_source.html#l00115">115</a> of file <a class="el" href="ECSComponents_8h_source.html">ECSComponents.h</a>.</p>
 
 </div>
 </div>
@@ -315,12 +206,12 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structduin_1_1Vector3.html">Vector3</a> duin::ECSComponent::Position3D::value</td>
+          <td class="memname"><a class="el" href="structduin_1_1Vector3.html">Vector3</a> duin::ECSComponent::Position3D::value = Vector3Zero()</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ECSComponents_8h_source.html#l00173">173</a> of file <a class="el" href="ECSComponents_8h_source.html">ECSComponents.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ECSComponents_8h_source.html#l00113">113</a> of file <a class="el" href="ECSComponents_8h_source.html">ECSComponents.h</a>.</p>
 
 </div>
 </div>
