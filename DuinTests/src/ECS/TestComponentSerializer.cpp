@@ -127,7 +127,7 @@ TEST_SUITE("ComponentSerializer - Registration")
         CHECK(s1.IsRegistered("CSPlain"));
         CHECK_FALSE(s2.IsRegistered("CSPlain"));
         CHECK(s2.GetAllComponents().empty());
-        CHECK(s2.Serialize("CSPlain", nullptr) == "{}");
+        CHECK_FALSE(s2.Serialize("CSPlain", nullptr).has_value());
     }
 
     TEST_CASE("Registering twice is harmless")
@@ -141,7 +141,7 @@ TEST_SUITE("ComponentSerializer - Registration")
         CHECK(std::count(all.begin(), all.end(), "CSPlain") == 1);
 
         duin::Entity e = w.Entity("E");
-        s.Deserialize(e, "CSPlain", nullptr, R"({"type":"CSPlain","a":1,"b":2.0,"c":"x"})");
+        CHECK(s.Deserialize(e, "CSPlain", R"({"type":"CSPlain","a":1,"b":2.0,"c":"x"})"));
         REQUIRE(e.Has<CSPlain>());
         CHECK(Same(*e.TryGet<CSPlain>(), MakePlain(1, 2.0f, "x")));
     }
@@ -184,7 +184,7 @@ TEST_SUITE("ComponentSerializer - Serialize")
         Registered<CSPlain>(w, s);
 
         CSPlain value = MakePlain(3, 2.5f, "hi");
-        CHECK(Norm(s.Serialize("CSPlain", &value)) == Norm(R"({"type":"CSPlain","a":3,"b":2.5,"c":"hi"})"));
+        CHECK(Norm(s.Serialize("CSPlain", &value).value()) == Norm(R"({"type":"CSPlain","a":3,"b":2.5,"c":"hi"})"));
     }
 
     TEST_CASE("Nested component JSON names the nested struct too")
@@ -194,7 +194,7 @@ TEST_SUITE("ComponentSerializer - Serialize")
         Registered<CSNested>(w, s);
 
         CSNested value{.inner = MakePlain(1, 0.5f, "in"), .list = {1, 2, 3}};
-        CHECK(Norm(s.Serialize("CSNested", &value)) ==
+        CHECK(Norm(s.Serialize("CSNested", &value).value()) ==
               Norm(R"({"type":"CSNested","inner":{"type":"CSPlain","a":1,"b":0.5,"c":"in"},"list":[1,2,3]})"));
     }
 
@@ -206,16 +206,16 @@ TEST_SUITE("ComponentSerializer - Serialize")
 
         duin::Entity e = w.Entity("E");
         e.Set<CSPlain>(MakePlain(7, 1.0f, "e"));
-        CHECK(Norm(s.Serialize("CSPlain", e.TryGet<CSPlain>())) ==
+        CHECK(Norm(s.Serialize("CSPlain", e.TryGet<CSPlain>()).value()) ==
               Norm(R"({"type":"CSPlain","a":7,"b":1.0,"c":"e"})"));
     }
 
-    TEST_CASE("Unknown type name returns {}")
+    TEST_CASE("Unknown type name returns nullopt")
     {
         duin::ComponentSerializer s;
         CSPlain value{};
-        CHECK(s.Serialize("CSPlain", &value) == "{}");
-        CHECK(s.Serialize("", nullptr) == "{}");
+        CHECK_FALSE(s.Serialize("CSPlain", &value).has_value());
+        CHECK_FALSE(s.Serialize("", nullptr).has_value());
     }
 
     TEST_CASE("nullptr for a tag writes only its type")
@@ -223,7 +223,7 @@ TEST_SUITE("ComponentSerializer - Serialize")
         duin::World w;
         duin::ComponentSerializer s;
         Registered<CSTag>(w, s);
-        CHECK(Norm(s.Serialize("CSTag", nullptr)) == Norm(R"({"type":"CSTag"})"));
+        CHECK(Norm(s.Serialize("CSTag", nullptr).value()) == Norm(R"({"type":"CSTag"})"));
     }
 
     TEST_CASE("nullptr for a data component writes the default-constructed value")
@@ -232,7 +232,7 @@ TEST_SUITE("ComponentSerializer - Serialize")
         duin::World w;
         duin::ComponentSerializer s;
         Registered<CSPlain>(w, s);
-        CHECK(Norm(s.Serialize("CSPlain", nullptr)) == Norm(R"({"type":"CSPlain","a":0,"b":0.0,"c":""})"));
+        CHECK(Norm(s.Serialize("CSPlain", nullptr).value()) == Norm(R"({"type":"CSPlain","a":0,"b":0.0,"c":""})"));
     }
 
     TEST_CASE("A ReflectionType component writes its Impl form")
@@ -244,7 +244,7 @@ TEST_SUITE("ComponentSerializer - Serialize")
         CSReflected value;
         value.a = 5;
         value.label = "r";
-        CHECK(Norm(s.Serialize("CSReflected", &value)) == Norm(R"({"type":"CSReflectedImpl","a":5,"label":"r"})"));
+        CHECK(Norm(s.Serialize("CSReflected", &value).value()) == Norm(R"({"type":"CSReflectedImpl","a":5,"label":"r"})"));
     }
 }
 
@@ -259,7 +259,7 @@ TEST_SUITE("ComponentSerializer - Deserialize")
         Registered<CSPlain>(w, s);
 
         duin::Entity e = w.Entity("E");
-        s.Deserialize(e, "CSPlain", nullptr, R"({"type":"CSPlain","a":4,"b":1.5,"c":"ok"})");
+        CHECK(s.Deserialize(e, "CSPlain", R"({"type":"CSPlain","a":4,"b":1.5,"c":"ok"})"));
         REQUIRE(e.Has<CSPlain>());
         CHECK(Same(*e.TryGet<CSPlain>(), MakePlain(4, 1.5f, "ok")));
     }
@@ -271,8 +271,8 @@ TEST_SUITE("ComponentSerializer - Deserialize")
         Registered<CSNested>(w, s);
 
         duin::Entity e = w.Entity("E");
-        s.Deserialize(e, "CSNested", nullptr,
-                      R"({"type":"CSNested","inner":{"type":"CSPlain","a":1,"b":0.5,"c":"in"},"list":[4,5]})");
+        CHECK(s.Deserialize(e, "CSNested",
+                            R"({"type":"CSNested","inner":{"type":"CSPlain","a":1,"b":0.5,"c":"in"},"list":[4,5]})"));
         const CSNested *n = e.TryGet<CSNested>();
         REQUIRE(n != nullptr);
         CHECK(Same(n->inner, MakePlain(1, 0.5f, "in")));
@@ -287,7 +287,7 @@ TEST_SUITE("ComponentSerializer - Deserialize")
 
         duin::Entity e = w.Entity("E");
         e.Set<CSPlain>(MakePlain(1, 1.0f, "old"));
-        s.Deserialize(e, "CSPlain", nullptr, R"({"type":"CSPlain","a":2,"b":2.0,"c":"new"})");
+        CHECK(s.Deserialize(e, "CSPlain", R"({"type":"CSPlain","a":2,"b":2.0,"c":"new"})"));
         CHECK(Same(*e.TryGet<CSPlain>(), MakePlain(2, 2.0f, "new")));
     }
 
@@ -298,7 +298,7 @@ TEST_SUITE("ComponentSerializer - Deserialize")
         Registered<CSPlain>(w, s);
 
         duin::Entity e = w.Entity("E");
-        s.Deserialize(e, "NoSuchComponent", nullptr, R"({"type":"NoSuchComponent","a":1})");
+        CHECK_FALSE(s.Deserialize(e, "NoSuchComponent", R"({"type":"NoSuchComponent","a":1})"));
         CHECK_FALSE(e.Has<CSPlain>());
     }
 
@@ -309,12 +309,12 @@ TEST_SUITE("ComponentSerializer - Deserialize")
         Registered<CSPlain>(w, s);
 
         duin::Entity fresh = w.Entity("Fresh");
-        s.Deserialize(fresh, "CSPlain", nullptr, R"({"a": 1,)");
+        CHECK_FALSE(s.Deserialize(fresh, "CSPlain", R"({"a": 1,)"));
         CHECK_FALSE(fresh.Has<CSPlain>());
 
         duin::Entity existing = w.Entity("Existing");
         existing.Set<CSPlain>(MakePlain(9, 9.0f, "keep"));
-        s.Deserialize(existing, "CSPlain", nullptr, "not json");
+        CHECK_FALSE(s.Deserialize(existing, "CSPlain", "not json"));
         CHECK(Same(*existing.TryGet<CSPlain>(), MakePlain(9, 9.0f, "keep")));
     }
 
@@ -325,10 +325,10 @@ TEST_SUITE("ComponentSerializer - Deserialize")
         Registered<CSPlain>(w, s);
 
         duin::Entity e = w.Entity("E");
-        s.Deserialize(e, "CSPlain", nullptr, R"({"type":"CSPlain","a":1})");
+        CHECK_FALSE(s.Deserialize(e, "CSPlain", R"({"type":"CSPlain","a":1})"));
         CHECK_FALSE(e.Has<CSPlain>());
 
-        s.Deserialize(e, "CSPlain", nullptr, R"({"type":"CSPlain","a":"one","b":1.0,"c":"x"})");
+        CHECK_FALSE(s.Deserialize(e, "CSPlain", R"({"type":"CSPlain","a":"one","b":1.0,"c":"x"})"));
         CHECK_FALSE(e.Has<CSPlain>());
     }
 
@@ -339,11 +339,11 @@ TEST_SUITE("ComponentSerializer - Deserialize")
         Registered<CSTag>(w, s);
 
         duin::Entity a = w.Entity("A");
-        s.Deserialize(a, "CSTag", nullptr, R"({"type":"CSTag"})");
+        CHECK(s.Deserialize(a, "CSTag", R"({"type":"CSTag"})"));
         CHECK(a.Has<CSTag>());
 
         duin::Entity b = w.Entity("B");
-        s.Deserialize(b, "CSTag", nullptr, "garbage");
+        CHECK(s.Deserialize(b, "CSTag", "garbage"));
         CHECK(b.Has<CSTag>());
     }
 
@@ -354,31 +354,16 @@ TEST_SUITE("ComponentSerializer - Deserialize")
         Registered<CSReflected>(w, s);
 
         duin::Entity byName = w.Entity("ByName");
-        s.Deserialize(byName, "CSReflected", nullptr, R"({"type":"CSReflectedImpl","a":1,"label":"n"})");
+        CHECK(s.Deserialize(byName, "CSReflected", R"({"type":"CSReflectedImpl","a":1,"label":"n"})"));
         REQUIRE(byName.Has<CSReflected>());
         CHECK(byName.TryGet<CSReflected>()->a == 1);
         CHECK(byName.TryGet<CSReflected>()->label == "n");
 
         duin::Entity byAlias = w.Entity("ByAlias");
-        s.Deserialize(byAlias, "CSReflectedImpl", nullptr, R"({"type":"CSReflectedImpl","a":2,"label":"a"})");
+        CHECK(s.Deserialize(byAlias, "CSReflectedImpl", R"({"type":"CSReflectedImpl","a":2,"label":"a"})"));
         REQUIRE(byAlias.Has<CSReflected>());
         CHECK(byAlias.TryGet<CSReflected>()->a == 2);
         CHECK(byAlias.TryGet<CSReflected>()->label == "a");
-    }
-
-    TEST_CASE("The componentPtr argument is ignored")
-    {
-        duin::World w;
-        duin::ComponentSerializer s;
-        Registered<CSPlain>(w, s);
-
-        CSPlain dummy = MakePlain(-1, -1.0f, "dummy");
-        duin::Entity e = w.Entity("E");
-        s.Deserialize(e, "CSPlain", &dummy, R"({"type":"CSPlain","a":3,"b":3.0,"c":"set"})");
-
-        CHECK(Same(dummy, MakePlain(-1, -1.0f, "dummy")));
-        REQUIRE(e.Has<CSPlain>());
-        CHECK(Same(*e.TryGet<CSPlain>(), MakePlain(3, 3.0f, "set")));
     }
 }
 
@@ -393,7 +378,7 @@ TEST_SUITE("ComponentSerializer - SetComponentByString")
         Registered<CSPlain>(w, s);
 
         duin::Entity e = w.Entity("E");
-        s.SetComponentByString(e, "CSPlain");
+        CHECK(s.SetComponentByString(e, "CSPlain"));
         REQUIRE(e.Has<CSPlain>());
         CHECK(Same(*e.TryGet<CSPlain>(), CSPlain{}));
     }
@@ -405,7 +390,7 @@ TEST_SUITE("ComponentSerializer - SetComponentByString")
         Registered<CSTag>(w, s);
 
         duin::Entity e = w.Entity("E");
-        s.SetComponentByString(e, "CSTag");
+        CHECK(s.SetComponentByString(e, "CSTag"));
         CHECK(e.Has<CSTag>());
     }
 
@@ -416,7 +401,7 @@ TEST_SUITE("ComponentSerializer - SetComponentByString")
         Registered<CSReflected>(w, s);
 
         duin::Entity e = w.Entity("E");
-        s.SetComponentByString(e, "CSReflectedImpl");
+        CHECK(s.SetComponentByString(e, "CSReflectedImpl"));
         CHECK(e.Has<CSReflected>());
     }
 
@@ -427,7 +412,7 @@ TEST_SUITE("ComponentSerializer - SetComponentByString")
         Registered<CSPlain>(w, s);
 
         duin::Entity e = w.Entity("E");
-        s.SetComponentByString(e, "NoSuchComponent");
+        CHECK_FALSE(s.SetComponentByString(e, "NoSuchComponent"));
         CHECK_FALSE(e.Has<CSPlain>());
     }
 
@@ -440,7 +425,7 @@ TEST_SUITE("ComponentSerializer - SetComponentByString")
 
         duin::Entity e = w.Entity("E");
         e.Set<CSPlain>(MakePlain(5, 5.0f, "kept"));
-        s.SetComponentByString(e, "CSPlain");
+        CHECK(s.SetComponentByString(e, "CSPlain"));
         CHECK(Same(*e.TryGet<CSPlain>(), MakePlain(5, 5.0f, "kept")));
     }
 }
@@ -460,11 +445,11 @@ TEST_SUITE("ComponentSerializer - RemoveComponentByString")
         e.Set<CSPlain>(MakePlain(1, 1.0f, "x"));
         e.Add<CSTag>();
 
-        s.RemoveComponentByString(e, "CSPlain");
+        CHECK(s.RemoveComponentByString(e, "CSPlain"));
         CHECK_FALSE(e.Has<CSPlain>());
         CHECK(e.Has<CSTag>());
 
-        s.RemoveComponentByString(e, "CSTag");
+        CHECK(s.RemoveComponentByString(e, "CSTag"));
         CHECK_FALSE(e.Has<CSTag>());
     }
 
@@ -476,7 +461,7 @@ TEST_SUITE("ComponentSerializer - RemoveComponentByString")
 
         duin::Entity e = w.Entity("E");
         e.Set<CSReflected>(CSReflected{});
-        s.RemoveComponentByString(e, "CSReflectedImpl");
+        CHECK(s.RemoveComponentByString(e, "CSReflectedImpl"));
         CHECK_FALSE(e.Has<CSReflected>());
     }
 
@@ -488,7 +473,7 @@ TEST_SUITE("ComponentSerializer - RemoveComponentByString")
 
         duin::Entity e = w.Entity("E");
         e.Set<CSPlain>(MakePlain(1, 1.0f, "x"));
-        s.RemoveComponentByString(e, "NoSuchComponent");
+        CHECK_FALSE(s.RemoveComponentByString(e, "NoSuchComponent"));
         CHECK(e.Has<CSPlain>());
     }
 
@@ -501,7 +486,7 @@ TEST_SUITE("ComponentSerializer - RemoveComponentByString")
 
         duin::Entity e = w.Entity("E");
         e.Set<CSOther>(CSOther{.x = 3});
-        s.RemoveComponentByString(e, "CSPlain");
+        CHECK(s.RemoveComponentByString(e, "CSPlain"));
         CHECK_FALSE(e.Has<CSPlain>());
         REQUIRE(e.Has<CSOther>());
         CHECK(e.TryGet<CSOther>()->x == 3);
@@ -576,19 +561,19 @@ TEST_SUITE("ComponentSerializer - Round trip")
         reflected.label = "refl";
         src.Set<CSReflected>(reflected);
 
-        std::string plainJson = s.Serialize("CSPlain", src.TryGet<CSPlain>());
-        std::string nestedJson = s.Serialize("CSNested", src.TryGet<CSNested>());
-        std::string tagJson = s.Serialize("CSTag", nullptr);
-        std::string reflJson = s.Serialize("CSReflected", src.TryGet<CSReflected>());
+        std::string plainJson = s.Serialize("CSPlain", src.TryGet<CSPlain>()).value();
+        std::string nestedJson = s.Serialize("CSNested", src.TryGet<CSNested>()).value();
+        std::string tagJson = s.Serialize("CSTag", nullptr).value();
+        std::string reflJson = s.Serialize("CSReflected", src.TryGet<CSReflected>()).value();
 
         // The serializer's functions are not tied to the world they were registered from.
         duin::World target;
         duin::Entity dst = target.Entity("Dst");
-        s.Deserialize(dst, "CSPlain", nullptr, plainJson);
-        s.Deserialize(dst, "CSNested", nullptr, nestedJson);
-        s.Deserialize(dst, "CSTag", nullptr, tagJson);
+        CHECK(s.Deserialize(dst, "CSPlain", plainJson));
+        CHECK(s.Deserialize(dst, "CSNested", nestedJson));
+        CHECK(s.Deserialize(dst, "CSTag", tagJson));
         // Scene files store the JSON "type"; for a ReflectionType component that is the Impl name.
-        s.Deserialize(dst, duin::JSONValue::Parse(reflJson).GetMember("type").GetString(), nullptr, reflJson);
+        CHECK(s.Deserialize(dst, duin::JSONValue::Parse(reflJson).GetMember("type").GetString(), reflJson));
 
         REQUIRE(dst.Has<CSPlain>());
         CHECK(Same(*dst.TryGet<CSPlain>(), MakePlain(1, 1.5f, "plain")));
