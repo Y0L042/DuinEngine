@@ -226,6 +226,16 @@ class Entity
 
     static const std::string ID_DELIM;
 
+    static bool IsBuiltin(duin::Entity e)
+    {
+        for (; e.IsValid(); e = e.GetParent())
+        {
+            if (e.GetID() == flecs::Flecs)
+                return true;
+        }
+        return false;
+    }
+
     /**
      * @brief Default constructor.
      */
