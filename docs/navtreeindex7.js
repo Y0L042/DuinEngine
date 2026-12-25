@@ -1,5 +1,8 @@
 var NAVTREEINDEX7 =
 {
+"structImGuiInputEventKey.html":[5,0,103],
+"structImGuiInputEventMouseButton.html":[5,0,104],
+"structImGuiInputEventMousePos.html":[5,0,105],
 "structImGuiInputEventMouseViewport.html":[5,0,106],
 "structImGuiInputEventMouseWheel.html":[5,0,107],
 "structImGuiInputEventText.html":[5,0,108],
@@ -246,8 +249,5 @@ var NAVTREEINDEX7 =
 "structduin_1_1Entity_1_1ID.html#ae32c1ba6c5c3e6d132623aba9339caab":[4,0,0,52,0,22],
 "structduin_1_1Entity_1_1ID.html#ae32c1ba6c5c3e6d132623aba9339caab":[5,0,0,55,0,22],
 "structduin_1_1Entity_1_1ID.html#af53b0a9adf715b2f38c83bea08887d59":[4,0,0,52,0,1],
-"structduin_1_1Entity_1_1ID.html#af53b0a9adf715b2f38c83bea08887d59":[5,0,0,55,0,1],
-"structduin_1_1Entity_1_1ID.html#af75dd3306c6755b90d5e46a2f09782a1":[4,0,0,52,0,23],
-"structduin_1_1Entity_1_1ID.html#af75dd3306c6755b90d5e46a2f09782a1":[5,0,0,55,0,23],
-"structduin_1_1Entity_1_1IsSingleEntityArg.html":[4,0,0,52,1]
+"structduin_1_1Entity_1_1ID.html#af53b0a9adf715b2f38c83bea08887d59":[5,0,0,55,0,1]
 };

@@ -108,32 +108,33 @@ $(function(){initNavTree('classduin_1_1ComponentSerializer.html','','classduin_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:a6e1f4c4b1c8f2b432bc1b2e8614bc323" id="r_a6e1f4c4b1c8f2b432bc1b2e8614bc323"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e1f4c4b1c8f2b432bc1b2e8614bc323">SerializeFn</a> = std::function&lt;std::string(const void *component_ptr)&gt;</td></tr>
-<tr class="memitem:ae14b0da583cfde41cc207bcf2c14ddb8" id="r_ae14b0da583cfde41cc207bcf2c14ddb8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae14b0da583cfde41cc207bcf2c14ddb8">DeserializeFn</a> = std::function&lt;void(<a class="el" href="classduin_1_1Entity.html">Entity</a> e, void *component_ptr, const std::string &amp;json)&gt;</td></tr>
+<tr class="memitem:a0742e13f69a8f8bd47a7b1707c3beed1" id="r_a0742e13f69a8f8bd47a7b1707c3beed1"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0742e13f69a8f8bd47a7b1707c3beed1">DeserializeFn</a> = std::function&lt;bool(<a class="el" href="classduin_1_1Entity.html">Entity</a> e, const std::string &amp;json)&gt;</td></tr>
 <tr class="memitem:a55f2c78d2c29215ba42d06b199af3c59" id="r_a55f2c78d2c29215ba42d06b199af3c59"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55f2c78d2c29215ba42d06b199af3c59">DeserializeAddFn</a> = std::function&lt;void(<a class="el" href="classduin_1_1Entity.html">Entity</a> e, const std::string &amp;type)&gt;</td></tr>
 <tr class="memitem:abb4056ff4011af555099bb310252d77c" id="r_abb4056ff4011af555099bb310252d77c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb4056ff4011af555099bb310252d77c">DeserializeRemoveFn</a> = std::function&lt;void(<a class="el" href="classduin_1_1Entity.html">Entity</a> e, const std::string &amp;type)&gt;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:ad34a75e1b8b642d57a01cb48ca279873" id="r_ad34a75e1b8b642d57a01cb48ca279873"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad34a75e1b8b642d57a01cb48ca279873">IsRegistered</a> (const std::string &amp;typeName) const</td></tr>
 <tr class="memitem:ab2a144760336de74f387f848bc57deca" id="r_ab2a144760336de74f387f848bc57deca"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ab2a144760336de74f387f848bc57deca template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2a144760336de74f387f848bc57deca">RegisterComponent</a> (flecs::world &amp;world, flecs::entity typeEntity)</td></tr>
 <tr class="memitem:a5e3218af2856b7cf1246f70055111163" id="r_a5e3218af2856b7cf1246f70055111163"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a5e3218af2856b7cf1246f70055111163 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e3218af2856b7cf1246f70055111163">RegisterComponent</a> (const <a class="el" href="classduin_1_1Entity.html">Entity</a> &amp;typeEntity)</td></tr>
 <tr class="memdesc:a5e3218af2856b7cf1246f70055111163"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register T using its component entity.  <br /></td></tr>
-<tr class="memitem:a71515645c50fcf19e0a1d4cad24b1d53" id="r_a71515645c50fcf19e0a1d4cad24b1d53"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a71515645c50fcf19e0a1d4cad24b1d53">Serialize</a> (const std::string &amp;typeName, const void *componentPtr) const</td></tr>
-<tr class="memitem:ae88863f9dc132001e9bb908d3ced82b4" id="r_ae88863f9dc132001e9bb908d3ced82b4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae88863f9dc132001e9bb908d3ced82b4">Deserialize</a> (<a class="el" href="classduin_1_1Entity.html">Entity</a> e, const std::string &amp;typeName, void *componentPtr, const std::string &amp;json)</td></tr>
-<tr class="memitem:a795de26dd3c884bf1d08a8cdab907aef" id="r_a795de26dd3c884bf1d08a8cdab907aef"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a795de26dd3c884bf1d08a8cdab907aef">SetComponentByString</a> (<a class="el" href="classduin_1_1Entity.html">Entity</a> e, const std::string &amp;typeName)</td></tr>
-<tr class="memitem:a256d47d1d1d00a3955e982652b35a853" id="r_a256d47d1d1d00a3955e982652b35a853"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a256d47d1d1d00a3955e982652b35a853">RemoveComponentByString</a> (<a class="el" href="classduin_1_1Entity.html">Entity</a> e, const std::string &amp;typeName)</td></tr>
-<tr class="memitem:af263e0ae3316530a46eec55618a53f79" id="r_af263e0ae3316530a46eec55618a53f79"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af263e0ae3316530a46eec55618a53f79">ForComponent</a> (<a class="el" href="classduin_1_1Entity.html">Entity</a> e, const std::string &amp;typeName, std::function&lt; void(<a class="el" href="classduin_1_1Entity.html">Entity</a> e, const std::string &amp;resolvedTypeName)&gt; fn)</td></tr>
+<tr class="memitem:ad34a75e1b8b642d57a01cb48ca279873" id="r_ad34a75e1b8b642d57a01cb48ca279873"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad34a75e1b8b642d57a01cb48ca279873">IsRegistered</a> (const std::string &amp;typeName) const</td></tr>
 <tr class="memitem:afbb227b9bc846fc10b3a45b1bdb21ce6" id="r_afbb227b9bc846fc10b3a45b1bdb21ce6"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afbb227b9bc846fc10b3a45b1bdb21ce6">GetAllComponents</a> ()</td></tr>
+<tr class="memitem:ae5e02f7b366d6cda57122e851c8ea655" id="r_ae5e02f7b366d6cda57122e851c8ea655"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5e02f7b366d6cda57122e851c8ea655">Serialize</a> (const std::string &amp;typeName, const void *componentPtr) const</td></tr>
+<tr class="memitem:a2af408d198d17545580293a9ecce8df2" id="r_a2af408d198d17545580293a9ecce8df2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2af408d198d17545580293a9ecce8df2">Deserialize</a> (<a class="el" href="classduin_1_1Entity.html">Entity</a> e, const std::string &amp;typeName, const std::string &amp;json)</td></tr>
+<tr class="memdesc:a2af408d198d17545580293a9ecce8df2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns false, leaving the entity unchanged, if the type is unknown or the JSON does not match it.  <br /></td></tr>
+<tr class="memitem:aa2f18f4cb38911d88203c36236dc91a3" id="r_aa2f18f4cb38911d88203c36236dc91a3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2f18f4cb38911d88203c36236dc91a3">SetComponentByString</a> (<a class="el" href="classduin_1_1Entity.html">Entity</a> e, const std::string &amp;typeName)</td></tr>
+<tr class="memitem:ae3a4151c893a3a60de80ec1308e356b1" id="r_ae3a4151c893a3a60de80ec1308e356b1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3a4151c893a3a60de80ec1308e356b1">RemoveComponentByString</a> (<a class="el" href="classduin_1_1Entity.html">Entity</a> e, const std::string &amp;typeName)</td></tr>
+<tr class="memitem:af263e0ae3316530a46eec55618a53f79" id="r_af263e0ae3316530a46eec55618a53f79"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af263e0ae3316530a46eec55618a53f79">ForComponent</a> (<a class="el" href="classduin_1_1Entity.html">Entity</a> e, const std::string &amp;typeName, std::function&lt; void(<a class="el" href="classduin_1_1Entity.html">Entity</a> e, const std::string &amp;resolvedTypeName)&gt; fn)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:ac8105714c5915648c3089c3b0e92d179" id="r_ac8105714c5915648c3089c3b0e92d179"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classduin_1_1ComponentSerializer.html">ComponentSerializer</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8105714c5915648c3089c3b0e92d179">Get</a> ()</td></tr>
+<tr class="memitem:ad3989791462faa83d49dd7fbdaca056d" id="r_ad3989791462faa83d49dd7fbdaca056d"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classduin_1_1ComponentSerializer.html">ComponentSerializer</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad3989791462faa83d49dd7fbdaca056d">Get</a> ()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00014">14</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00016">16</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a55f2c78d2c29215ba42d06b199af3c59" name="a55f2c78d2c29215ba42d06b199af3c59"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a55f2c78d2c29215ba42d06b199af3c59">&#9670;&#160;</a></span>DeserializeAddFn</h2>
@@ -147,23 +148,23 @@ Static Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00025">25</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00021">21</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
 
 </div>
 </div>
-<a id="ae14b0da583cfde41cc207bcf2c14ddb8" name="ae14b0da583cfde41cc207bcf2c14ddb8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae14b0da583cfde41cc207bcf2c14ddb8">&#9670;&#160;</a></span>DeserializeFn</h2>
+<a id="a0742e13f69a8f8bd47a7b1707c3beed1" name="a0742e13f69a8f8bd47a7b1707c3beed1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0742e13f69a8f8bd47a7b1707c3beed1">&#9670;&#160;</a></span>DeserializeFn</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using duin::ComponentSerializer::DeserializeFn = std::function&lt;void(<a class="el" href="classduin_1_1Entity.html">Entity</a> e, void *component_ptr, const std::string &amp;json)&gt;</td>
+          <td class="memname">using duin::ComponentSerializer::DeserializeFn = std::function&lt;bool(<a class="el" href="classduin_1_1Entity.html">Entity</a> e, const std::string &amp;json)&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00024">24</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00020">20</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
 
 </div>
 </div>
@@ -179,7 +180,7 @@ Static Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00026">26</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00022">22</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
 
 </div>
 </div>
@@ -195,22 +196,19 @@ Static Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00023">23</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00019">19</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="ae88863f9dc132001e9bb908d3ced82b4" name="ae88863f9dc132001e9bb908d3ced82b4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae88863f9dc132001e9bb908d3ced82b4">&#9670;&#160;</a></span>Deserialize()</h2>
+<a id="a2af408d198d17545580293a9ecce8df2" name="a2af408d198d17545580293a9ecce8df2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2af408d198d17545580293a9ecce8df2">&#9670;&#160;</a></span>Deserialize()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void duin::ComponentSerializer::Deserialize </td>
+          <td class="memname">bool duin::ComponentSerializer::Deserialize </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classduin_1_1Entity.html">Entity</a></td>          <td class="paramname"><span class="paramname"><em>e</em></span>, </td>
         </tr>
@@ -222,22 +220,14 @@ Static Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>componentPtr</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
           <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>json</em></span>&#160;)</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00144">144</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
+<p>Returns false, leaving the entity unchanged, if the type is unknown or the JSON does not match it. </p>
+
+<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8cpp_source.html#l00035">35</a> of file <a class="el" href="ComponentSerializer_8cpp_source.html">ComponentSerializer.cpp</a>.</p>
 
 </div>
 </div>
@@ -246,9 +236,6 @@ Static Public Member Functions</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void duin::ComponentSerializer::ForComponent </td>
@@ -266,19 +253,14 @@ Static Public Member Functions</h2></td></tr>
           <td class="paramtype">std::function&lt; void(<a class="el" href="classduin_1_1Entity.html">Entity</a> e, const std::string &amp;resolvedTypeName)&gt;</td>          <td class="paramname"><span class="paramname"><em>fn</em></span>&#160;)</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00193">193</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8cpp_source.html#l00069">69</a> of file <a class="el" href="ComponentSerializer_8cpp_source.html">ComponentSerializer.cpp</a>.</p>
 
 </div>
 </div>
-<a id="ac8105714c5915648c3089c3b0e92d179" name="ac8105714c5915648c3089c3b0e92d179"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac8105714c5915648c3089c3b0e92d179">&#9670;&#160;</a></span>Get()</h2>
+<a id="ad3989791462faa83d49dd7fbdaca056d" name="ad3989791462faa83d49dd7fbdaca056d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3989791462faa83d49dd7fbdaca056d">&#9670;&#160;</a></span>Get()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -287,7 +269,7 @@ Static Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classduin_1_1ComponentSerializer.html">ComponentSerializer</a> &amp; duin::ComponentSerializer::Get </td>
+          <td class="memname"><a class="el" href="classduin_1_1ComponentSerializer.html">duin::ComponentSerializer</a> &amp; duin::ComponentSerializer::Get </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -295,12 +277,12 @@ Static Public Member Functions</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00017">17</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8cpp_source.html#l00004">4</a> of file <a class="el" href="ComponentSerializer_8cpp_source.html">ComponentSerializer.cpp</a>.</p>
 
 </div>
 </div>
@@ -309,9 +291,6 @@ Static Public Member Functions</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">std::vector&lt; std::string &gt; duin::ComponentSerializer::GetAllComponents </td>
@@ -320,14 +299,9 @@ Static Public Member Functions</h2></td></tr>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00207">207</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8cpp_source.html#l00015">15</a> of file <a class="el" href="ComponentSerializer_8cpp_source.html">ComponentSerializer.cpp</a>.</p>
 
 </div>
 </div>
@@ -336,9 +310,6 @@ Static Public Member Functions</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool duin::ComponentSerializer::IsRegistered </td>
@@ -347,14 +318,9 @@ Static Public Member Functions</h2></td></tr>
           <td> const</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00028">28</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8cpp_source.html#l00010">10</a> of file <a class="el" href="ComponentSerializer_8cpp_source.html">ComponentSerializer.cpp</a>.</p>
 
 </div>
 </div>
@@ -386,7 +352,7 @@ template&lt;typename T&gt; </div>
 <p>Register T using its component entity. </p>
 <div class="fragment"><div class="line">serializer.RegisterComponent&lt;Velocity3D&gt;(world.Component&lt;Velocity3D&gt;());</div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00127">127</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00125">125</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
 
 </div>
 </div>
@@ -419,21 +385,18 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00034">34</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00027">27</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
 
 </div>
 </div>
-<a id="a256d47d1d1d00a3955e982652b35a853" name="a256d47d1d1d00a3955e982652b35a853"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a256d47d1d1d00a3955e982652b35a853">&#9670;&#160;</a></span>RemoveComponentByString()</h2>
+<a id="ae3a4151c893a3a60de80ec1308e356b1" name="ae3a4151c893a3a60de80ec1308e356b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3a4151c893a3a60de80ec1308e356b1">&#9670;&#160;</a></span>RemoveComponentByString()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void duin::ComponentSerializer::RemoveComponentByString </td>
+          <td class="memname">bool duin::ComponentSerializer::RemoveComponentByString </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classduin_1_1Entity.html">Entity</a></td>          <td class="paramname"><span class="paramname"><em>e</em></span>, </td>
         </tr>
@@ -443,28 +406,20 @@ template&lt;typename T&gt; </div>
           <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>typeName</em></span>&#160;)</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00177">177</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8cpp_source.html#l00057">57</a> of file <a class="el" href="ComponentSerializer_8cpp_source.html">ComponentSerializer.cpp</a>.</p>
 
 </div>
 </div>
-<a id="a71515645c50fcf19e0a1d4cad24b1d53" name="a71515645c50fcf19e0a1d4cad24b1d53"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a71515645c50fcf19e0a1d4cad24b1d53">&#9670;&#160;</a></span>Serialize()</h2>
+<a id="ae5e02f7b366d6cda57122e851c8ea655" name="ae5e02f7b366d6cda57122e851c8ea655"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5e02f7b366d6cda57122e851c8ea655">&#9670;&#160;</a></span>Serialize()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::string duin::ComponentSerializer::Serialize </td>
+          <td class="memname">std::optional&lt; std::string &gt; duin::ComponentSerializer::Serialize </td>
           <td>(</td>
           <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>typeName</em></span>, </td>
         </tr>
@@ -474,28 +429,20 @@ template&lt;typename T&gt; </div>
           <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>componentPtr</em></span>&#160;) const</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00134">134</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8cpp_source.html#l00025">25</a> of file <a class="el" href="ComponentSerializer_8cpp_source.html">ComponentSerializer.cpp</a>.</p>
 
 </div>
 </div>
-<a id="a795de26dd3c884bf1d08a8cdab907aef" name="a795de26dd3c884bf1d08a8cdab907aef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a795de26dd3c884bf1d08a8cdab907aef">&#9670;&#160;</a></span>SetComponentByString()</h2>
+<a id="aa2f18f4cb38911d88203c36236dc91a3" name="aa2f18f4cb38911d88203c36236dc91a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2f18f4cb38911d88203c36236dc91a3">&#9670;&#160;</a></span>SetComponentByString()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void duin::ComponentSerializer::SetComponentByString </td>
+          <td class="memname">bool duin::ComponentSerializer::SetComponentByString </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classduin_1_1Entity.html">Entity</a></td>          <td class="paramname"><span class="paramname"><em>e</em></span>, </td>
         </tr>
@@ -505,19 +452,15 @@ template&lt;typename T&gt; </div>
           <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>typeName</em></span>&#160;)</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8h_source.html#l00161">161</a> of file <a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ComponentSerializer_8cpp_source.html#l00045">45</a> of file <a class="el" href="ComponentSerializer_8cpp_source.html">ComponentSerializer.cpp</a>.</p>
 
 </div>
 </div>
-<hr/>The documentation for this class was generated from the following file:<ul>
+<hr/>The documentation for this class was generated from the following files:<ul>
 <li><a class="el" href="ComponentSerializer_8h_source.html">ComponentSerializer.h</a></li>
+<li><a class="el" href="ComponentSerializer_8cpp_source.html">ComponentSerializer.cpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

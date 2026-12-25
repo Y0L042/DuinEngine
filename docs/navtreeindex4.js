@@ -1,5 +1,8 @@
 var NAVTREEINDEX4 =
 {
+"classduin_1_1Query.html#a4513b379ed557b76a43d3ec949872b1d":[5,0,0,54,8],
+"classduin_1_1Query.html#a4e54e8d236ca3058dc4f8dfce43860eb":[4,0,0,51,5],
+"classduin_1_1Query.html#a4e54e8d236ca3058dc4f8dfce43860eb":[5,0,0,54,5],
 "classduin_1_1Query.html#a6b549459169da1d3b689f8b6c86eba48":[4,0,0,51,0],
 "classduin_1_1Query.html#a6b549459169da1d3b689f8b6c86eba48":[5,0,0,54,0],
 "classduin_1_1Query.html#a6db31c88bb80d0f3c2d973d1f2a24f3e":[4,0,0,51,3],
@@ -246,8 +249,5 @@ var NAVTREEINDEX4 =
 "classduin_1_1io_1_1IOStream.html#a5f12fe9cf0aa45c4b0059cc9c867136f":[5,0,0,4,0,5],
 "classduin_1_1io_1_1IOStream.html#a76e5aae937ac6802110281a2c3135d68":[5,0,0,4,0,33],
 "classduin_1_1io_1_1IOStream.html#a78c204fbbb321039c6c3824a0c4caf7d":[5,0,0,4,0,17],
-"classduin_1_1io_1_1IOStream.html#a7c6fe5663a59f2cbef65c6a34a14fa8a":[5,0,0,4,0,25],
-"classduin_1_1io_1_1IOStream.html#a7ed1a7e52df89d465de0e86dda38902d":[5,0,0,4,0,42],
-"classduin_1_1io_1_1IOStream.html#a7ed3408d9f3d2057f9658362e418b2a1":[5,0,0,4,0,34],
-"classduin_1_1io_1_1IOStream.html#a7f0c589ce874726e7ce0df84cc2bf401":[5,0,0,4,0,21]
+"classduin_1_1io_1_1IOStream.html#a7c6fe5663a59f2cbef65c6a34a14fa8a":[5,0,0,4,0,25]
 };

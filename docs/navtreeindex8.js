@@ -1,5 +1,8 @@
 var NAVTREEINDEX8 =
 {
+"structduin_1_1Entity_1_1ID.html#af75dd3306c6755b90d5e46a2f09782a1":[4,0,0,52,0,23],
+"structduin_1_1Entity_1_1ID.html#af75dd3306c6755b90d5e46a2f09782a1":[5,0,0,55,0,23],
+"structduin_1_1Entity_1_1IsSingleEntityArg.html":[4,0,0,52,1],
 "structduin_1_1Entity_1_1IsSingleEntityArg.html":[5,0,0,55,1],
 "structduin_1_1Entity_1_1IsSingleEntityArg_3_01T_01_4.html":[4,0,0,52,2],
 "structduin_1_1Entity_1_1IsSingleEntityArg_3_01T_01_4.html":[5,0,0,55,2],

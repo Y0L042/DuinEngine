@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"Serializer_8cpp_source.html":[6,0,1,0,3,16],
 "Serializer_8h_source.html":[6,0,1,0,3,17],
 "Shader_8cpp_source.html":[6,0,1,0,6,15],
 "Shader_8h_source.html":[6,0,1,0,6,16],
@@ -12,8 +13,8 @@ var NAVTREEINDEX1 =
 "System_8cpp_source.html":[6,0,1,0,2,0,9],
 "System_8h_source.html":[6,0,1,0,2,0,10],
 "Timer_8h_source.html":[6,0,1,0,1,5,4],
-"Transform_8cpp_source.html":[6,0,1,0,2,15],
-"Transform_8h_source.html":[6,0,1,0,2,16],
+"Transform_8cpp_source.html":[6,0,1,0,2,16],
+"Transform_8h_source.html":[6,0,1,0,2,17],
 "UUID_8cpp.html":[6,0,1,0,1,5,6],
 "UUID_8cpp_source.html":[6,0,1,0,1,5,6],
 "UUID_8h.html":[6,0,1,0,1,5,7],
@@ -164,8 +165,10 @@ var NAVTREEINDEX1 =
 "classduin_1_1ComponentInspector.html#aee0fe2c431a73fbda8cdaa83286ebaa7":[5,0,0,47,0],
 "classduin_1_1ComponentSerializer.html":[4,0,0,45],
 "classduin_1_1ComponentSerializer.html":[5,0,0,48],
-"classduin_1_1ComponentSerializer.html#a5e3218af2856b7cf1246f70055111163":[4,0,0,45,0],
-"classduin_1_1ComponentSerializer.html#a5e3218af2856b7cf1246f70055111163":[5,0,0,48,0],
+"classduin_1_1ComponentSerializer.html#a2af408d198d17545580293a9ecce8df2":[4,0,0,45,0],
+"classduin_1_1ComponentSerializer.html#a2af408d198d17545580293a9ecce8df2":[5,0,0,48,0],
+"classduin_1_1ComponentSerializer.html#a5e3218af2856b7cf1246f70055111163":[4,0,0,45,1],
+"classduin_1_1ComponentSerializer.html#a5e3218af2856b7cf1246f70055111163":[5,0,0,48,1],
 "classduin_1_1ConeRenderShape.html":[4,0,0,131],
 "classduin_1_1ConeRenderShape.html":[5,0,0,134],
 "classduin_1_1ConfigValue.html":[4,0,0,62],
@@ -246,8 +249,5 @@ var NAVTREEINDEX1 =
 "classduin_1_1Entity.html#a236574c9f84bee567395918b40ba2513":[4,0,0,52,102],
 "classduin_1_1Entity.html#a236574c9f84bee567395918b40ba2513":[5,0,0,55,102],
 "classduin_1_1Entity.html#a29f2df117eb4f797c97807942e5453ac":[4,0,0,52,4],
-"classduin_1_1Entity.html#a29f2df117eb4f797c97807942e5453ac":[5,0,0,55,4],
-"classduin_1_1Entity.html#a2aa04f148776b59cacac3d0aa641f177":[4,0,0,52,54],
-"classduin_1_1Entity.html#a2aa04f148776b59cacac3d0aa641f177":[5,0,0,55,54],
-"classduin_1_1Entity.html#a2b0e2723652431b1443849fdd3d62428":[4,0,0,52,69]
+"classduin_1_1Entity.html#a29f2df117eb4f797c97807942e5453ac":[5,0,0,55,4]
 };

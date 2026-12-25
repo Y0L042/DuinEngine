@@ -1,5 +1,8 @@
 var NAVTREEINDEX6 =
 {
+"index.html#modules":[0,3],
+"index.html#status":[0,6],
+"jolt_2CharacterBody_8cpp_source.html":[6,0,1,0,5,0,0],
 "jolt_2CharacterBody_8h_source.html":[6,0,1,0,5,0,1],
 "jolt_2CollisionShape_8cpp_source.html":[6,0,1,0,5,0,2],
 "jolt_2CollisionShape_8h_source.html":[6,0,1,0,5,0,3],
@@ -246,8 +249,5 @@ var NAVTREEINDEX6 =
 "structImGuiIDStackTool.html":[5,0,100],
 "structImGuiIO.html":[5,0,112],
 "structImGuiInputEvent.html":[5,0,101],
-"structImGuiInputEventAppFocused.html":[5,0,102],
-"structImGuiInputEventKey.html":[5,0,103],
-"structImGuiInputEventMouseButton.html":[5,0,104],
-"structImGuiInputEventMousePos.html":[5,0,105]
+"structImGuiInputEventAppFocused.html":[5,0,102]
 };
