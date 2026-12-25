@@ -118,7 +118,7 @@ std::string duin::Entity::GetPath(const std::string &sep, const std::string &ini
     {
         return std::string();
     }
-    return static_cast<std::string>(flecsEntity.path());
+    return static_cast<std::string>(flecsEntity.path(sep.c_str(), init_sep.c_str()));
 }
 
 duin::Entity duin::Entity::Lookup(const std::string &childName, bool searchPath)
