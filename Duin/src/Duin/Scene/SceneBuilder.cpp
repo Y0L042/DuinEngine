@@ -124,8 +124,7 @@ duin::PackedComponent duin::SceneBuilder::PackComponent(Entity e, Entity cmp)
 
 void duin::SceneBuilder::InstantiateComponent(const PackedComponent &pc, Entity e)
 {
-    void *data = nullptr;
-    ComponentSerializer::Get().Deserialize(e, pc.componentTypeName, data, pc.jsonData);
+    ComponentSerializer::Get().Deserialize(e, pc.componentTypeName, pc.jsonData);
 }
 
 duin::JSONValue duin::SceneBuilder::SerializeComponent(const PackedComponent &pc)
