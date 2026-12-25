@@ -191,7 +191,7 @@ class World
     template <typename Func>
     void Each(Func &&func) const
     {
-        flecsWorld.each(std::forward<Func>(func));
+        EachImpl(func, flecs::arg_list_t<Func>{});
     }
 
     /**
@@ -307,6 +307,22 @@ class World
   private:
     friend class Entity;
     flecs::world flecsWorld;
+
+    template <typename Func, typename First, typename... Comps>
+    void EachImpl(Func &func, flecs::_::arg_list<First, Comps...>) const
+    {
+        if constexpr (std::is_same_v<std::remove_cvref_t<First>, duin::Entity>)
+        {
+            flecsWorld.each([&func](flecs::entity flecsEntity, Comps... comps) {
+                duin::Entity duinEntity(flecsEntity);
+                func(duinEntity, comps...);
+            });
+        }
+        else
+        {
+            flecsWorld.each(func);
+        }
+    }
 
   public:
     // World is a value type: flecs::world is a refcounted, non-owning handle to
