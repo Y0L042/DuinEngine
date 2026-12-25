@@ -155,8 +155,9 @@ class World
      */
     void Quit();
 
-    duin::Entity Lookup(const std::string &name,
-                        const std::string &sep = "::", const std::string &root_sep = "::", bool recursive = true);
+    duin::Entity Lookup(
+        const std::string &name,
+        const std::string &sep = "::", const std::string &root_sep = "::", bool recursive = true);
 
     /**
      * @brief Iterate over the children of the root entity.
@@ -283,8 +284,6 @@ class World
      * because it returns the complete duin::System type.
      */
     duin::System System(const duin::Entity &e) const;
-
-
 
     template <typename T>
     duin::Entity::ID IDIfRegistered()
