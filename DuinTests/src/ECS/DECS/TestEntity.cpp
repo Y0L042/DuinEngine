@@ -3,6 +3,8 @@
 #include <Duin/ECS/DECS/World.h>
 #include <Duin/ECS/DECS/Entity.h>
 #include <Duin/ECS/DECS/Entity_impl.hpp>
+#include <algorithm>
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -11,6 +13,11 @@
 
 namespace TestEntity
 {
+struct BuiltinTestComp
+{
+    int value;
+};
+
 TEST_SUITE("Entity")
 {
 
@@ -143,6 +150,92 @@ TEST_SUITE("Entity")
         duin::Entity e = w.Entity("PathEntity");
         std::string path = e.GetPath();
         CHECK(path == static_cast<std::string>(e.GetFlecsEntity().path()));
+    }
+
+    TEST_CASE("IsBuiltin is false for an invalid entity")
+    {
+        CHECK_FALSE(duin::Entity::IsBuiltin(duin::Entity()));
+    }
+
+    TEST_CASE("IsBuiltin is true for the flecs module and entities nested in it")
+    {
+        duin::World w;
+        for (const char *path : {"flecs", "flecs::core", "flecs::core::OnAdd"})
+        {
+            CAPTURE(path);
+            duin::Entity e = w.Lookup(path);
+            REQUIRE(e.IsValid());
+            CHECK(duin::Entity::IsBuiltin(e));
+        }
+    }
+
+    TEST_CASE("IsBuiltin is true for every entity in a new world")
+    {
+        // Includes the entities whose path does not start with "::flecs::": the wildcards ("*", "_") and
+        // the unnamed pipeline phases.
+        duin::World w;
+        int count = 0;
+        w.Each([&](duin::Entity e) {
+            count++;
+            CAPTURE(e.GetID());
+            CAPTURE(e.GetName());
+            CHECK(duin::Entity::IsBuiltin(e));
+        });
+        CHECK(count > 0);
+    }
+
+    TEST_CASE("IsBuiltin is false for user entities at every depth")
+    {
+        duin::World w;
+        duin::Entity root = w.Entity("BuiltinRoot");
+        duin::Entity child = w.Entity("BuiltinChild").ChildOf(root);
+        duin::Entity grandchild = w.Entity("BuiltinGrandchild").ChildOf(child);
+        CHECK_FALSE(duin::Entity::IsBuiltin(root));
+        CHECK_FALSE(duin::Entity::IsBuiltin(child));
+        CHECK_FALSE(duin::Entity::IsBuiltin(grandchild));
+    }
+
+    TEST_CASE("IsBuiltin is false for an unnamed user entity")
+    {
+        duin::World w;
+        duin::Entity e = w.Entity("");
+        REQUIRE(e.IsValid());
+        REQUIRE(e.GetName().empty());
+        CHECK_FALSE(duin::Entity::IsBuiltin(e));
+    }
+
+    TEST_CASE("IsBuiltin is false for a user entity whose name starts with flecs")
+    {
+        duin::World w;
+        CHECK_FALSE(duin::Entity::IsBuiltin(w.Entity("flecsDemo")));
+    }
+
+    TEST_CASE("IsBuiltin is false for user component types")
+    {
+        duin::World w;
+        CHECK_FALSE(duin::Entity::IsBuiltin(w.Component<BuiltinTestComp>()));
+    }
+
+    TEST_CASE("Filtering World::Each with IsBuiltin leaves exactly the user entities")
+    {
+        duin::World w;
+        duin::Entity rootA = w.Entity("FilterRootA");
+        duin::Entity child = w.Entity("FilterChild").ChildOf(rootA);
+        duin::Entity grandchild = w.Entity("FilterGrandchild").ChildOf(child);
+        duin::Entity rootB = w.Entity("FilterRootB");
+        duin::Entity unnamed = w.Entity("");
+
+        std::vector<uint64_t> actual;
+        w.Each([&](duin::Entity e) {
+            if (!duin::Entity::IsBuiltin(e))
+                actual.push_back(e.GetID());
+        });
+
+        std::vector<uint64_t> expected{
+            rootA.GetID(), child.GetID(), grandchild.GetID(), rootB.GetID(), unnamed.GetID()};
+        std::sort(actual.begin(), actual.end());
+        std::sort(expected.begin(), expected.end());
+        CHECK(actual == expected);
     }
 
     TEST_CASE("GetTarget")
