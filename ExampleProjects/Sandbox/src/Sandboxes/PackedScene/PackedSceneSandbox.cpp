@@ -22,6 +22,7 @@ struct Health
 void BasicRJSONTest();
 void BasicReflectCPPTest();
 void BasicECSWorld();
+void HierarchyECSWorld();
 
 PackedSceneSandbox::PackedSceneSandbox(duin::GameStateMachine &sm) : duin::GameState(sm)
 {
@@ -72,7 +73,8 @@ void PackedSceneSandbox::Tests()
 {
     // BasicRJSONTest();
     // BasicReflectCPPTest();
-    BasicECSWorld();
+    // BasicECSWorld();
+    HierarchyECSWorld();
 }
 
 void BasicRJSONTest()
@@ -114,11 +116,12 @@ void BasicECSWorld()
 {
     duin::World world;
 
-    duin::Entity e1 = world.Entity("e1")
-                   .Add<Health>(Health{.health = 10.0f, .powerArmour = 100.0f, .armour = 20.0f, .canRespawn = false})
-                   .Add<duin::ECSComponent::Transform3D>(duin::ECSComponent::Transform3D::FromPositionRotation(
-                       duin::Vector3Zero(), duin::QuaternionIdentity()));
-            
+    duin::Entity e1 =
+        world.Entity("e1")
+            .Add<Health>(Health{.health = 10.0f, .powerArmour = 100.0f, .armour = 20.0f, .canRespawn = false})
+            .Add<duin::ECSComponent::Transform3D>(
+                duin::ECSComponent::Transform3D::FromPositionRotation(duin::Vector3Zero(), duin::QuaternionIdentity()));
+
     auto &serializer = duin::ComponentSerializer::Get();
 
     world.IterateChildren([&](duin::Entity &child) {
@@ -132,19 +135,19 @@ void BasicECSWorld()
 
             if (!cmp.IsTag() && serializer.IsRegistered(cmp.GetName()))
             {
-                DN_INFO("\tCMP Values: {}", serializer.Serialize(cmp.GetName(), child.Get(cmp)));
+                DN_INFO("\tCMP Values: {}", serializer.Serialize(cmp.GetName(), child.Get(cmp)).value_or("{}"));
             }
         });
     });
 
     e1.Clear();
-    
+
     std::string json =
         R"({"type":"Transform3D","position":{"type":"Vector3","x":0.0,"y":0.0,"z":0.0},"scale":{"type":"Vector3","x":1.0,"y":1.0,"z":1.0},"rotation":{"type":"Vector4","x":0.0,"y":0.0,"z":0.0,"w":1.0}})";
-    
-    serializer.Deserialize(e1, "Transform3D", nullptr, json);
 
-        world.IterateChildren([&](duin::Entity &child) {
+    serializer.Deserialize(e1, "Transform3D", json);
+
+    world.IterateChildren([&](duin::Entity &child) {
         DN_INFO("Entity: {}", child.GetID());
         child.ForEachComponent([&serializer, &child](duin::Entity::ID &id) {
             if (!id.IsEntity())
@@ -152,11 +155,64 @@ void BasicECSWorld()
 
             duin::Entity cmp = id.GetEntity();
             DN_INFO("\tCMP: [{}] {}", cmp.GetID(), cmp.GetName());
-
-            if (!cmp.IsTag() && serializer.IsRegistered(cmp.GetName()))
-            {
-                DN_INFO("\tCMP Values: {}", serializer.Serialize(cmp.GetName(), child.Get(cmp)));
-            }
+            DN_INFO("\tCMP Values: {}", serializer.Serialize(cmp.GetName(), child.Get(cmp)).value_or("{}"));
         });
+    });
+}
+
+void HierarchyECSWorld()
+{
+    // ParentA
+    // |- ChildA1
+    // |  |- GrandchildA1a
+    // |  |  |- GreatGrandchildA1a1
+    // |  |  |  `- GreatGreatGrandchildA1a1a
+    // |  |  `- GreatGrandchildA1a2
+    // |  `- GrandchildA1b
+    // |- ChildA2
+    // |  `- GrandchildA2a
+    // `- ChildA3
+    // ParentB
+    // |- ChildB1
+    // |  `- GrandchildB1a
+    // |     `- GreatGrandchildB1a1
+    // `- ChildB2
+    // ParentC (no children)
+
+    duin::World world;
+
+    // Parents
+    duin::Entity parentA = world.Entity("ParentA");
+    duin::Entity parentB = world.Entity("ParentB");
+    duin::Entity parentC = world.Entity("ParentC");
+
+    // Children
+    duin::Entity childA1 = world.Entity("ChildA1").ChildOf(parentA);
+    duin::Entity childA2 = world.Entity("ChildA2").ChildOf(parentA);
+    duin::Entity childA3 = world.Entity("ChildA3").ChildOf(parentA);
+    duin::Entity childB1 = world.Entity("ChildB1").ChildOf(parentB);
+    duin::Entity childB2 = world.Entity("ChildB2").ChildOf(parentB);
+
+    // Grandchildren
+    duin::Entity grandchildA1a = world.Entity("GrandchildA1a").ChildOf(childA1);
+    duin::Entity grandchildA1b = world.Entity("GrandchildA1b").ChildOf(childA1);
+    duin::Entity grandchildA2a = world.Entity("GrandchildA2a").ChildOf(childA2);
+    duin::Entity grandchildB1a = world.Entity("GrandchildB1a").ChildOf(childB1);
+
+    // Great-grandchildren
+    duin::Entity greatGrandchildA1a1 = world.Entity("GreatGrandchildA1a1").ChildOf(grandchildA1a);
+    duin::Entity greatGrandchildA1a2 = world.Entity("GreatGrandchildA1a2").ChildOf(grandchildA1a);
+    duin::Entity greatGrandchildB1a1 = world.Entity("GreatGrandchildB1a1").ChildOf(grandchildB1a);
+
+    // Great-great-grandchildren
+    duin::Entity greatGreatGrandchildA1a1a = world.Entity("GreatGreatGrandchildA1a1a").ChildOf(greatGrandchildA1a1);
+    world.Entity().ChildOf(greatGreatGrandchildA1a1a);
+
+    DN_INFO("Iterating through all entities:");
+
+    world.Each([&](duin::Entity e) {
+        if (duin::Entity::IsBuiltin(e))
+            return;
+        DN_INFO("Entity: [{}] {}", e.GetID(), e.GetName());
     });
 }
