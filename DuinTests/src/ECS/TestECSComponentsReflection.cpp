@@ -565,10 +565,10 @@ TEST_SUITE("ECSComponents - ComponentSerializer")
         duin::Entity dst = w.Entity("Dst");
         src.Set<T>(Sample<T>());
 
-        std::string json = s.Serialize(name, src.TryGet<T>());
+        std::string json = s.Serialize(name, src.TryGet<T>()).value();
         CHECK(duin::JSONValue::Parse(json).GetMember("type").GetString() == name);
 
-        s.Deserialize(dst, name, nullptr, json);
+        s.Deserialize(dst, name, json);
         const T *out = dst.TryGet<T>();
         REQUIRE(out != nullptr);
         CHECK(Same(*out, Sample<T>()));
@@ -607,11 +607,11 @@ TEST_SUITE("ECSComponents - ComponentSerializer")
         REQUIRE_FALSE(cached->_GetGlobalScaleCacheDirtyFlag());
         REQUIRE_FALSE(cached->_GetGlobalRotationCacheDirtyFlag());
 
-        std::string json = s.Serialize(name, cached);
+        std::string json = s.Serialize(name, cached).value();
         CHECK_FALSE(Contains(json, "Cache"));
 
         duin::Entity dst = w.Entity("Dst");
-        s.Deserialize(dst, name, nullptr, json);
+        s.Deserialize(dst, name, json);
         const Transform3D *out = dst.TryGet<Transform3D>();
         REQUIRE(out != nullptr);
         CHECK(out->_GetGlobalPositionCacheDirtyFlag());
@@ -629,13 +629,13 @@ TEST_SUITE("ECSComponents - ComponentSerializer")
         duin::Entity e = w.Entity("Player");
 
         // Copied from ExampleProjects/DuinFPS/data/playerScene.pscn.
-        s.Deserialize(e, txName, nullptr, R"({
+        s.Deserialize(e, txName, R"({
             "type": "Transform3D",
             "position": {"type": "Vector3", "x": 0.0, "y": 1.0, "z": 5.0},
             "scale":    {"type": "Vector3", "x": 1.0, "y": 1.0, "z": 1.0},
             "rotation": {"type": "Vector4", "x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}
         })");
-        s.Deserialize(e, velName, nullptr, R"({
+        s.Deserialize(e, velName, R"({
             "type": "Velocity3D",
             "value": {"type": "Vector3", "x": 0.0, "y": 2.5485321318574616e-13, "z": 2.2841164968494522e-43}
         })");
@@ -659,11 +659,11 @@ TEST_SUITE("ECSComponents - ComponentSerializer")
         Registered<Transform3D>(w, s);
         duin::Entity e = w.Entity("Old");
 
-        s.Deserialize(e, "Transform3DImpl", nullptr,
+        s.Deserialize(e, "Transform3DImpl",
                       R"({"type":"Transform3DImpl","pos":{"x":0.0,"y":0.0,"z":0.0},"scale":{"x":1.0,"y":1.0,"z":1.0},"rot":{"x":0.0,"y":0.0,"z":0.0,"w":1.0}})");
-        s.Deserialize(e, "Velocity3DImpl", nullptr, R"({"type":"Velocity3DImpl","v":{"x":1.0,"y":2.0,"z":3.0}})");
+        s.Deserialize(e, "Velocity3DImpl", R"({"type":"Velocity3DImpl","v":{"x":1.0,"y":2.0,"z":3.0}})");
         // Right name, old field name.
-        s.Deserialize(e, velName, nullptr, R"({"type":"Velocity3D","v":{"x":1.0,"y":2.0,"z":3.0}})");
+        s.Deserialize(e, velName, R"({"type":"Velocity3D","v":{"x":1.0,"y":2.0,"z":3.0}})");
 
         CHECK_FALSE(e.Has<Transform3D>());
         CHECK_FALSE(e.Has<Velocity3D>());
@@ -675,11 +675,11 @@ TEST_SUITE("ECSComponents - ComponentSerializer")
         duin::ComponentSerializer s;
         std::string name = Registered<Transform2D>(w, s);
 
-        std::string json = s.Serialize(name, nullptr);
+        std::string json = s.Serialize(name, nullptr).value();
         CHECK(Norm(json) == Norm(R"({"type":"Transform2D"})"));
 
         duin::Entity e = w.Entity("Tagged");
-        s.Deserialize(e, name, nullptr, json);
+        s.Deserialize(e, name, json);
         CHECK(e.Has<Transform2D>());
     }
 }
