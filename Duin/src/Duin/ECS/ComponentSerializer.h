@@ -5,6 +5,7 @@
 #include <rfl/type_name_t.hpp>
 #include <unordered_map>
 #include <functional>
+#include <optional>
 #include <string>
 #include <vector>
 #include "./DECS/Entity.h"
@@ -15,14 +16,12 @@ namespace duin
 class ComponentSerializer
 {
   public:
-    static ComponentSerializer &Get();
-
     using SerializeFn = std::function<std::string(const void *component_ptr)>;
-    using DeserializeFn = std::function<void(Entity e, const std::string &json)>;
+    using DeserializeFn = std::function<bool(Entity e, const std::string &json)>;
     using DeserializeAddFn = std::function<void(Entity e, const std::string &type)>;
     using DeserializeRemoveFn = std::function<void(Entity e, const std::string &type)>;
 
-    bool IsRegistered(const std::string &typeName) const;
+    static ComponentSerializer &Get();
 
     template <typename T>
     void RegisterComponent(flecs::world &world, flecs::entity typeEntity)
@@ -73,7 +72,10 @@ class ComponentSerializer
         bool isTag = ecs_id_is_tag(world.c_ptr(), typeEntity.raw_id());
         if (isTag)
         {
-            deserializers_[typeName] = [](Entity e, const std::string &json) { e.Add<T>(); };
+            deserializers_[typeName] = [](Entity e, const std::string &json) {
+                e.Add<T>();
+                return true;
+            };
         }
         else /* Component */
         {
@@ -83,22 +85,28 @@ class ComponentSerializer
                 deserializers_[typeName] = [](Entity e, const std::string &json) {
                     // Deserialize the ReflectionType (e.g., Transform3DImpl)
                     auto result = rfl::json::read<typename T::ReflectionType>(json);
-                    if (result)
+                    if (!result)
                     {
-                        // Construct T from ReflectionType using T(const ReflectionType&) constructor
-                        T component(result.value());
-                        e.Set<T>(component);
+                        return false;
                     }
+
+                    // Construct T from ReflectionType using T(const ReflectionType&) constructor
+                    T component(result.value());
+                    e.Set<T>(component);
+                    return true;
                 };
             }
             else
             {
                 deserializers_[typeName] = [](Entity e, const std::string &json) {
                     auto result = rfl::json::read<T>(json);
-                    if (result)
+                    if (!result)
                     {
-                        e.Set<T>(result.value());
+                        return false;
                     }
+
+                    e.Set<T>(result.value());
+                    return true;
                 };
             }
         }
@@ -121,15 +129,17 @@ class ComponentSerializer
         RegisterComponent<T>(fw, fe);
     }
 
-    std::string Serialize(const std::string &typeName, const void *componentPtr) const;
-    void Deserialize(Entity e, const std::string &typeName, const std::string &json);
+    bool IsRegistered(const std::string &typeName) const;
+    std::vector<std::string> GetAllComponents();
 
-    void SetComponentByString(Entity e, const std::string &typeName);
-    void RemoveComponentByString(Entity e, const std::string &typeName);
+    std::optional<std::string> Serialize(const std::string &typeName, const void *componentPtr) const;
+    /** @brief Returns false, leaving the entity unchanged, if the type is unknown or the JSON does not match it. */
+    bool Deserialize(Entity e, const std::string &typeName, const std::string &json);
+
+    bool SetComponentByString(Entity e, const std::string &typeName);
+    bool RemoveComponentByString(Entity e, const std::string &typeName);
     void ForComponent(
         Entity e, const std::string &typeName, std::function<void(Entity e, const std::string &resolvedTypeName)> fn);
-
-    std::vector<std::string> GetAllComponents();
 
   private:
     // Maps an aliased type name (e.g., "Transform3DImpl") to its component name; other names are returned unchanged

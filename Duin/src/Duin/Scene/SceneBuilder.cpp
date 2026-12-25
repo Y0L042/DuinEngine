@@ -81,16 +81,17 @@ duin::SceneBuilder::SceneBuilder()
 // PackComponent
 duin::PackedComponent duin::SceneBuilder::PackComponent(Entity e, Entity cmp)
 {
-    std::string cmpstr;
+    std::optional<std::string> maybe_json;
     if (cmp.IsTag())
     {
-        cmpstr = duin::ComponentSerializer::Get().Serialize(cmp.GetName(), nullptr);
+        maybe_json = duin::ComponentSerializer::Get().Serialize(cmp.GetName(), nullptr);
     }
     else if (cmp.IsPair())
     {
         Entity first = cmp.First();
         Entity second = cmp.Second();
-        cmpstr = duin::ComponentSerializer::Get().Serialize(first.GetName(), second.Get(cmp));
+
+        maybe_json = duin::ComponentSerializer::Get().Serialize(first.GetName(), second.Get(cmp));
     }
     else
     {
@@ -98,16 +99,17 @@ duin::PackedComponent duin::SceneBuilder::PackComponent(Entity e, Entity cmp)
         {
             return PackedComponent();
         }
-        cmpstr = duin::ComponentSerializer::Get().Serialize(cmp.GetName(), e.Get(cmp));
+
+        maybe_json = duin::ComponentSerializer::Get().Serialize(cmp.GetName(), e.Get(cmp));
     }
 
-    if (cmpstr.empty() || cmpstr == "" || cmpstr == "{}")
+    if (!maybe_json.has_value())
     {
         DN_CORE_WARN("SceneBuilder::PackComponent - Failed to serialize component: {}", cmp.GetName());
         return PackedComponent();
     }
 
-    JSONValue v = JSONValue::Parse(cmpstr);
+    JSONValue v = JSONValue::Parse(maybe_json.value());
 
     if (!v.HasMember("type"))
     {
@@ -124,7 +126,10 @@ duin::PackedComponent duin::SceneBuilder::PackComponent(Entity e, Entity cmp)
 
 void duin::SceneBuilder::InstantiateComponent(const PackedComponent &pc, Entity e)
 {
-    ComponentSerializer::Get().Deserialize(e, pc.componentTypeName, pc.jsonData);
+    if (!ComponentSerializer::Get().Deserialize(e, pc.componentTypeName, pc.jsonData))
+    {
+        DN_CORE_WARN("SceneBuilder::InstantiateComponent - Failed to deserialize component: {}", pc.componentTypeName);
+    }
 }
 
 duin::JSONValue duin::SceneBuilder::SerializeComponent(const PackedComponent &pc)
